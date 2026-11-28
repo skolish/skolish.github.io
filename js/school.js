@@ -38,6 +38,9 @@ function render(){stopAll();hidePop();closeModal();loadSprite(0);const v=(locati
    const nm=(CLOUD.doc&&CLOUD.doc.name)||(CLOUD.user.displayName||'Student');if(!PROFILE||PROFILE.uid!==CLOUD.user.uid){const old=PROFILE&&!PROFILE.uid?PROFILE:{};PROFILE=Object.assign({xp:0,streak:1,last:new Date().toDateString(),prog:{},tests:{},mist:[]},old,CLOUD.doc&&CLOUD.doc.prog?{prog:CLOUD.doc.prog,tests:CLOUD.doc.tests||{},xp:CLOUD.doc.xp||0,streak:CLOUD.doc.streak||1}:{},{uid:CLOUD.user.uid,name:nm,grade:'sec'+((CLOUD.doc&&CLOUD.doc.grade)||1)});psave();}}
  else if(!PROFILE)return vWelcome();
  {const m=v.match(/^unit-(\d)(?:\/(\w+))?$/);if(m&&UNITS[+m[1]])return vUnit(+m[1],m[2]||'');}
+ if(v==='novel')return vNovel();
+ if(v==='novel-test')return vNovelTest();
+ {const nm=v.match(/^novel-(\d)$/);if(nm)return vNovelCh(+nm[1]);}
  if(v==='writing')return vWriting();
  if(v==='mistakes')return vMistakes();
  if(v==='me')return vMe();
@@ -87,6 +90,7 @@ function vHome(){const first=PROFILE.name.split(' ')[0];const tb=(PROFILE.tests|
  <div class="ugrid">${[1,2,3,4,5,6].map(n=>{const u=UNITS[n],s=G.soon.find(x=>x[0]===n);const open=!!u;const t=open?u.title:s[1],ar=open?u.ar:s[2],ic=open?u.icon:s[3];
   return `<${open?'a':'div'} class="ucard ${open?'open':'lock'}" ${open?`href="#unit-${n}"`:`onclick="toast('🚀 الوحدة ${n} جاية قريب جدًا')"`}><div class="ucov" style="background-image:url(img/u${n}.jpg)"><span>${ic}</span></div><div class="num">UNIT ${n}</div><h3>${t}</h3><div class="ar">${ar}</div>${open?`<div class="bar"><i data-prog="${n}" style="width:${pct(n)}%"></i></div><div class="pc">${pct(n)}% done${tb?` · 📝 ${tb.best}%`:''}</div>`:'<div class="pc">🔒 قريبًا</div>'}</${open?'a':'div'}>`;}).join('')}</div>
  <div class="bigcards">
+  <div class="bc bc-novel"><h3>📕 The Old Man and the Sea</h3><p class="ar">القصة المقررة: ٦ فصول بفيديوهات تعيشك أجواء القصة + ملخص + كلمات + أسئلة بنظام الامتحان.</p><a class="btn b-g" href="#novel">▶ افتح القصة</a></div>
   <div class="bc bc-exam"><h3>📝 Full Exams</h3><p class="ar">٨ امتحانات كاملة على المنهج بنفس مواصفات الورقة الرسمية (٣٠ درجة) — بتفتح مع اكتمال الوحدات.</p><a class="btn b-lime" href="#exams">▶ الامتحانات</a><div class="em">🎯</div></div>
   <div class="bc bc-game"><h3>✍️ Writing Lab</h3><p class="ar">من الجملة للمقال والإيميل والترجمة — خطوة بخطوة.</p><a class="btn b-lime" href="#writing">ادخل المعمل</a><div class="em">🖊️</div></div>
   <div class="bc bc-me"><h3>🧩 Mistakes Bank</h3><p class="ar">كل سؤال غلطت فيه بيتسجل هنا لحد ما تحله صح.</p><a class="btn b-lime" href="#mistakes">راجع أخطاءك</a><div class="em">🧠</div></div>
@@ -199,7 +203,7 @@ function readBox(r){const id=r.id;return `<div class="sub">📄 ${r.title} <smal
 function listenBox(r){const id=r.id;return `<div class="sub">🎧 ${r.title} <small>${r.ar}</small></div><div class="card pad"><audio controls preload="none" src="audio/${id}.mp3" style="width:100%"></audio>
  <details style="margin-top:10px"><summary class="ar" style="cursor:pointer;font-weight:800">📜 اعرض النص بعد ما تسمع</summary><div class="read" id="rd-${id}" style="margin-top:8px">${r.lines.map((l,i)=>`<p id="rl-${id}-${i}"><button class="mini" data-say="${esc(l[0])}" data-g="${r.g}">🔊</button><span class="tx">${T(l[0])}</span><span class="ar">${l[1]}</span></p>`).join('')}</div></details></div>
  ${makeEx(id,'🎧',{type:'mcq',title:'Listening questions',ar:'أسئلة الاستماع',items:r.qs.concat((r.tf||[]).map(t=>({q:t[0],o:['True','False'],a:t[1]?0:1})))},id)}`;}
-function readLines(id){const r=UNITS[CUR].READING.find(x=>x.id===id);stopAll();const tok=playTok;let i=0;const next=()=>{$$('.read p.now').forEach(p=>p.classList.remove('now'));if(tok!==playTok||i>=r.lines.length)return;const p=$(`#rl-${id}-${i}`);p.classList.add('now');p.scrollIntoView({block:'nearest',behavior:'smooth'});say(r.lines[i][0],{g:r.g,onend:()=>{i++;setTimeout(next,300);}});};next();}
+function readLines(id){const r=UNITS[CUR].READING.find(x=>x.id===id)||(window.NREAD||{})[id];stopAll();const tok=playTok;let i=0;const next=()=>{$$('.read p.now').forEach(p=>p.classList.remove('now'));if(tok!==playTok||i>=r.lines.length)return;const p=$(`#rl-${id}-${i}`);p.classList.add('now');p.scrollIntoView({block:'nearest',behavior:'smooth'});say(r.lines[i][0],{g:r.g,onend:()=>{i++;setTimeout(next,300);}});};next();}
 function playLines(){const v=CV();stopAll();$$('video').forEach(o=>o.pause());const tok=playTok;let i=0;const next=()=>{$$('#tr-cv .tline').forEach(t=>t.classList.remove('now'));if(tok!==playTok||i>=v.lines.length)return;const el=$(`#tr-cv [data-li="${i}"]`);el.classList.add('now');el.scrollIntoView({block:'nearest',behavior:'smooth'});const L=v.lines[i];say(L[1],{g:v.sp[L[0]].g,onend:()=>{i++;setTimeout(next,350);}});};next();}
 function writeTask(t,id){return `<div class="card pad" style="margin-top:14px"><div class="sub" style="margin-top:0">📝 ${t.title} <small>${t.ar} · ${t.type||''}</small></div>
  ${t.plan?`<div class="uses" style="grid-template-columns:repeat(4,1fr)">${t.plan.map(p=>`<div class="use"><div class="e">${p[0]}</div><b>${p[1]}</b>${T(p[2])}<div class="ar">${p[3]}</div></div>`).join('')}</div>`:''}

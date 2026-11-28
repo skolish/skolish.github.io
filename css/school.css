@@ -185,3 +185,24 @@ h1,h2,h3,.sub,.sec-h h2,.secbar b,.ucard h3{font-family:Fredoka,Cairo,sans-serif
  .aicon b{color:#14286B!important}.aicon .ar{color:#6B7A99!important}
  input,select,textarea{background:#fff!important;color:#14286B!important}
 }
+/* ===== Novel ===== */
+.bc-novel{background:linear-gradient(135deg,#1E6FB8,#3FA0D9 60%,#7FC8EE)!important;color:#fff}
+.bc-novel h3,.bc-novel p{color:#fff!important}
+.nhero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#E3F1FF,#EEE8FF)!important}
+.nhero .nsk{width:120px;flex:none;filter:drop-shadow(0 8px 12px rgba(20,60,120,.25))}
+.nchars{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.nchar{background:rgba(255,255,255,.92);border-radius:20px;padding:12px;text-align:center;box-shadow:0 6px 16px rgba(60,80,180,.08)}
+.nchar img{height:120px;object-fit:contain;display:block;margin:0 auto 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
+.nchar b{display:block;font-family:Fredoka,sans-serif;font-size:18px;color:#2A3C9A}.nchar .ar{display:block;color:#6B7A99;font-weight:700}
+.nchar p{font-size:13px;margin:6px 0 0;color:#33415f;line-height:1.5}
+.nchaps{display:grid;gap:10px}
+.nchap{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.92);border-radius:18px;padding:12px 14px;text-decoration:none;color:#14286B;box-shadow:0 4px 0 #D8E2F7;transition:transform .15s}
+.nchap:active{transform:translateY(2px)}
+.nchap .nn{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#3F7FEA,#7B6FE6);color:#fff;font:700 22px Fredoka,sans-serif;flex:none}
+.nchap div{flex:1}.nchap b{display:block;font-family:Fredoka,sans-serif;font-size:17px}.nchap .ar{color:#6B7A99;font-weight:700;font-size:13px}
+.nchap .go{color:#5B6BD6;font-size:18px}.ntest .nn{background:linear-gradient(135deg,#F2A93B,#E86C5D)}
+.nstory p.dia{background:#EEF3FF;border-radius:12px;padding:6px 8px}.nstory .who{color:#3B4FC4;font-family:Fredoka,sans-serif}
+.npts{margin:0;padding-inline-start:22px;display:grid;gap:8px}.npts li span{display:block}.npts li .ar{color:#6B7A99;font-size:13px}
+.nwords{display:flex;flex-wrap:wrap;gap:8px}
+.nword{border:0;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 0 #D8E2F7;cursor:pointer;text-align:center}
+.nword b{display:block;font-family:Fredoka,sans-serif;color:#2A3C9A;font-size:15px}.nword .ar{font-size:12px;color:#6B7A99}
