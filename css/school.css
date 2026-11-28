@@ -119,3 +119,36 @@ body{background:#fff!important}.top{background:#fff!important;border-bottom:1px 
 .uhero .k{font-family:Fredoka,Cairo,sans-serif!important;font-weight:600!important}
 .uhero .ar,.uhero p{font-family:Cairo,sans-serif!important}
 .vsoon{aspect-ratio:16/9;display:grid;place-items:center;background:#EEF3FB;border:2px dashed #CFE0FF;border-radius:16px;color:#1F3F99;font:700 16px Cairo,sans-serif;text-align:center;padding:16px}
+/* ===== v4: soft colourful look (blue · sky · lavender) ===== */
+html,body{background:#F3F6FF!important}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+ background:radial-gradient(45% 36% at 10% 6%,#C9DCFF 0,transparent 72%),radial-gradient(40% 34% at 95% 12%,#DCCEFF 0,transparent 72%),radial-gradient(46% 38% at 88% 80%,#C6E8FF 0,transparent 72%),radial-gradient(42% 36% at 6% 90%,#E2D6FF 0,transparent 72%),linear-gradient(180deg,#EEF3FF,#ECEBFF);
+ animation:skbg 26s ease-in-out infinite alternate}
+@keyframes skbg{to{transform:translate(-3%,2%) scale(1.06)}}
+header.top{background:rgba(255,255,255,.78)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hero,.uhero{background:linear-gradient(135deg,#2D5BB5 0%,#3E6FD0 45%,#6C63D9 100%)!important;box-shadow:0 14px 30px rgba(62,90,200,.25)!important}
+.hero::after{content:"";display:block!important;position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.sec,.card,.disc,.ex,.ucard{background:rgba(255,255,255,.9)!important}
+/* colourful app icons */
+.aicons .aicon:nth-child(6n+1) .ai{background:#2D5BB5;box-shadow:0 4px 0 #1F3F99}
+.aicons .aicon:nth-child(6n+2) .ai{background:#3B8BD9;box-shadow:0 4px 0 #2A6DB0}
+.aicons .aicon:nth-child(6n+3) .ai{background:#6A62D6;box-shadow:0 4px 0 #4E46B5}
+.aicons .aicon:nth-child(6n+4) .ai{background:#2F9FCF;box-shadow:0 4px 0 #2280A8}
+.aicons .aicon:nth-child(6n+5) .ai{background:#5470DC;box-shadow:0 4px 0 #3A55BA}
+.aicons .aicon:nth-child(6n+6) .ai{background:#8A6BD8;box-shadow:0 4px 0 #6B4FB8}
+.aicon .ai::after{content:"";position:absolute;left:10%;top:6%;width:80%;height:38%;border-radius:18px 18px 40px 40px;background:rgba(255,255,255,.16);pointer-events:none}
+.aicon:active .ai{transform:scale(.92) translateY(2px)!important}
+.aicon .ai img{transition:transform .25s}.aicon:hover .ai img{transform:scale(1.08) rotate(-4deg)}
+/* tap feedback */
+.tapring{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(108,99,217,.35);pointer-events:none;animation:tapr .5s ease-out forwards;z-index:5}
+@keyframes tapr{to{transform:scale(9);opacity:0}}
+button:active,.btn:active,.opt:active{transform:scale(.96)}
+/* Foxy alive */
+.foxyanim{animation:foxbob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes foxbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.foxywave{animation:foxin .9s cubic-bezier(.2,.9,.3,1.3) both,foxbob 3.2s 1s ease-in-out infinite}
+@keyframes foxin{0%{opacity:0;transform:translateY(40px) scale(.7)}60%{opacity:1;transform:translateY(-10px) scale(1.05) rotate(3deg)}100%{transform:none}}
+.sndbtn{border:0;cursor:pointer;background:#EEF1FF!important;color:#3B3FA0!important;font-size:16px}
+/* correct / wrong flashes */
+.opt.ok,.ok.opt{animation:okpop .35s}.opt.no,.no.opt{animation:shake .35s}
+@keyframes okpop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
