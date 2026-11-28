@@ -30,6 +30,10 @@ select.inp{width:100%;font:inherit;padding:12px;border-radius:14px;border:2px so
 .disc .small{font-size:12.5px;color:var(--mut);background:var(--mint2);border-radius:12px;padding:8px 10px;margin-top:8px}
 body{font-family:Nunito,Cairo,system-ui,sans-serif}
 
-:root{--g9:#1E40AF;--g7:#2563EB;--g6:#3B82F6;--g5:#38BDF8;--lime:#FF8A1F;--lime2:#FFB15C;--mint:#E8F2FF;--mint2:#F4F9FF;--or:#FF8A1F;--cream:#FFE3C2;--ink:#0E1B3D;--mut:#5B6B8A;--line:#DCE8FA;--bg:#F5F9FF}
-.hero{background:linear-gradient(135deg,#1D4ED8 0%,#2563EB 40%,#38BDF8 100%)!important}.uhero{background:linear-gradient(120deg,#2563EB,#38BDF8)!important}
+:root{--g9:#1565E0;--g7:#1E7BFF;--g6:#3B8EFF;--g5:#5FB0FF;--lime:#FFFFFF;--lime2:#EAF4FF;--or:#1E7BFF;--cream:#EAF4FF;--mint:#EEF5FF;--mint2:#F7FAFF;--ink:#0F2547;--mut:#5A6E8F;--line:#E2ECFA;--bg:#FFFFFF}
+body{background:#fff!important}
+.hero{background:linear-gradient(135deg,#1E7BFF 0%,#4FA3FF 55%,#8CCBFF 100%)!important}.uhero{background:linear-gradient(120deg,#1E7BFF,#6BB8FF)!important}
+.hero .badge,.hero .tag,.uhero .badge{color:#1565E0!important}
+.ucard{background:#fff!important;border-color:#E2ECFA!important}
+.auth{background:radial-gradient(circle at 20% 10%,#DDEBFF 0,transparent 45%),radial-gradient(circle at 90% 90%,#E8F3FF 0,transparent 45%),#fff!important}
 .auth .duo img,.duo img{max-height:240px}
