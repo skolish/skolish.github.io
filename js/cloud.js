@@ -1,7 +1,7 @@
 /* Skolish — Google sign-in + approval gate (Firebase project shared with Lingo Planet, separate sk_* collections) */
 window.SK_CFG={
   owner:'diaamagdy4112000@gmail.com',
-  firebase:{apiKey:"AIzaSyCtuI4ID7jVpBCGsRij4b-T8vaniSTL8h0",authDomain:"lingo-planet.firebaseapp.com",projectId:"lingo-planet",storageBucket:"lingo-planet.firebasestorage.app",messagingSenderId:"480687769420",appId:"1:480687769420:web:6e3087fb7e998e968071e9"}
+  firebase:{apiKey:"AIzaSyCtuI4ID7jVpBCGsRij4b-T8vaniSTL8h0",authDomain:(/github\.io$/.test(location.hostname)?location.hostname:"lingo-planet.firebaseapp.com"),projectId:"lingo-planet",storageBucket:"lingo-planet.firebasestorage.app",messagingSenderId:"480687769420",appId:"1:480687769420:web:6e3087fb7e998e968071e9"}
 };
 const CLOUD={ok:false,user:null,doc:null,pub:null,auth:null,db:null,
   async init(cb){
