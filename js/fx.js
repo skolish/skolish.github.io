@@ -42,4 +42,19 @@
  }
  new MutationObserver(()=>decorate()).observe(document.documentElement,{childList:true,subtree:true});
  document.addEventListener('DOMContentLoaded',decorate);
+ // ---- Foxy poses + encouragement ----
+ const POSES=['foxy-thumb','foxy-cool','foxy-great','foxy-cando','foxy-book','foxy-think','foxy-head'];
+ const CHEERS=[['🔥','3 صح ورا بعض! كمّل يا بطل','foxy-great'],['🌟','إنت ماشي صاروخ!','foxy-cool'],['💪','برافو! مستواك بيعلى','foxy-thumb'],['🏆','ممتاز! كده إنت جاهز للامتحان','foxy-cando'],['🚀','5 صح! مفيش حاجة توقفك','foxy-great']];
+ const MOTIV=['كل تمرين بتحله بيقرّبك من الدرجة النهائية 💪','إنت أشطر مما تتخيل! 🌟','خطوة صغيرة كل يوم = نتيجة كبيرة 🚀','يلا نكسب نقاط النهارده ⭐','الغلط أول طريق الصح، كمّل 😉'];
+ let streak=0;
+ const _pr=praise;window.praise=function(ok){_pr(ok);if(ok){streak++;if(streak===3||streak===5||streak%8===0){const c=CHEERS[Math.floor(Math.random()*CHEERS.length)];cheer(c[0]+' '+c[1].replace(/^\d+/,streak),c[2]);}}else streak=0;};
+ window.sfx=function(ok){const now=Date.now();if(now-lastSfx<250)return;lastSfx=now;window.praise(!!ok);};
+ function cheer(t,pose){const d=document.createElement('div');d.className='cheer';d.innerHTML=`<img src="img/${pose}.png" alt="">${t}`;document.body.appendChild(d);setTimeout(()=>clip('ok5'),150);setTimeout(()=>d.remove(),1900);}
+ window.cheer=cheer;
+ function poses(){
+  const uh=document.querySelector('.uhero img.ch');if(uh&&!uh.dataset.posed){const mm=(location.hash||'').match(/unit-(\d)/);const n=mm?+mm[1]:1;uh.src='img/'+POSES[(n-1)%POSES.length]+'.png';uh.dataset.posed=1;}
+  const hero=null;if(hero){const m=document.createElement('div');m.className='motiv';m.textContent=MOTIV[Math.floor(Math.random()*MOTIV.length)];const t=hero.querySelector('h1');if(t&&t.parentNode)t.parentNode.insertBefore(m,t.nextSibling);}
+ }
+ new MutationObserver(()=>poses()).observe(document.documentElement,{childList:true,subtree:true});
+
 })();

@@ -152,3 +152,26 @@ button:active,.btn:active,.opt:active{transform:scale(.96)}
 /* correct / wrong flashes */
 .opt.ok,.ok.opt{animation:okpop .35s}.opt.no,.no.opt{animation:shake .35s}
 @keyframes okpop{50%{transform:scale(1.06)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* ===== v5: brighter + cartoon logo ===== */
+:root{--lime:#7FA8FF;--lime2:#B9CCFF;--cream:#E6ECFF;--or2:#EEF1FF}
+html,body{background:#F4F7FF!important}
+body::before{background:radial-gradient(45% 36% at 8% 6%,#BFD8FF 0,transparent 72%),radial-gradient(42% 34% at 96% 10%,#DCCBFF 0,transparent 72%),radial-gradient(48% 40% at 90% 82%,#BDEBFF 0,transparent 72%),radial-gradient(42% 36% at 4% 92%,#FFDDF0 0,transparent 70%),radial-gradient(30% 26% at 50% 45%,#E9F3FF 0,transparent 70%),linear-gradient(180deg,#F2F6FF,#F3F0FF)!important}
+.auth{background:transparent!important}
+.auth .box{background:rgba(255,255,255,.88)!important;border-radius:28px;box-shadow:0 18px 40px rgba(90,110,200,.15)}
+.hero,.uhero{background:linear-gradient(135deg,#4E8EF7 0%,#6E8CF6 50%,#9B82F2 100%)!important}
+.hero h1,.uhero h1,.hero b,.uhero b{color:#fff!important;text-shadow:0 2px 0 rgba(30,50,140,.25)}
+.hero h1 span{color:#fff!important}
+h1,h2,h3,.sub,.sec-h h2,.secbar b,.ucard h3{font-family:Fredoka,Cairo,sans-serif!important;font-weight:600!important;color:#2A3C9A}
+.b-lime{background:#5B7CF0!important;color:#fff!important}
+/* cartoon logo */
+.sklogo{display:inline-flex;align-items:flex-end;font-family:Fredoka,sans-serif;font-weight:700;font-size:30px;line-height:1;letter-spacing:.5px;direction:ltr;user-select:none}
+.sklogo i{font-style:normal;display:inline-block;color:#fff;-webkit-text-stroke:0;paint-order:stroke fill;text-shadow:0 3px 0 rgba(40,50,140,.28);animation:sklb 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.12s);padding:0 .5px}
+.sklogo i:nth-child(7n+1){color:#3D6FE8}.sklogo i:nth-child(7n+2){color:#4FA3F2}.sklogo i:nth-child(7n+3){color:#7A6BE6}.sklogo i:nth-child(7n+4){color:#3D6FE8}.sklogo i:nth-child(7n+5){color:#35B0E8}.sklogo i:nth-child(7n+6){color:#8E6FE6}.sklogo i:nth-child(7n+7){color:#4F7BF0}
+@keyframes sklb{0%,60%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-5px) rotate(-6deg)}40%{transform:translateY(0) rotate(4deg)}}
+.sklogo.big{font-size:56px;margin:6px auto 2px}
+.sklogo.big i{text-shadow:0 4px 0 rgba(40,50,140,.22),0 0 0 #fff}
+.logo .sklogo{font-size:28px}
+.motiv{margin:10px 0 0;font:700 15px Cairo,sans-serif;color:#fff;opacity:.95;animation:up .6s both}
+.cheer{position:fixed;left:50%;top:18%;z-index:999;transform:translateX(-50%);background:#fff;color:#3A3FB0;font:800 20px Cairo,Fredoka,sans-serif;padding:12px 22px;border-radius:22px;box-shadow:0 14px 30px rgba(70,80,200,.25);display:flex;align-items:center;gap:10px;animation:cheer 1.8s ease both;pointer-events:none}
+.cheer img{width:54px;height:54px;object-fit:contain}
+@keyframes cheer{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.05)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}

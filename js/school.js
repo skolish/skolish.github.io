@@ -46,18 +46,18 @@ function render(){stopAll();hidePop();closeModal();loadSprite(0);const v=(locati
  return vHome();}
 function topBar(back){const ini=(PROFILE?PROFILE.name:'?').trim().charAt(0).toUpperCase();
  return `<header class="top"><div class="in">${back?`<button class="pill p-mint" onclick="go('home')">← الرئيسية</button>`:''}
-  <a class="logo" href="#home"><img class="wordmark" src="img/logo.png" alt="Skolish"></a><span class="sp"></span>
+  <a class="logo" href="#home"><span class="sklogo" aria-label="Skolish">${'Skolish'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span></a><span class="sp"></span>
   <span class="pill p-or">🔥 ${PROFILE.streak||0}</span><span class="pill p-g">⭐ ${PROFILE.xp||0}</span><button class="avatar" title="حسابي" onclick="go('me')">${esc(ini)}</button></div></header>`;}
 /* ---------- welcome ---------- */
 function vWelcome(){
- if(!CLOUD.ok){app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-think.png" alt="Foxy"></div><img class="wm" src="img/logo.png" alt="Skolish"><p class="ar" style="font-weight:800;margin:14px 0">⚠️ مش قادرين نوصل للسيرفر. اتأكد إن النت شغال وجرّب تاني.</p><button class="btn b-g" style="width:100%;justify-content:center" onclick="location.reload()">🔄 حاول تاني</button></div></div>`;return;}
+ if(!CLOUD.ok){app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-think.png" alt="Foxy"></div><span class="sklogo big" aria-label="Skolish">${'Skolish'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span><p class="ar" style="font-weight:800;margin:14px 0">⚠️ مش قادرين نوصل للسيرفر. اتأكد إن النت شغال وجرّب تاني.</p><button class="btn b-g" style="width:100%;justify-content:center" onclick="location.reload()">🔄 حاول تاني</button></div></div>`;return;}
  app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-fun.png" alt="Foxy"></div>
- <img class="wm" src="img/logo.png" alt="Skolish"><div class="en" style="font-weight:700;color:var(--mut);margin:2px 0 8px;letter-spacing:.3px">Learn · Practice · Play · Improve</div><div class="ar" style="font-weight:800;color:var(--mut);margin-bottom:14px">أنا فوكسي 🦊 — هذاكر معاك إنجليزي الثانوية العامة خطوة بخطوة!</div>
+ <span class="sklogo big" aria-label="Skolish">${'Skolish'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span><div class="en" style="font-weight:700;color:var(--mut);margin:2px 0 8px;letter-spacing:.3px">Learn · Practice · Play · Improve</div><div class="ar" style="font-weight:800;color:var(--mut);margin-bottom:14px">أنا فوكسي 🦊 — هذاكر معاك إنجليزي الثانوية العامة خطوة بخطوة!</div>
  ${DISCLAIMER}<label class="agree ar"><input type="checkbox" id="ok"> قرأت التنويه وفهمته</label>
  <button class="btn gbtn" id="go"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">سجّل دخول بحساب جوجل (Gmail)</button></div></div>`;
  $('#go').onclick=async()=>{if(!$('#ok').checked){toast('📌 اقرا التنويه وعلّم على «فهمته»');return;}await CLOUD.google();};}
 function vRegister(){const u=CLOUD.user;
- app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-cando.png" alt="Foxy"></div><img class="wm" src="img/logo.png" alt="Skolish">
+ app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-cando.png" alt="Foxy"></div><span class="sklogo big" aria-label="Skolish">${'Skolish'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span>
  <h2 class="ar" style="margin:10px 0 4px">خطوة أخيرة 👋</h2><p class="ar" style="color:var(--mut);font-weight:700;margin-bottom:12px">اكتب بياناتك علشان الأدمن يفعّلك</p>
  <label class="fld"><span>الجيميل</span><input value="${esc(u.email)}" disabled dir="ltr"></label>
  <label class="fld"><span>اسمك بالكامل</span><input id="nm" placeholder="اكتب اسمك" maxlength="40" value="${esc(u.displayName||'')}"></label>
@@ -67,7 +67,7 @@ function vRegister(){const u=CLOUD.user;
  <button class="btn b-soft" style="width:100%;justify-content:center;margin-top:8px" onclick="CLOUD.logout()">↩️ حساب تاني</button></div></div>`;
  $('#go').onclick=async()=>{const n=$('#nm').value.trim();if(n.length<3){toast('✍️ اكتب اسمك بالكامل');return;}$('#go').disabled=true;try{await CLOUD.register(n,$('#gr').value,$('#ph').value.trim());render();}catch(e){toast('⚠️ حصلت مشكلة ('+(e.code||e.message||'')+')، جرّب تاني');$('#go').disabled=false;console.warn(e);}};}
 function vWait(){const d=CLOUD.doc||{},rej=d.status==='rejected';const wa=((CLOUD.pub&&CLOUD.pub.whatsapp)||[]).filter(Boolean);const gn=['','أولى','تانية','تالتة'][d.grade||1]+' ثانوي';
- app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/${rej?'foxy-think':'foxy-book'}.png" alt="Foxy"></div><img class="wm" src="img/logo.png" alt="Skolish">
+ app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/${rej?'foxy-think':'foxy-book'}.png" alt="Foxy"></div><span class="sklogo big" aria-label="Skolish">${'Skolish'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span>
  <h2 class="ar" style="margin:12px 0 6px">${rej?'طلبك محتاج مراجعة ⚠️':'طلبك وصل ✅'}</h2>
  <p class="ar" style="font-weight:700;color:var(--mut);line-height:1.8">أهلاً <b>${esc(d.name||'')}</b>! ${rej?'كلّم الأدمنز علشان نراجع طلبك.':`طلب تفعيل <b>${gn}</b> مستني موافقة الأدمن. لو حابب تشترك وتفعّل حسابك، كلّم الأدمنز وابعتلهم الجيميل بتاعك.`}</p>
  <div class="card" style="padding:12px;margin:12px 0;direction:ltr;font-weight:800">${esc(CLOUD.user.email)}</div>
@@ -91,7 +91,7 @@ function vHome(){const first=PROFILE.name.split(' ')[0];const tb=(PROFILE.tests|
   <div class="bc bc-game"><h3>✍️ Writing Lab</h3><p class="ar">من الجملة للمقال والإيميل والترجمة — خطوة بخطوة.</p><a class="btn b-lime" href="#writing">ادخل المعمل</a><div class="em">🖊️</div></div>
   <div class="bc bc-me"><h3>🧩 Mistakes Bank</h3><p class="ar">كل سؤال غلطت فيه بيتسجل هنا لحد ما تحله صح.</p><a class="btn b-lime" href="#mistakes">راجع أخطاءك</a><div class="em">🧠</div></div>
   <div class="bc bc-cert"><h3>📈 My Progress</h3><p class="ar">نقطك، سلسلة أيامك، ونتايج امتحاناتك — وتقرير لولي الأمر.</p><a class="btn b-w" href="#me">حسابي</a><div class="em">🏅</div></div></div>
- <div class="foot"><img src="img/logo.png" alt="Skolish" style="height:34px;margin:0 auto 6px">Learn. Practice. Play. Improve.<br><a href="#about" class="ar">تنويه وعن التطبيق</a></div></main>`;updateProg();}
+ <div class="foot"><span class="sklogo" aria-label="Skolish">${'Skolish'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span>Learn. Practice. Play. Improve.<br><a href="#about" class="ar">تنويه وعن التطبيق</a></div></main>`;updateProg();}
 /* ---------- extra exercise types: two-of-five, spelling, open answers ---------- */
 const OPN={};
 function twoInner(id,d){return d.items.map((it,i)=>`<div class="it"><span class="qn">${i+1}.</span><span class="qt">${T(it.q)}</span><span class="opts">${it.o.map((o,k)=>`<button class="opt" data-two="${id}" data-i="${i}" data-k="${k}">${esc(o)}</button>`).join('')}</span><span class="mark" id="mk-${id}-${i}"></span></div>`).join('')+`<div class="ex-foot"><span class="ar" style="color:var(--mut);font-size:13px;margin-inline-end:auto">✌️ اختار إجابتين</span><button class="btn b-soft" onclick="resetEx('${id}')">↻ Try again</button></div>`;}
@@ -179,7 +179,7 @@ function vUnit(n,SEC){CUR=n;SEC=SEC||'';loadSprite(0);loadSprite(n);const u=UNIT
   <div class="gcard gc2"><div class="em">🔤</div><h3>Spelling Bee</h3><p class="ar">اسمع الكلمة ورتّب حروفها.</p><div class="best" id="best-spell"></div><button class="btn b-w" onclick="gSpell()">▶ Play</button></div>
   <div class="gcard gc3"><div class="em">⚡</div><h3>Speed Challenge</h3><p class="ar">٤٥ ثانية: الجملة صح ولا غلط؟ (كلمات وقواعد)</p><div class="best" id="best-speed"></div><button class="btn b-w" onclick="gSpeed()">▶ Play</button></div></div></section>`;
  /* test */
- H+=`<section class="sec" id="s-test">${secH('📝','Unit '+n+' Test','امتحان الوحدة بمواصفات الورقة الرسمية — ٣٠ درجة','test')}<div id="testArea"></div></section><div class="foot"><img src="img/logo.png" alt="Skolish" style="height:30px;margin:0 auto"></div></main>`;
+ H+=`<section class="sec" id="s-test">${secH('📝','Unit '+n+' Test','امتحان الوحدة بمواصفات الورقة الرسمية — ٣٠ درجة','test')}<div id="testArea"></div></section><div class="foot"><span class="sklogo" aria-label="Skolish">${'Skolish'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span></div></main>`;
  app.innerHTML=H;scrollTo(0,0);
  renderVocab(0);renderWP(0);renderGram(0);renderParas();renderBests();testStart();updateProg(n);
  $$('.sec').forEach(x=>x.classList.toggle('hide',!SEC||x.id!=='s-'+SEC));if(SEC){const h=$('.uhero');if(h)h.classList.add('hide');}mwInit();tileMarks(n);
