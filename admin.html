@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skolish · لوحة التحكم</title><link rel="icon" href="img/favicon.png"><meta name="theme-color" content="#1F3F99"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,sans-serif;background:#F6F8FC;color:#14213D}
+.top{background:#fff;border-bottom:1px solid #E6EAF2;padding:12px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.top img{height:30px}.top b{font-size:18px}.sp{flex:1}
+.w{max-width:1100px;margin:0 auto;padding:18px}
+.btn{border:0;border-radius:12px;padding:9px 14px;font:800 14px Cairo,sans-serif;cursor:pointer;background:#1F3F99;color:#fff;box-shadow:0 3px 0 #14286B}
+.btn.s{background:#EEF3FB;color:#1F3F99;box-shadow:none}.btn.r{background:#FDECEC;color:#C0392B;box-shadow:none}.btn.g{background:#E7F7EE;color:#1E874B;box-shadow:none}
+.btn:disabled{opacity:.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kp{background:#fff;border:1px solid #E6EAF2;border-radius:16px;padding:14px}.kp b{font-size:28px;display:block;color:#1F3F99}.kp span{color:#667085;font-weight:700}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar input,.bar select{border:1px solid #DCE3EF;border-radius:12px;padding:9px 12px;font:700 14px Cairo,sans-serif;background:#fff}
+.bar input{flex:1;min-width:200px}
+.tabs button{background:#fff;border:1px solid #DCE3EF;border-radius:99px;padding:7px 14px;font:800 14px Cairo;cursor:pointer;color:#1F3F99}.tabs button.on{background:#1F3F99;color:#fff;border-color:#1F3F99}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E6EAF2;border-radius:16px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid #EEF1F6;text-align:right;font-size:14px;vertical-align:middle}th{background:#F7F9FD;color:#475467}
+td.em{direction:ltr;text-align:left;font-family:Nunito,sans-serif;font-weight:700}
+.st{border-radius:99px;padding:3px 10px;font-weight:800;font-size:12px}.st.pending{background:#FFF6E0;color:#9A6B00}.st.approved{background:#E7F7EE;color:#1E874B}.st.rejected{background:#FDECEC;color:#C0392B}
+.gr{display:inline-flex;gap:4px}.gr label{display:inline-flex;align-items:center;gap:3px;border:1px solid #DCE3EF;border-radius:10px;padding:4px 8px;font-weight:800;cursor:pointer;background:#fff}
+.gr input{accent-color:#1F3F99;width:16px;height:16px}
+.box{background:#fff;border:1px solid #E6EAF2;border-radius:16px;padding:16px;margin-top:16px}
+.login{max-width:420px;margin:12vh auto;text-align:center;background:#fff;border:1px solid #E6EAF2;border-radius:22px;padding:28px}
+.login img.l{height:44px;margin-bottom:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14213D;color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;display:none;z-index:9}
+@media(max-width:760px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:8px solid #F6F8FC}td{border:0;padding:6px 12px}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head><body><div id="app"></div><div class="toast" id="toast"></div>
+<script>
+const CFG={owner:'diaamagdy4112000@gmail.com',firebase:{apiKey:"AIzaSyCtuI4ID7jVpBCGsRij4b-T8vaniSTL8h0",authDomain:"lingo-planet.firebaseapp.com",projectId:"lingo-planet",storageBucket:"lingo-planet.firebasestorage.app",messagingSenderId:"480687769420",appId:"1:480687769420:web:6e3087fb7e998e968071e9"}};
+firebase.initializeApp(CFG.firebase);const auth=firebase.auth(),db=firebase.firestore();
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200);};
+let ME=null,ALL=[],TAB='pending',STAFF={admins:[]},PUB={whatsapp:[]},OWNER=false;
+const GN={1:'أولى',2:'تانية',3:'تالتة'};
+function login(msg){$('#app').innerHTML=`<div class="login"><img class="l" src="img/logo.png" alt="Skolish"><h2>لوحة التحكم</h2><p style="color:#667085;font-weight:700">${msg||'ادخل بحساب الأدمن'}</p><button class="btn" id="g">سجّل دخول بجوجل</button>${ME?`<p><button class="btn s" onclick="auth.signOut()">خروج</button></p>`:''}</div>`;
+ $('#g').onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await auth.signInWithPopup(p);}catch(e){if(/popup|operation-not-supported/i.test(e.code||''))auth.signInWithRedirect(p);else toast(e.message);}};}
+auth.getRedirectResult().catch(()=>{});
+auth.onAuthStateChanged(async u=>{ME=u;if(!u)return login();OWNER=(u.email||'').toLowerCase()===CFG.owner;
+ try{const s=await db.collection('config').doc('sk_staff').get();STAFF=s.exists?s.data():{admins:[]};}catch(e){STAFF={admins:[]};}
+ if(!OWNER&&!(STAFF.admins||[]).includes((u.email||'').toLowerCase()))return login('الحساب ده مش أدمن ('+esc(u.email)+')');
+ try{const p=await db.collection('config').doc('sk_public').get();PUB=p.exists?p.data():{whatsapp:[]};}catch(e){}
+ await load();});
+async function load(){try{const q=await db.collection('sk_students').get();ALL=q.docs.map(d=>Object.assign({uid:d.id},d.data()));}catch(e){toast('⚠️ مفيش صلاحية: '+e.code);ALL=[];}draw();}
+function draw(){const c=k=>ALL.filter(s=>s.status===k).length;const q=($('#q')&&$('#q').value||'').toLowerCase(),fg=$('#fg')?$('#fg').value:'';
+ const list=ALL.filter(s=>(TAB==='all'||s.status===TAB)&&(!fg||String(s.grade)===fg)&&(!q||(s.name+' '+s.email+' '+(s.phone||'')).toLowerCase().includes(q))).sort((a,b)=>(b.created||0)-(a.created||0));
+ $('#app').innerHTML=`<div class="top"><img src="img/logo.png" alt=""><b>لوحة التحكم</b><span class="sp"></span><span style="font-weight:700;color:#667085;direction:ltr">${esc(ME.email)}</span><button class="btn s" onclick="auth.signOut()">خروج</button></div>
+ <div class="w"><div class="cards"><div class="kp"><b>${ALL.length}</b><span>كل الطلاب</span></div><div class="kp"><b>${c('pending')}</b><span>مستنيين موافقة</span></div><div class="kp"><b>${c('approved')}</b><span>متفعّلين</span></div>${[1,2,3].map(g=>`<div class="kp"><b>${ALL.filter(s=>s.status==='approved'&&s.grades&&s.grades[g]).length}</b><span>${GN[g]} ثانوي مفتوحة</span></div>`).join('')}</div>
+ <div class="bar tabs">${[['pending','⏳ مستنيين'],['approved','✅ متفعّلين'],['rejected','⛔ مرفوضين'],['all','الكل']].map(t=>`<button class="${TAB===t[0]?'on':''}" onclick="TAB='${t[0]}';draw()">${t[1]}</button>`).join('')}<span class="sp"></span><button class="btn s" onclick="load()">🔄 تحديث</button></div>
+ <div class="bar"><input id="q" placeholder="🔍 دوّر بالاسم أو الجيميل أو الرقم" value="${esc(q)}" oninput="draw();this.focus();this.setSelectionRange(this.value.length,this.value.length)"><select id="fg" onchange="draw()"><option value="">كل السنين</option>${[1,2,3].map(g=>`<option value="${g}" ${fg==g?'selected':''}>${GN[g]} ثانوي</option>`).join('')}</select></div>
+ <table><thead><tr><th>الاسم</th><th>الجيميل</th><th>السنة المطلوبة</th><th>الحالة</th><th>السنين المفتوحة</th><th>إجراءات</th></tr></thead><tbody>
+ ${list.map(s=>`<tr><td><b>${esc(s.name)}</b>${s.phone?`<br><a href="https://wa.me/2${esc(s.phone.replace(/\D/g,'').replace(/^2/,''))}" target="_blank" style="color:#1E874B;font-weight:800;direction:ltr">${esc(s.phone)}</a>`:''}<br><small style="color:#98A2B3">${s.created?new Date(s.created).toLocaleDateString('ar-EG'):''}${s.xp?` · ⭐ ${s.xp}`:''}</small></td>
+  <td class="em">${esc(s.email)}</td><td>${GN[s.grade]||'-'} ثانوي</td><td><span class="st ${s.status}">${{pending:'مستني',approved:'متفعّل',rejected:'مرفوض'}[s.status]||s.status}</span></td>
+  <td><span class="gr">${[1,2,3].map(g=>`<label><input type="checkbox" ${s.grades&&s.grades[g]?'checked':''} onchange="setGrade('${s.uid}',${g},this.checked)">${GN[g]}</label>`).join('')}</span></td>
+  <td>${s.status!=='approved'?`<button class="btn g" onclick="approve('${s.uid}')">✅ فعّل ${GN[s.grade]||''}</button>`:''} ${s.status!=='rejected'?`<button class="btn r" onclick="setStatus('${s.uid}','rejected')">⛔ ارفض/اقفل</button>`:''} ${OWNER?`<button class="btn s" onclick="del('${s.uid}')">🗑</button>`:''}</td></tr>`).join('')||`<tr><td colspan="6" style="text-align:center;color:#98A2B3;padding:24px">مفيش طلاب هنا</td></tr>`}
+ </tbody></table>
+ <div class="box"><h3 style="margin-top:0">💬 أرقام واتساب الأدمنز <small style="color:#667085">(بتظهر للطالب علشان يشترك)</small></h3><div class="bar"><input id="wa" value="${esc((PUB.whatsapp||[]).join(', '))}" placeholder="2010xxxxxxxx, 2011xxxxxxxx" dir="ltr" ${OWNER?'':'disabled'}>${OWNER?`<button class="btn" onclick="saveWA()">حفظ</button>`:''}</div></div>
+ ${OWNER?`<div class="box"><h3 style="margin-top:0">👥 الأدمنز المساعدين <small style="color:#667085">(يقدروا يفعّلوا ويقفلوا الطلاب)</small></h3><div class="bar"><input id="ad" value="${esc((STAFF.admins||[]).join(', '))}" placeholder="admin1@gmail.com, admin2@gmail.com" dir="ltr"><button class="btn" onclick="saveStaff()">حفظ</button></div></div>`:''}
+ </div>`;}
+const upd=(uid,data)=>db.collection('sk_students').doc(uid).set(data,{merge:true});
+async function approve(uid){const s=ALL.find(x=>x.uid===uid);const g=Object.assign({},s.grades||{});g[s.grade||1]=true;await upd(uid,{status:'approved',grades:g,approvedBy:ME.email,approvedAt:Date.now()});Object.assign(s,{status:'approved',grades:g});toast('✅ اتفعّل');draw();}
+async function setGrade(uid,g,on){const s=ALL.find(x=>x.uid===uid);const gr=Object.assign({},s.grades||{});if(on)gr[g]=true;else delete gr[g];const st=Object.keys(gr).length?'approved':(s.status==='approved'?'pending':s.status);await upd(uid,{grades:gr,status:st});Object.assign(s,{grades:gr,status:st});toast(on?'🔓 اتفتحت '+GN[g]+' ثانوي':'🔒 اتقفلت '+GN[g]+' ثانوي');draw();}
+async function setStatus(uid,st){const s=ALL.find(x=>x.uid===uid);await upd(uid,{status:st,grades:{}});Object.assign(s,{status:st,grades:{}});toast('⛔ اتقفل');draw();}
+async function del(uid){if(!confirm('امسح الطالب ده نهائيًا؟'))return;await db.collection('sk_students').doc(uid).delete();ALL=ALL.filter(x=>x.uid!==uid);toast('🗑 اتمسح');draw();}
+async function saveWA(){const a=$('#wa').value.split(/[,\s]+/).map(x=>x.trim()).filter(Boolean);await db.collection('config').doc('sk_public').set({whatsapp:a},{merge:true});PUB.whatsapp=a;toast('✅ اتحفظ');}
+async function saveStaff(){const a=$('#ad').value.split(/[,\s]+/).map(x=>x.trim().toLowerCase()).filter(x=>x.includes('@'));await db.collection('config').doc('sk_staff').set({admins:a});STAFF.admins=a;toast('✅ اتحفظ');}
+</script></body></html>

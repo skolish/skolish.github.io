@@ -16,7 +16,7 @@ const img=(k,cls)=>`<img class="${cls||''}" src="${WIMG(k)}" alt="" loading="laz
 /* ---------- local profile ---------- */
 const PKEY='lps_profile_v2';let PROFILE=null;
 try{PROFILE=JSON.parse(localStorage.getItem(PKEY)||'null');}catch(e){}
-function psave(){try{localStorage.setItem(PKEY,JSON.stringify(PROFILE));}catch(e){}}
+function psave(){try{localStorage.setItem(PKEY,JSON.stringify(PROFILE));}catch(e){}try{CLOUD.saveProg(PROFILE);}catch(e){}}
 const API={saveProg:psave};
 function prog(n){PROFILE.prog=PROFILE.prog||{};PROFILE.prog['u'+n]=PROFILE.prog['u'+n]||{};return PROFILE.prog['u'+n];}
 function unitActs(n){const u=UNITS[n];const a=['cv','cvq','cvf','voc','wp','xw','xp','vs'];u.READING.forEach(r=>a.push(r.id));u.GRAMMAR.forEach(g=>a.push(g.id));a.push('wr','game','test');return a;}
@@ -33,7 +33,9 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 addEventListener('hashchange',render);
 function go(v){if(location.hash==='#'+v)render();else location.hash=v;}
 function render(){stopAll();hidePop();closeModal();loadSprite(0);const v=(location.hash||'').slice(1);
- if(!PROFILE)return vWelcome();
+ if(CLOUD.ok){if(!CLOUD.user)return vWelcome();if(!CLOUD.doc&&!CLOUD.isOwner())return vRegister();if(!CLOUD.anyGranted())return vWait();
+   const nm=(CLOUD.doc&&CLOUD.doc.name)||(CLOUD.user.displayName||'Student');if(!PROFILE||PROFILE.uid!==CLOUD.user.uid){const old=PROFILE&&!PROFILE.uid?PROFILE:{};PROFILE=Object.assign({xp:0,streak:1,last:new Date().toDateString(),prog:{},tests:{},mist:[]},old,CLOUD.doc&&CLOUD.doc.prog?{prog:CLOUD.doc.prog,tests:CLOUD.doc.tests||{},xp:CLOUD.doc.xp||0,streak:CLOUD.doc.streak||1}:{},{uid:CLOUD.user.uid,name:nm,grade:'sec'+((CLOUD.doc&&CLOUD.doc.grade)||1)});psave();}}
+ else if(!PROFILE)return vWelcome();
  if(v==='unit-1'||v.startsWith('unit-1/'))return vUnit(1,v.split('/')[1]||'');
  if(v==='writing')return vWriting();
  if(v==='mistakes')return vMistakes();
@@ -46,22 +48,39 @@ function topBar(back){const ini=(PROFILE?PROFILE.name:'?').trim().charAt(0).toUp
   <a class="logo" href="#home"><img class="wordmark" src="img/logo.png" alt="Skolish"></a><span class="sp"></span>
   <span class="pill p-or">🔥 ${PROFILE.streak||0}</span><span class="pill p-g">⭐ ${PROFILE.xp||0}</span><button class="avatar" title="حسابي" onclick="go('me')">${esc(ini)}</button></div></header>`;}
 /* ---------- welcome ---------- */
-function vWelcome(){app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-speak.png" alt="Foxy"></div>
+function vWelcome(){
+ if(!CLOUD.ok){app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-think.png" alt="Foxy"></div><img class="wm" src="img/logo.png" alt="Skolish"><p class="ar" style="font-weight:800;margin:14px 0">⚠️ مش قادرين نوصل للسيرفر. اتأكد إن النت شغال وجرّب تاني.</p><button class="btn b-g" style="width:100%;justify-content:center" onclick="location.reload()">🔄 حاول تاني</button></div></div>`;return;}
+ app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-fun.png" alt="Foxy"></div>
  <img class="wm" src="img/logo.png" alt="Skolish"><div class="en" style="font-weight:700;color:var(--mut);margin:2px 0 8px;letter-spacing:.3px">Learn · Practice · Play · Improve</div><div class="ar" style="font-weight:800;color:var(--mut);margin-bottom:14px">أنا فوكسي 🦊 — هذاكر معاك إنجليزي الثانوية العامة خطوة بخطوة!</div>
- <label class="fld"><span>اسمك</span><input id="nm" placeholder="اكتب اسمك" maxlength="30"></label>
- <label class="fld"><span>سنتك</span><select id="gr" class="inp"><option value="sec1">أولى ثانوي</option><option value="sec2" disabled>تانية ثانوي (قريبًا)</option><option value="sec3" disabled>تالتة ثانوي (قريبًا)</option></select></label>
  ${DISCLAIMER}<label class="agree ar"><input type="checkbox" id="ok"> قرأت التنويه وفهمته</label>
- <button class="btn b-g" style="width:100%;justify-content:center;font-size:17px" id="go">يلا نبدأ 🚀</button>
- <div class="note ar" style="margin-top:12px">نسخة معاينة: تقدّمك بيتحفظ على الجهاز ده.</div></div></div>`;
- const f=()=>{const n=$('#nm').value.trim();if(!n){toast('✍️ اكتب اسمك الأول');return;}if(!$('#ok').checked){toast('📌 اقرا التنويه وعلّم على «فهمته»');return;}PROFILE={name:n,grade:'sec1',xp:0,streak:1,last:new Date().toDateString(),prog:{},tests:{},mist:[]};psave();go('home');};
- $('#go').onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f();};}
+ <button class="btn gbtn" id="go"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">سجّل دخول بحساب جوجل (Gmail)</button></div></div>`;
+ $('#go').onclick=async()=>{if(!$('#ok').checked){toast('📌 اقرا التنويه وعلّم على «فهمته»');return;}await CLOUD.google();};}
+function vRegister(){const u=CLOUD.user;
+ app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-cando.png" alt="Foxy"></div><img class="wm" src="img/logo.png" alt="Skolish">
+ <h2 class="ar" style="margin:10px 0 4px">خطوة أخيرة 👋</h2><p class="ar" style="color:var(--mut);font-weight:700;margin-bottom:12px">اكتب بياناتك علشان الأدمن يفعّلك</p>
+ <label class="fld"><span>الجيميل</span><input value="${esc(u.email)}" disabled dir="ltr"></label>
+ <label class="fld"><span>اسمك بالكامل</span><input id="nm" placeholder="اكتب اسمك" maxlength="40" value="${esc(u.displayName||'')}"></label>
+ <label class="fld"><span>سنتك</span><select id="gr" class="inp"><option value="1">أولى ثانوي</option><option value="2">تانية ثانوي</option><option value="3">تالتة ثانوي</option></select></label>
+ <label class="fld"><span>رقم الموبايل / واتساب (اختياري)</span><input id="ph" placeholder="01xxxxxxxxx" maxlength="15" dir="ltr" inputmode="tel"></label>
+ <button class="btn b-g" style="width:100%;justify-content:center;font-size:17px" id="go">ابعت طلب التفعيل ✅</button>
+ <button class="btn b-soft" style="width:100%;justify-content:center;margin-top:8px" onclick="CLOUD.logout()">↩️ حساب تاني</button></div></div>`;
+ $('#go').onclick=async()=>{const n=$('#nm').value.trim();if(n.length<3){toast('✍️ اكتب اسمك بالكامل');return;}$('#go').disabled=true;try{await CLOUD.register(n,$('#gr').value,$('#ph').value.trim());render();}catch(e){toast('⚠️ حصلت مشكلة، جرّب تاني');$('#go').disabled=false;console.warn(e);}};}
+function vWait(){const d=CLOUD.doc||{},rej=d.status==='rejected';const wa=((CLOUD.pub&&CLOUD.pub.whatsapp)||[]).filter(Boolean);const gn=['','أولى','تانية','تالتة'][d.grade||1]+' ثانوي';
+ app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/${rej?'foxy-think':'foxy-book'}.png" alt="Foxy"></div><img class="wm" src="img/logo.png" alt="Skolish">
+ <h2 class="ar" style="margin:12px 0 6px">${rej?'طلبك محتاج مراجعة ⚠️':'طلبك وصل ✅'}</h2>
+ <p class="ar" style="font-weight:700;color:var(--mut);line-height:1.8">أهلاً <b>${esc(d.name||'')}</b>! ${rej?'كلّم الأدمنز علشان نراجع طلبك.':`طلب تفعيل <b>${gn}</b> مستني موافقة الأدمن. لو حابب تشترك وتفعّل حسابك، كلّم الأدمنز وابعتلهم الجيميل بتاعك.`}</p>
+ <div class="card" style="padding:12px;margin:12px 0;direction:ltr;font-weight:800">${esc(CLOUD.user.email)}</div>
+ ${wa.map(n=>`<a class="btn b-g" style="width:100%;justify-content:center;margin-top:8px;background:#25D366!important;box-shadow:0 3px 0 #1a9e4b!important" target="_blank" href="https://wa.me/${n.replace(/\D/g,'')}?text=${encodeURIComponent('عايز أفعّل Skolish ('+gn+') — '+CLOUD.user.email)}">💬 واتساب ${esc(n)}</a>`).join('')}
+ <button class="btn b-soft" style="width:100%;justify-content:center;margin-top:10px" id="rf">🔄 اتفعّلت؟ اضغط هنا</button>
+ <button class="btn b-soft" style="width:100%;justify-content:center;margin-top:8px" onclick="CLOUD.logout()">↩️ تسجيل خروج</button></div></div>`;
+ $('#rf').onclick=async()=>{await CLOUD.refresh();if(CLOUD.anyGranted())render();else toast('لسه مستني الموافقة ⏳');};}
 /* ---------- home ---------- */
 function vHome(){const first=PROFILE.name.split(' ')[0];const tb=(PROFILE.tests||{}).u1;
  app.innerHTML=topBar()+`<main class="wrapc">
  <section class="hero"><div class="tx"><span class="lv">أولى ثانوي · الترم الأول</span><h1>Hi, <span>${esc(first)}</span>! 👋</h1>
   <p class="ar">${rnd(['النهارده درس واحد يقربك من الدرجة النهائية 🎯','كمّل السلسلة 🔥 وما تكسرهاش!','كل تمرين بتحله = نقطة أقرب للـ 100% 💪'])}</p>
   <div class="stats3"><div class="stat"><b data-progt="all">0%</b><small>تقدّم الترم</small></div><div class="stat"><b>${tb?tb.best+'%':'—'}</b><small>امتحان الوحدة ١</small></div><div class="stat"><b>${(PROFILE.mist||[]).length}</b><small>بنك الأخطاء</small></div></div></div>
-  <div class="bubble">Hi! I'm <b>Foxy</b> 🦊<br>Let's master English together!</div><img class="ch" src="img/foxy-speak.png" alt="Foxy" data-say="Hi! I'm Foxy. Let's master English together!"></section>
+  <div class="bubble">Hi! I'm <b>Foxy</b> 🦊<br>Let's make studying fun!</div><img class="ch" src="img/foxy-fun.png" alt="Foxy" data-say="Hi! I'm Foxy. Let's make studying fun!"></section>
  <div class="tabsx" style="margin:6px 0 4px"><button class="on">📘 أولى ثانوي</button><button onclick="toast('🚀 تانية ثانوي جاية قريب')">🔒 تانية ثانوي</button><button onclick="toast('🚀 تالتة ثانوي جاية قريب')">🔒 تالتة ثانوي</button></div>
  <h2 class="fred" style="color:var(--g7);margin:20px 0 4px">📚 Units <span class="ar" style="font-size:15px;color:var(--mut)">· وحدات الترم الأول</span></h2>
  <div class="ugrid">${[1,2,3,4,5,6].map(n=>{const u=UNITS[n],s=G.soon.find(x=>x[0]===n);const open=!!u;const t=open?u.title:s[1],ar=open?u.ar:s[2],ic=open?u.icon:s[3];
@@ -246,13 +265,13 @@ function vMe(){const P=PROFILE,tb=(P.tests||{}).u1;const lv=[[0,'Beginner'],[100
  const rep=`تقرير متابعة — Skolish\nالطالب: ${P.name}\nالمستوى: ${lv} • ${P.xp||0} XP • 🔥 ${P.streak||0} يوم\nالوحدة الأولى: ${pct(1)}% من الأنشطة\nامتحان الوحدة: ${tb?tb.best+'% (آخر محاولة '+tb.last+'%)':'لم يُحل بعد'}\n${tb&&tb.secs?tb.secs.map(s=>'- '+s[0]+': '+s[1]+'/'+s[2]).join('\n'):''}\nأخطاء تنتظر المراجعة: ${(P.mist||[]).length}`;
  page('📈 My Progress','تقدّمك وتقرير ولي الأمر',`<div class="stats3 lt"><div class="stat" style="background:var(--mint)"><b>${P.xp||0}</b><small>XP · ${lv}</small></div><div class="stat" style="background:var(--mint)"><b>${P.streak||0} 🔥</b><small>أيام ورا بعض</small></div><div class="stat" style="background:var(--mint)"><b>${pct(1)}%</b><small>الوحدة ١</small></div></div>
   <div class="card pad" style="margin-top:14px"><h3 class="fred" style="color:var(--g7)">📄 Parent report · تقرير ولي الأمر</h3><pre class="ar" style="white-space:pre-wrap;font-family:Cairo">${esc(rep)}</pre><button class="btn b-g" id="cpy">📋 انسخ التقرير وابعته</button></div>
-  <div class="row" style="margin-top:14px"><button class="btn b-soft" onclick="if(confirmReset.w){localStorage.removeItem(PKEY);location.hash='';location.reload();}else{confirmReset.w=1;toast('اضغط تاني لمسح البيانات')}">🗑 بداية جديدة</button></div>`);
+  <div class="row" style="margin-top:14px"><button class="btn b-soft" onclick="CLOUD.ok&&CLOUD.logout().then(()=>{location.hash='';location.reload()})">↩️ تسجيل خروج</button><button class="btn b-soft" onclick="if(confirmReset.w){localStorage.removeItem(PKEY);location.hash='';location.reload();}else{confirmReset.w=1;toast('اضغط تاني لمسح البيانات')}">🗑 بداية جديدة</button></div>`);
  $('#cpy').onclick=()=>{try{navigator.clipboard.writeText(rep).then(()=>toast('✅ اتنسخ'),()=>toast('حدد النص وانسخه'));}catch(e){toast('حدد النص وانسخه');}};}
 function confirmReset(){}
 /* games data */
 UNITS[1].games={pairs:UNITS[1].GAMES.pairs.map(p=>[img(p[1]),p[1]]),spell:UNITS[1].GAMES.spell.map(p=>[img(p[1]),p[1]]),speed:UNITS[1].GAMES.speed};
 mixAll(UNITS);mixAll(CONVO);
-render();
+CLOUD.init(render);
 /* swap emoji glyphs for 3D Fluent images in cards */
 (function(){const E=window.EMOJI||{};const sw=root=>{(root||document).querySelectorAll('.use .e,.prep .e,.sec-h .ic,.ggrid .em,.bc .em').forEach(el=>{if(el.dataset.img)return;const t=el.textContent.trim();const f=E[t]||E[t.replace(/️/g,'')];if(f){el.dataset.img=1;el.innerHTML=`<img src="img/e/${f}" alt="${t}" style="width:1.25em;height:1.25em;object-fit:contain;vertical-align:middle">`;}});};
  new MutationObserver(()=>sw()).observe(document.getElementById('app'),{childList:true,subtree:true});sw();})();

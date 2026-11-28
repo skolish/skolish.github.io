@@ -86,3 +86,5 @@ body{background:#fff!important}.top{background:#fff!important;border-bottom:1px 
 .avatar{background:#1F3F99!important;color:#fff!important}
 .auth .duo img{height:260px!important;max-height:none!important;width:auto!important}
 .hero .lv{background:#fff!important;color:#1F3F99!important}
+.gbtn{width:100%;justify-content:center;font-size:17px;background:#fff!important;color:#1F2937!important;border:2px solid #DADCE0!important;box-shadow:0 3px 0 #DADCE0!important;gap:12px}.gbtn img{width:24px;height:24px}
+.auth .box .fld input:disabled{background:#F3F4F6;color:#6B7280}
