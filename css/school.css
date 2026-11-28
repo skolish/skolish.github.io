@@ -104,3 +104,17 @@ body{background:#fff!important}.top{background:#fff!important;border-bottom:1px 
 .tile b{font-size:16.5px!important;line-height:1.25}
 .tile .ar{margin-top:2px}
 .tile .tdone{position:absolute;top:10px;inset-inline-end:10px}
+/* unit sections as in-app icons */
+.aicons{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 10px;margin:22px 0 34px;padding:0 4px}
+@media(min-width:620px){.aicons{grid-template-columns:repeat(4,1fr)}}
+.aicon{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#14286B;-webkit-tap-highlight-color:transparent}
+.aicon .ai{position:relative;width:78px;height:78px;border-radius:24px;background:#2D5BB5;display:grid;place-items:center;box-shadow:0 4px 0 #1F3F99;transition:transform .12s}
+.aicon:active .ai,.aicon:hover .ai{transform:translateY(2px);box-shadow:0 2px 0 #1F3F99}
+.aicon .ai img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(10,25,70,.25))}
+.aicon b{margin-top:10px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:15px;line-height:1.15;text-align:center;color:#14286B}
+.aicon .ar{font-family:Cairo,sans-serif;font-weight:600;font-size:12px;color:#6B7A99;margin-top:1px;text-align:center}
+.aicon .tdone{position:absolute;top:-5px;inset-inline-end:-5px;width:22px;height:22px;border-radius:50%;background:#22A06B;border:2.5px solid #fff;display:none;font-style:normal}
+.aicon .tdone.ok{display:grid;place-items:center}.aicon .tdone.ok::after{content:"✓";color:#fff;font-size:12px;font-weight:900}
+.uhero h1,.hero h1,.secbar b,h1,h2{font-family:Fredoka,Nunito,Cairo,sans-serif!important;font-weight:600!important}
+.uhero .k{font-family:Fredoka,Cairo,sans-serif!important;font-weight:600!important}
+.uhero .ar,.uhero p{font-family:Cairo,sans-serif!important}
