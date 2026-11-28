@@ -1,7 +1,7 @@
 /* Skolish — Google sign-in + approval gate (Firebase project shared with Lingo Planet, separate sk_* collections) */
 window.SK_CFG={
   owner:'diaamagdy4112000@gmail.com',
-  firebase:{apiKey:"AIzaSyCtuI4ID7jVpBCGsRij4b-T8vaniSTL8h0",authDomain:"lingo-planet.firebaseapp.com",projectId:"lingo-planet",storageBucket:"lingo-planet.firebasestorage.app",messagingSenderId:"480687769420",appId:"1:480687769420:web:6e3087fb7e998e968071e9"}
+  firebase:{apiKey:"AIzaSyCtuI4ID7jVpBCGsRij4b-T8vaniSTL8h0",authDomain:(/github\.io$/.test(location.hostname)?location.hostname:"lingo-planet.firebaseapp.com"),projectId:"lingo-planet",storageBucket:"lingo-planet.firebasestorage.app",messagingSenderId:"480687769420",appId:"1:480687769420:web:6e3087fb7e998e968071e9"}
 };
 const CLOUD={ok:false,user:null,doc:null,pub:null,auth:null,db:null,
   async init(cb){
@@ -16,7 +16,7 @@ const CLOUD={ok:false,user:null,doc:null,pub:null,auth:null,db:null,
   },
   isOwner(){return CLOUD.user&&(CLOUD.user.email||'').toLowerCase()===SK_CFG.owner;},
   async google(){const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
-    try{await CLOUD.auth.signInWithPopup(p);}catch(e){if(/popup|operation-not-supported|web-storage/i.test(e.code||''))await CLOUD.auth.signInWithRedirect(p);else toast('⚠️ '+(e.message||e));}},
+    const mob=/Android|iPhone|iPad/i.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches;try{if(mob)await CLOUD.auth.signInWithRedirect(p);else await CLOUD.auth.signInWithPopup(p);}catch(e){if(/popup|operation-not-supported|web-storage|cancelled/i.test(e.code||''))await CLOUD.auth.signInWithRedirect(p);else toast('⚠️ '+(e.code||e.message||e));}},
   async register(name,grade,phone){const u=CLOUD.user;
     const doc={name,email:u.email,grade:+grade,phone:phone||'',status:'pending',created:Date.now()};
     await CLOUD.db.collection('sk_students').doc(u.uid).set(doc);CLOUD.doc=doc;},
