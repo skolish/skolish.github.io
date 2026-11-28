@@ -1,44 +1,44 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skolish · نزّل التطبيق</title><meta name="theme-color" content="#4C1D95"><link rel="icon" href="img/favicon.png">
+<title>Skolish · نزّل التطبيق</title><meta name="theme-color" content="#1D4ED8"><link rel="icon" href="img/favicon.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Skolish">
 <meta property="og:title" content="Skolish · إنجليزي الثانوية العامة"><meta property="og:description" content="نزّل تطبيق Skolish لإنجليزي الثانوية العامة — مجاني وفي ثواني"><meta property="og:image" content="https://skolish.github.io/img/icon-512.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Cairo,sans-serif;background:radial-gradient(circle at 20% 0,#E2D2FF,transparent 45%),#F7F3FF;color:#1E0B4B;min-height:100vh}
+body{margin:0;font-family:Cairo,sans-serif;background:radial-gradient(circle at 20% 0,#D6E8FF,transparent 45%),#F5F9FF;color:#0E1B3D;min-height:100vh}
 .w{max-width:480px;margin:0 auto;padding:22px 18px 40px;text-align:center}
 .ic{width:104px;border-radius:28px;box-shadow:0 12px 30px rgba(76,29,149,.3)}
-h1{font-family:Fredoka;color:#4C1D95;font-size:32px;margin:10px 0 0;direction:ltr}
-.s{color:#6B6385;font-weight:700;margin-top:2px}
+h1{font-family:Fredoka;color:#1D4ED8;font-size:32px;margin:10px 0 0;direction:ltr}
+.s{color:#5B6B8A;font-weight:700;margin-top:2px}
 .btn{display:flex;align-items:center;gap:14px;width:100%;border:0;cursor:pointer;font-family:inherit;text-decoration:none;text-align:right;border-radius:22px;padding:16px 18px;margin-top:16px}
 .btn .e{font-size:34px;line-height:1}
 .btn b{display:block;font-size:22px;font-weight:900}
 .btn small{display:block;font-size:14px;font-weight:700;opacity:.8}
-.b1{background:#fff;color:#4C1D95;border:3px solid #E6DCFF}
-.b2{background:#4C1D95;color:#fff;box-shadow:0 6px 0 #2a0b63}
-.b2:active{transform:translateY(3px);box-shadow:0 3px 0 #2a0b63}
-.or{color:#9A90B8;font-weight:800;margin-top:14px;font-size:14px}
+.b1{background:#fff;color:#1D4ED8;border:3px solid #DCE8FA}
+.b2{background:#1D4ED8;color:#fff;box-shadow:0 6px 0 #1E3A8A}
+.b2:active{transform:translateY(3px);box-shadow:0 3px 0 #1E3A8A}
+.or{color:#8DA0C0;font-weight:800;margin-top:14px;font-size:14px}
 .warn{display:none;background:#fff6d6;border:3px dashed #f0b400;border-radius:20px;padding:14px;margin-top:16px;font-weight:800;color:#5a4300}
-.warn a{display:block;margin-top:10px;background:#4C1D95;color:#fff;text-decoration:none;border-radius:16px;padding:12px;font-weight:900}
-.ok{display:none;background:#F1EAFF;border:2px solid #D4C2FF;color:#4C1D95;font-weight:900;border-radius:18px;padding:14px;margin-top:16px}
+.warn a{display:block;margin-top:10px;background:#1D4ED8;color:#fff;text-decoration:none;border-radius:16px;padding:12px;font-weight:900}
+.ok{display:none;background:#E8F2FF;border:2px solid #BFD8FF;color:#1D4ED8;font-weight:900;border-radius:18px;padding:14px;margin-top:16px}
 .vid{background:#fff;border-radius:24px;padding:14px;margin-top:26px;box-shadow:0 6px 20px rgba(30,11,75,.08)}
-.vid h2{margin:2px 0 10px;font-size:20px;color:#4C1D95}
+.vid h2{margin:2px 0 10px;font-size:20px;color:#1D4ED8}
 .vid video{width:100%;max-width:300px;border-radius:18px;background:#000;display:block;margin:0 auto}
-.more{margin-top:22px;text-align:right}.more summary{cursor:pointer;font-weight:800;color:#6B6385;text-align:center}
+.more{margin-top:22px;text-align:right}.more summary{cursor:pointer;font-weight:800;color:#5B6B8A;text-align:center}
 .more .c{background:#fff;border-radius:18px;padding:12px 16px;margin-top:10px;font-weight:700;font-size:15px}
-.k{background:#F1EAFF;color:#4C1D95;padding:1px 8px;border-radius:8px;white-space:nowrap}
+.k{background:#E8F2FF;color:#1D4ED8;padding:1px 8px;border-radius:8px;white-space:nowrap}
 /* steps modal */
 .m{position:fixed;inset:0;background:rgba(30,11,75,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .m.on{display:flex}
 .mb{background:#fff;width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:22px 20px 28px;text-align:right;animation:up .3s ease}
 @keyframes up{from{transform:translateY(100%)}}
-.mb h3{margin:0 0 6px;color:#4C1D95;font-size:22px;text-align:center}
-.st{display:flex;gap:12px;align-items:center;background:#F7F3FF;border-radius:16px;padding:12px;margin-top:10px;font-weight:800;font-size:17px}
-.st i{font-style:normal;background:#4C1D95;color:#fff;min-width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
+.mb h3{margin:0 0 6px;color:#1D4ED8;font-size:22px;text-align:center}
+.st{display:flex;gap:12px;align-items:center;background:#F5F9FF;border-radius:16px;padding:12px;margin-top:10px;font-weight:800;font-size:17px}
+.st i{font-style:normal;background:#1D4ED8;color:#fff;min-width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
 .st .ico{font-size:24px;margin-right:auto}
-.x{display:block;width:100%;margin-top:16px;border:0;border-radius:16px;padding:13px;font-family:inherit;font-weight:900;font-size:17px;background:#F1EAFF;color:#4C1D95}
+.x{display:block;width:100%;margin-top:16px;border:0;border-radius:16px;padding:13px;font-family:inherit;font-weight:900;font-size:17px;background:#E8F2FF;color:#1D4ED8}
 .ch{width:120px;margin-top:22px}
 .ch2{display:flex;justify-content:center;align-items:flex-end;margin-top:20px}.ch2 img{height:170px}.ch2 img+img{margin-right:-40px}
 </style></head><body><div class="w">
@@ -52,7 +52,7 @@ h1{font-family:Fredoka;color:#4C1D95;font-size:32px;margin:10px 0 0;direction:lt
 <div class="or">— أو —</div>
 <button class="btn b2" id="inst"><span class="e">📲</span><span><b>نزّله كتطبيق</b><small>أيقونة على موبايلك · مجاني وآمن · في ثواني</small></span></button>
 <div class="ok" id="done">✅ تم التنزيل! هتلاقي أيقونة <b>Skolish</b> على الشاشة الرئيسية — افتحها وابدأ المذاكرة 🚀</div>
-<div class="ok" id="already">✅ التطبيق متنزّل عندك بالفعل! <a href="app.html" style="color:#4C1D95">افتحه من هنا</a></div>
+<div class="ok" id="already">✅ التطبيق متنزّل عندك بالفعل! <a href="app.html" style="color:#1D4ED8">افتحه من هنا</a></div>
 
 <div class="vid"><h2>🎬 مش عارف تنزّله؟ شوف الفيديو ده</h2>
 <video src="video/howto.mp4" poster="img/howto.jpg" controls playsinline preload="none"></video></div>

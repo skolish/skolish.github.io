@@ -29,3 +29,7 @@ select.inp{width:100%;font:inherit;padding:12px;border-radius:14px;border:2px so
 .auth .wm{height:64px}
 .disc .small{font-size:12.5px;color:var(--mut);background:var(--mint2);border-radius:12px;padding:8px 10px;margin-top:8px}
 body{font-family:Nunito,Cairo,system-ui,sans-serif}
+
+:root{--g9:#1E40AF;--g7:#2563EB;--g6:#3B82F6;--g5:#38BDF8;--lime:#FF8A1F;--lime2:#FFB15C;--mint:#E8F2FF;--mint2:#F4F9FF;--or:#FF8A1F;--cream:#FFE3C2;--ink:#0E1B3D;--mut:#5B6B8A;--line:#DCE8FA;--bg:#F5F9FF}
+.hero{background:linear-gradient(135deg,#1D4ED8 0%,#2563EB 40%,#38BDF8 100%)!important}.uhero{background:linear-gradient(120deg,#2563EB,#38BDF8)!important}
+.auth .duo img,.duo img{max-height:240px}
