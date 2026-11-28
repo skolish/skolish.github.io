@@ -1,0 +1,31 @@
+.vc .pic img{width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));transition:transform .2s}
+.vc:hover .pic img{transform:scale(1.12) rotate(-4deg)}
+.vc .s{font-size:12.5px;color:var(--mut);padding:0 8px 10px;line-height:1.35}
+.it .pic img.sp-img{width:46px;height:46px;object-fit:contain}
+.mc .e img,.big-e img{width:64px;height:64px;object-fit:contain}
+.big-e img{width:110px;height:110px}
+.mdl.hide{display:none}
+select.inp{width:100%;font:inherit;padding:12px;border-radius:14px;border:2px solid var(--line)}
+.ucov span{font-size:34px}
+.trans-card.noar .tline .ar{display:none}
+@media(max-width:760px){.uses[style*="repeat(4"]{grid-template-columns:repeat(2,1fr)!important}}
+.tline .hl,.tline b.hl{display:inline;font-size:inherit;color:#0C6115;background:#fff3d6;border-radius:6px;padding:0 3px;text-transform:none;letter-spacing:0;margin:0}
+.stats3.lt .stat{background:var(--mint);color:var(--g9)}.stats3.lt .stat small{color:var(--mut)}
+.logo .wordmark{height:34px;width:auto;border-radius:0;background:none}
+.auth .duo,.duo{display:flex;justify-content:center;align-items:flex-end;gap:0;margin:0 auto}
+.auth .duo img,.duo img{width:46%;max-width:190px;filter:drop-shadow(0 12px 16px rgba(76,29,149,.25))}
+.auth .duo img:first-child{transform:translateX(12px)}
+.auth .wm{height:76px;width:auto;margin:6px auto 0}
+.disc{text-align:right;direction:rtl;background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:14px 0 10px;font-family:Cairo;font-size:14px;line-height:1.7;color:var(--ink)}
+.disc .dh{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--g7)}.disc .dh img{width:30px;height:30px;border-radius:9px}
+.disc ul{margin:6px 0;padding-right:18px}.disc li{margin-bottom:4px}
+.disc .en{direction:ltr;text-align:left;font-family:Nunito;font-size:12.5px;color:var(--mut);margin:6px 0 0}
+.agree{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:800;margin:6px 0 12px;cursor:pointer}.agree input{width:20px;height:20px;accent-color:var(--g5)}
+.hero .ch{object-fit:contain}
+.foot a{color:var(--g6);font-weight:800}
+.hero .ch{max-height:260px;width:auto!important;bottom:0}.uhero .ch{max-height:200px;width:auto!important}
+@media(max-width:760px){.hero .ch{max-height:190px}.uhero .ch{max-height:130px}}
+.logo .wordmark{height:36px}
+.auth .wm{height:64px}
+.disc .small{font-size:12.5px;color:var(--mut);background:var(--mint2);border-radius:12px;padding:8px 10px;margin-top:8px}
+body{font-family:Nunito,Cairo,system-ui,sans-serif}
