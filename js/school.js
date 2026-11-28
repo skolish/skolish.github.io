@@ -65,7 +65,7 @@ function vRegister(){const u=CLOUD.user;
  <label class="fld"><span>رقم الموبايل / واتساب (اختياري)</span><input id="ph" placeholder="01xxxxxxxxx" maxlength="15" dir="ltr" inputmode="tel"></label>
  <button class="btn b-g" style="width:100%;justify-content:center;font-size:17px" id="go">ابعت طلب التفعيل ✅</button>
  <button class="btn b-soft" style="width:100%;justify-content:center;margin-top:8px" onclick="CLOUD.logout()">↩️ حساب تاني</button></div></div>`;
- $('#go').onclick=async()=>{const n=$('#nm').value.trim();if(n.length<3){toast('✍️ اكتب اسمك بالكامل');return;}$('#go').disabled=true;try{await CLOUD.register(n,$('#gr').value,$('#ph').value.trim());render();}catch(e){toast('⚠️ حصلت مشكلة، جرّب تاني');$('#go').disabled=false;console.warn(e);}};}
+ $('#go').onclick=async()=>{const n=$('#nm').value.trim();if(n.length<3){toast('✍️ اكتب اسمك بالكامل');return;}$('#go').disabled=true;try{await CLOUD.register(n,$('#gr').value,$('#ph').value.trim());render();}catch(e){toast('⚠️ حصلت مشكلة ('+(e.code||e.message||'')+')، جرّب تاني');$('#go').disabled=false;console.warn(e);}};}
 function vWait(){const d=CLOUD.doc||{},rej=d.status==='rejected';const wa=((CLOUD.pub&&CLOUD.pub.whatsapp)||[]).filter(Boolean);const gn=['','أولى','تانية','تالتة'][d.grade||1]+' ثانوي';
  app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/${rej?'foxy-think':'foxy-book'}.png" alt="Foxy"></div><img class="wm" src="img/logo.png" alt="Skolish">
  <h2 class="ar" style="margin:12px 0 6px">${rej?'طلبك محتاج مراجعة ⚠️':'طلبك وصل ✅'}</h2>
