@@ -137,7 +137,7 @@ function jump(id){
   const top=id==='all'||!el?0:(el.getBoundingClientRect().top+scrollY-64-nav.offsetHeight-6);
   window.scrollTo({top:Math.max(0,top),behavior:'instant'});
 }
-function videoPlayer(src,poster,act){return `<div class="vbox"><video src="${src}" poster="${poster||''}" controls playsinline preload="none" ${act?`data-vact="${act}"`:''}></video></div>`;}
+function videoPlayer(src,poster,act){return `<div class="vbox">${poster?`<img src="${poster}" alt="" style="display:none" onerror="this.parentNode.innerHTML='<div class=vsoon>🎬 الفيديو بيتجهّز وهينزل قريب جدًا</div>'">`:''}<video src="${src}" poster="${poster||''}" controls playsinline preload="none" ${act?`data-vact="${act}"`:''}></video></div>`;}
 function lineHTML(v,L,i){const p=v.sp[L[0]];return `<div class="tline" data-li="${i}"><span class="who-av ${p.g[0]==='f'?'f':'m'}">${p.n.charAt(0)}</span><div style="flex:1"><b>${p.n}</b>${T(L[1])}<div class="ar">${L[2]}</div></div><button class="spk sm" data-say="${esc(L[1])}" data-g="${p.g}">🔊</button></div>`;}
 function fillFrom(v){return {type:'fill',title:'Complete the conversation',ar:'أكمل المحادثة من الفيديو',items:v.fill.map(([li,word])=>{const L=v.lines[li];const t=L[1];const k=t.toLowerCase().indexOf(word.toLowerCase());const p=v.sp[L[0]];return {who:p.n,g:p.g,full:t,before:t.slice(0,k),after:t.slice(k+word.length),ans:t.substr(k,word.length)};})};}
 function gramBlocks(blocks){return blocks.map(b=>{

@@ -1,0 +1,35 @@
+/* Unit 2 — Synonyms & Antonyms (Skolish original list) */
+window.SYNANT=window.SYNANT||{};
+window.SYNANT[2]=[
+ // [word, synonyms, antonyms, arabic]
+ ['kindness','generosity, care','cruelty, unkindness','لطف'],
+ ['overwhelmed','stressed, swamped','relaxed, calm','مضغوط / مُثقَل'],
+ ['isolated','lonely, cut off','connected, sociable','معزول'],
+ ['irresistible','tempting, attractive','unattractive, resistible','لا يُقاوَم'],
+ ['fade','disappear, vanish','appear, grow','يتلاشى'],
+ ['light up','brighten','darken','ينوّر'],
+ ['optimism','hope, positivity','pessimism','تفاؤل'],
+ ['slip','drop, fall','rise, improve','ينزل / ينزلق'],
+ ['stare','gaze, look hard','glance','يحدّق'],
+ ['transform','change, convert','keep, preserve','يحوّل'],
+ ['support','help, back','oppose','يدعم'],
+ ['confidence','self-belief, trust','doubt, insecurity','ثقة'],
+ ['voluntary','unpaid, optional','compulsory, paid','تطوعي / اختياري'],
+ ['empathy','understanding, compassion','indifference','تعاطف'],
+ ['obey','follow, respect','disobey, break','يطيع'],
+ ['renew','restore, update','—','يجدد'],
+ ['rescue','save','abandon','ينقذ'],
+ ['risky','dangerous, unsafe','safe','خطير'],
+ ['obligation','duty, requirement','choice, option','واجب / التزام'],
+ ['trust','believe in, rely on','distrust, doubt','يثق'],
+ ['protect','defend, guard','attack, harm','يحمي'],
+ ['injured','hurt, wounded','unhurt, safe','مصاب'],
+ ['brave','courageous, fearless','cowardly, afraid','شجاع'],
+ ['generous','giving, kind','selfish, mean','كريم'],
+ ['grateful','thankful','ungrateful','ممتن'],
+ ['polite','well-mannered','rude, impolite','مؤدب'],
+ ['elderly','old, aged','young','كبار السن'],
+ ['cooperate','work together','compete','يتعاون'],
+ ['hesitate','pause, wait','act at once','يتردد'],
+ ['donate','give','take, keep','يتبرّع']
+];

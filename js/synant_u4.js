@@ -1,0 +1,35 @@
+/* Unit 4 — Synonyms & Antonyms (Skolish original list) */
+window.SYNANT=window.SYNANT||{};
+window.SYNANT[4]=[
+ // [word, synonyms, antonyms, arabic]
+ ['concern','worry, anxiety','calm, indifference','قلق'],
+ ['depletion','exhaustion, using up','increase, renewal','استنزاف'],
+ ['eco-friendly','green, environmentally friendly','harmful, polluting','صديق للبيئة'],
+ ['initiative','plan, project, scheme','—','مبادرة'],
+ ['landfill','dump, tip','—','مكب نفايات'],
+ ['reduce','cut, decrease, lower','increase, raise','يقلل'],
+ ['waste','squander, misuse','save','يهدر'],
+ ['renewable','sustainable, clean','non-renewable','متجدد'],
+ ['reuse','use again','throw away','يعيد استخدام'],
+ ['reusable','—','disposable','قابل لإعادة الاستخدام'],
+ ['slogan','motto','—','شعار'],
+ ['sustainable','green, long-lasting','unsustainable','مستدام'],
+ ['swap','exchange, trade','keep','يبادل'],
+ ['harm','damage, hurt','benefit, protect','يضر'],
+ ['unplug','disconnect','plug in','يفصل'],
+ ['run out','be used up, finish','—','ينفد'],
+ ['pollution','contamination','cleanliness','تلوث'],
+ ['assembly','gathering, meeting','—','طابور / تجمع'],
+ ['impact','effect, influence','—','تأثير'],
+ ['mission','task, goal','—','مهمة'],
+ ['observe','watch, notice','ignore','يلاحظ'],
+ ['record','note, write down','delete','يسجّل'],
+ ['survey','questionnaire, poll','—','استطلاع'],
+ ['formal','official, serious','informal','رسمي'],
+ ['recipient','receiver','sender','المستلم'],
+ ['request','ask for','—','يطلب'],
+ ['costly','expensive','cheap','مكلف'],
+ ['unique','one of a kind, special','common, ordinary','فريد'],
+ ['useful','helpful, practical','useless','مفيد'],
+ ['widely','broadly, generally','rarely','على نطاق واسع']
+];

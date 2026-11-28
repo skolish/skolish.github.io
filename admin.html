@@ -37,14 +37,14 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clea
 let ME=null,ALL=[],TAB='pending',STAFF={admins:[]},PUB={whatsapp:[]},OWNER=false;
 const GN={1:'أولى',2:'تانية',3:'تالتة'};
 function login(msg){$('#app').innerHTML=`<div class="login"><img class="l" src="img/logo.png" alt="Skolish"><h2>لوحة التحكم</h2><p style="color:#667085;font-weight:700">${msg||'ادخل بحساب الأدمن'}</p><button class="btn" id="g">سجّل دخول بجوجل</button>${ME?`<p><button class="btn s" onclick="auth.signOut()">خروج</button></p>`:''}</div>`;
- $('#g').onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await auth.signInWithPopup(p);}catch(e){if(/popup|operation-not-supported/i.test(e.code||''))auth.signInWithRedirect(p);else toast(e.message);}};}
+ $('#g').onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});const mob=/Android|iPhone|iPad/i.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches;try{if(mob)await auth.signInWithRedirect(p);else await auth.signInWithPopup(p);}catch(e){if(/popup|operation-not-supported|cancelled/i.test(e.code||''))auth.signInWithRedirect(p);else toast(e.code||e.message);}};}
 auth.getRedirectResult().catch(()=>{});
 auth.onAuthStateChanged(async u=>{ME=u;if(!u)return login();OWNER=(u.email||'').toLowerCase()===CFG.owner;
  try{const s=await db.collection('config').doc('sk_staff').get();STAFF=s.exists?s.data():{admins:[]};}catch(e){STAFF={admins:[]};}
  if(!OWNER&&!(STAFF.admins||[]).includes((u.email||'').toLowerCase()))return login('الحساب ده مش أدمن ('+esc(u.email)+')');
  try{const p=await db.collection('config').doc('sk_public').get();PUB=p.exists?p.data():{whatsapp:[]};}catch(e){}
  await load();});
-async function load(){try{const q=await db.collection('sk_students').get();ALL=q.docs.map(d=>Object.assign({uid:d.id},d.data()));}catch(e){toast('⚠️ مفيش صلاحية: '+e.code);ALL=[];}draw();}
+let UNSUB=null;async function load(){if(UNSUB)UNSUB();UNSUB=db.collection('sk_students').onSnapshot(q=>{const before=ALL.filter(x=>x.status==='pending').length;ALL=q.docs.map(d=>Object.assign({uid:d.id},d.data()));const now=ALL.filter(x=>x.status==='pending').length;if(now>before&&before>=0&&window._ld)toast('🔔 طالب جديد مستني الموافقة');window._ld=1;draw();},e=>{toast('⚠️ مفيش صلاحية: '+e.code);ALL=[];draw();});}
 function draw(){const c=k=>ALL.filter(s=>s.status===k).length;const q=($('#q')&&$('#q').value||'').toLowerCase(),fg=$('#fg')?$('#fg').value:'';
  const list=ALL.filter(s=>(TAB==='all'||s.status===TAB)&&(!fg||String(s.grade)===fg)&&(!q||(s.name+' '+s.email+' '+(s.phone||'')).toLowerCase().includes(q))).sort((a,b)=>(b.created||0)-(a.created||0));
  $('#app').innerHTML=`<div class="top"><img src="img/logo.png" alt=""><b>لوحة التحكم</b><span class="sp"></span><span style="font-weight:700;color:#667085;direction:ltr">${esc(ME.email)}</span><button class="btn s" onclick="auth.signOut()">خروج</button></div>

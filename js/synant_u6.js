@@ -1,0 +1,35 @@
+/* Unit 6 — Synonyms & Antonyms (Skolish original list) */
+window.SYNANT=window.SYNANT||{};
+window.SYNANT[6]=[
+ // [word, synonyms, antonyms, arabic]
+ ['approach','method, way','—','طريقة'],
+ ['attitude','outlook, mindset','—','توجّه'],
+ ['coordinate','organise, arrange','disorganise','ينسّق'],
+ ['department','section, division','—','قسم'],
+ ['generic','general, standard','specific, personal','عام'],
+ ['impressive','remarkable, outstanding','ordinary, poor','مبهر'],
+ ['innovative','creative, original','traditional, old-fashioned','مبتكر'],
+ ['mentor','guide, adviser','—','مرشد'],
+ ['trend','tendency, movement','—','اتجاه'],
+ ['polished','refined, professional','rough, careless','متقن'],
+ ['resume','CV','—','سيرة ذاتية'],
+ ['clear-headed','calm, sensible','confused','صافي الذهن'],
+ ['independently','alone, on your own','dependently, with help','باستقلالية'],
+ ['income','salary, earnings','expenses','دخل'],
+ ['requirement','condition, need','—','متطلب'],
+ ['passion','enthusiasm, love','indifference','شغف'],
+ ['talent','gift, ability','weakness','موهبة'],
+ ['analysis','examination, study','—','تحليل'],
+ ['qualification','certificate, degree','—','مؤهل'],
+ ['objective','aim, goal','—','هدف'],
+ ['proofread','check, revise','—','يراجع'],
+ ['concise','brief, short','long, wordy','موجز'],
+ ['challenging','difficult, demanding','easy, simple','صعب'],
+ ['employer','boss, manager','employee','صاحب عمل'],
+ ['former','previous, earlier','current, future','سابق'],
+ ['handle','deal with, manage','—','يتعامل مع'],
+ ['highlight','emphasise, stress','hide, ignore','يبرز'],
+ ['fulfilling','satisfying, rewarding','unsatisfying','مُرضٍ'],
+ ['guidance','advice, help','—','إرشاد'],
+ ['specialist','expert','beginner','أخصائي']
+];

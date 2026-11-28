@@ -1,0 +1,35 @@
+/* Unit 5 — Synonyms & Antonyms (Skolish original list) */
+window.SYNANT=window.SYNANT||{};
+window.SYNANT[5]=[
+ // [word, synonyms, antonyms, arabic]
+ ['collaborate','cooperate, work together','work alone, compete','يتعاون'],
+ ['dedicate','devote, commit','neglect','يكرّس'],
+ ['expand','widen, increase','reduce, shrink','يوسّع'],
+ ['fluent','articulate, smooth','hesitant','طليق'],
+ ['multilingual','—','monolingual','متعدد اللغات'],
+ ['perspective','point of view, viewpoint','—','وجهة نظر'],
+ ['hesitate','pause, delay','act quickly','يتردد'],
+ ['process','procedure, method','—','عملية'],
+ ['tolerance','acceptance, open-mindedness','intolerance','تسامح'],
+ ['worldview','outlook','—','نظرة للعالم'],
+ ['interactive','participatory, hands-on','passive','تفاعلي'],
+ ['application','app, program','—','تطبيق'],
+ ['adjust','adapt, change','keep, fix','يضبط'],
+ ['progress','improvement, development','decline','تقدّم'],
+ ['master','learn fully, perfect','fail at','يتقن'],
+ ['anxious','nervous, worried','calm, relaxed','قلقان'],
+ ['complicated','complex, difficult','simple, easy','معقد'],
+ ['confident','self-assured, sure','shy, anxious','واثق'],
+ ['enrich','improve, enhance','weaken','يثري'],
+ ['enriching','rewarding, valuable','boring, useless','مُثري'],
+ ['embarrassed','ashamed, uncomfortable','proud, confident','محرج'],
+ ['informal','casual, friendly','formal','غير رسمي'],
+ ['keep in touch','stay in contact','lose touch','يفضل على تواصل'],
+ ['abroad','overseas','at home','في الخارج'],
+ ['foreign','overseas, international','local, native','أجنبي'],
+ ['global','worldwide, international','local','عالمي'],
+ ['shy','timid','confident, outgoing','خجول'],
+ ['impatient','restless','patient','نافد الصبر'],
+ ['opportunity','chance','—','فرصة'],
+ ['consistently','regularly, constantly','rarely','باستمرار']
+];

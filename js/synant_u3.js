@@ -1,0 +1,35 @@
+/* Unit 3 — Synonyms & Antonyms (Skolish original list) */
+window.SYNANT=window.SYNANT||{};
+window.SYNANT[3]=[
+ // [word, synonyms, antonyms, arabic]
+ ['betray','let down, be disloyal to','be loyal to','يخون'],
+ ['deceive','trick, fool, mislead','tell the truth','يخدع'],
+ ['exploit','take advantage of, misuse','respect, help','يستغل'],
+ ['scam','trick, fraud, con','—','نصب'],
+ ['tactics','methods, plans, tricks','—','أساليب'],
+ ['supportive','helpful, caring','unhelpful','داعم'],
+ ['interaction','communication, contact','—','تفاعل'],
+ ['take control of','take over, seize','lose control of','يسيطر على'],
+ ['misleading','deceptive, false','accurate, honest','مضلل'],
+ ['genuine','real, authentic, sincere','fake, false','حقيقي'],
+ ['edited','altered, changed','natural, original','معدّل'],
+ ['staged','fake, arranged','natural, real','مُفبرك'],
+ ['sincerity','honesty, openness','dishonesty','صدق'],
+ ['illusion','false idea, trick','reality','وهم'],
+ ['imitation','copy, fake','original','تقليد'],
+ ['awareness','knowledge, understanding','ignorance','وعي'],
+ ['defense','protection, shield','attack','دفاع'],
+ ['invisible','hidden, unseen','visible','غير مرئي'],
+ ['misinformation','false information, fake news','facts','معلومات خاطئة'],
+ ['ruin','destroy, spoil','build, repair','يدمّر'],
+ ['rumour','gossip, hearsay','fact','إشاعة'],
+ ['spread','circulate, pass on','stop, contain','ينتشر'],
+ ['check','verify, confirm','ignore','يتحقق'],
+ ['reliable','trustworthy, dependable','unreliable','موثوق'],
+ ['evidence','proof','—','دليل'],
+ ['honest','truthful, sincere','dishonest, lying','أمين'],
+ ['cautious','careful','careless','حذر'],
+ ['harmful','damaging, dangerous','harmless, safe','ضار'],
+ ['private','personal, secret','public','خاص'],
+ ['guilty','to blame, ashamed','innocent','مذنب']
+];
