@@ -175,4 +175,4 @@ h1,h2,h3,.sub,.sec-h h2,.secbar b,.ucard h3{font-family:Fredoka,Cairo,sans-serif
 .cheer{position:fixed;left:50%;top:18%;z-index:999;transform:translateX(-50%);background:#fff;color:#3A3FB0;font:800 20px Cairo,Fredoka,sans-serif;padding:12px 22px;border-radius:22px;box-shadow:0 14px 30px rgba(70,80,200,.25);display:flex;align-items:center;gap:10px;animation:cheer 1.8s ease both;pointer-events:none}
 .cheer img{width:54px;height:54px;object-fit:contain}
 @keyframes cheer{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.05)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
-:root,html,body{color-scheme:light only!important;forced-color-adjust:none}
+:root,html,body{color-scheme:only light!important;forced-color-adjust:none}
