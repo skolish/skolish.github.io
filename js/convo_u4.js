@@ -1,5 +1,5 @@
 window.CONVOS=window.CONVOS||{};
-window.CONVOS[4]={"id":"u4c","title":"A Visit to the Solar Farm","ar":"زيارة لمحطة الطاقة الشمسية","sp":{"a":{"n":"Zein","g":"m"},"b":{"n":"Lina","g":"f"},"c":{"n":"Eng. Mona","g":"f2"}},
+window.CONVOS[4]={"id":"u4c","title":"A Visit to the Solar Farm","ar":"زيارة لمحطة الطاقة الشمسية","sp":{"a":{"n":"Adam","g":"m"},"b":{"n":"Malak","g":"f"},"c":{"n":"Eng. Mona","g":"f2"}},
 "lines":[
 ["c","Welcome to Benban Solar Park, everyone! I'm Mona, one of the engineers here.","أهلًا بيكم في مجمع بنبان للطاقة الشمسية! أنا منى، واحدة من المهندسين هنا."],
 ["a","Wow! I've never seen so many solar panels. How much electricity do they produce?","واو! عمري ما شفت ألواح شمسية بالكترة دي. بتنتج كهربا قد إيه؟"],
@@ -21,7 +21,7 @@ window.CONVOS[4]={"id":"u4c","title":"A Visit to the Solar Farm","ar":"زيار�
 ["c","I'm sure you will. Our *mission* is to leave a cleaner planet for you!","أنا متأكدة إنك هتبقى. مهمتنا إننا نسيبلكم كوكب أنضف!"]
 ],
 "quiz":[
-{"q":"Where are Zein and Lina?","o":["at a car factory","at a solar park","at a water station"],"a":1},
+{"q":"Where are Adam and Malak?","o":["at a car factory","at a solar park","at a water station"],"a":1},
 {"q":"Why is solar energy important, according to Eng. Mona?","o":["It is renewable and won't run out.","It is very old.","It produces oil."],"a":0},
 {"q":"What does the school initiative do?","o":["collect paper and plastic","plant trees","build solar panels"],"a":0},
 {"q":"What was the class slogan?","o":["Go green!","Every drop counts!","Save the sun!"],"a":1},

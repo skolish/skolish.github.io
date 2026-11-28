@@ -1,9 +1,9 @@
 window.CONVOS=window.CONVOS||{};
-window.CONVOS[5]={"id":"u5c","title":"Our Online Exchange Class","ar":"حصة التبادل الأونلاين بتاعتنا","sp":{"a":{"n":"Zein","g":"m"},"b":{"n":"Lina","g":"f"},"c":{"n":"Ms. Dina","g":"f2"}},
+window.CONVOS[5]={"id":"u5c","title":"Our Online Exchange Class","ar":"حصة التبادل الأونلاين بتاعتنا","sp":{"a":{"n":"Adam","g":"m"},"b":{"n":"Malak","g":"f"},"c":{"n":"Ms. Dina","g":"f2"}},
 "lines":[
 ["c","Good morning, class! Today is a special day. We're going to have a video call with a school in Spain.","صباح الخير يا فصل! النهارده يوم مميز. هنعمل مكالمة فيديو مع مدرسة في إسبانيا."],
 ["a","Really? I feel a bit *anxious*. What if they don't understand my English?","بجد؟ أنا متوتر شوية. طب لو مفهموش إنجليزي بتاعي؟"],
-["c","Don't worry, Zein. They're learning English too. This *exchange program* helps both schools.","متقلقش يا زين. هما كمان بيتعلموا إنجليزي. برنامج التبادل ده بيساعد المدرستين."],
+["c","Don't worry, Adam. They're learning English too. This *exchange program* helps both schools.","متقلقش يا آدم. هما كمان بيتعلموا إنجليزي. برنامج التبادل ده بيساعد المدرستين."],
 ["b","I've prepared a few questions about their school and their city.","أنا جهزت كام سؤال عن مدرستهم ومدينتهم."],
 ["c","Excellent! And remember, everyone makes mistakes. Don't *hesitate* to speak.","ممتاز! وافتكروا إن كله بيغلط. متترددوش تتكلموا."],
 ["a","How can I improve my *pronunciation* before the call?","أقدر أحسّن نطقي إزاي قبل المكالمة؟"],
@@ -22,9 +22,9 @@ window.CONVOS[5]={"id":"u5c","title":"Our Online Exchange Class","ar":"حصة ا
 ],
 "quiz":[
 {"q":"Who are the class going to talk to?","o":["a school in Spain","a school in London","their parents"],"a":0},
-{"q":"How does Zein feel at first?","o":["anxious","bored","angry"],"a":0},
+{"q":"How does Adam feel at first?","o":["anxious","bored","angry"],"a":0},
 {"q":"What does the app do?","o":["It translates everything.","It adjusts the level to your progress.","It makes video calls."],"a":1},
-{"q":"How does Lina practise?","o":["by watching cartoons with subtitles","by travelling","by reading newspapers"],"a":0},
+{"q":"How does Malak practise?","o":["by watching cartoons with subtitles","by travelling","by reading newspapers"],"a":0},
 {"q":"How many languages does Ms. Dina speak?","o":["two","three","four"],"a":1},
 {"q":"What will the two schools make together?","o":["a video about their cities","a newspaper","a football team"],"a":0}
 ],

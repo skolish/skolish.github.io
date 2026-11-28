@@ -1,5 +1,5 @@
 window.CONVOS=window.CONVOS||{};
-window.CONVOS[6]={"id":"u6c","title":"Career Day at School","ar":"يوم المهن في المدرسة","sp":{"a":{"n":"Zein","g":"m"},"b":{"n":"Lina","g":"f"},"c":{"n":"Mr. Hesham","g":"m2"}},
+window.CONVOS[6]={"id":"u6c","title":"Career Day at School","ar":"يوم المهن في المدرسة","sp":{"a":{"n":"Adam","g":"m"},"b":{"n":"Malak","g":"f"},"c":{"n":"Mr. Hesham","g":"m2"}},
 "lines":[
 ["c","Hello, everyone. I'm Hesham, and I work in the human resources *department* of a big company.","أهلًا بالجميع. أنا هشام، وبشتغل في قسم الموارد البشرية في شركة كبيرة."],
 ["a","So you choose the people who get jobs?","يعني حضرتك اللي بتختار الناس اللي بتاخد الشغل؟"],
@@ -26,6 +26,6 @@ window.CONVOS[6]={"id":"u6c","title":"Career Day at School","ar":"يوم الم�
 {"q":"Why doesn't a generic CV work well?","o":["It isn't adapted to the job.","It is too short.","It has no name."],"a":0},
 {"q":"What can students include if they have no work experience?","o":["volunteering and internships","their favourite films","nothing"],"a":0},
 {"q":"According to Mr. Hesham, what matters more than income?","o":["a sense of purpose","a big office","a car"],"a":0},
-{"q":"What will Zein do tonight?","o":["write his first CV","apply for a loan","watch a film"],"a":0}
+{"q":"What will Adam do tonight?","o":["write his first CV","apply for a loan","watch a film"],"a":0}
 ],
 "fill":[[0,"department"],[3,"impressive"],[4,"concise"],[6,"generic"],[8,"internship"],[10,"footprint"],[11,"career path"],[12,"self-reflection"],[13,"income"],[14,"sense of purpose"],[16,"clear-headed"]]};
