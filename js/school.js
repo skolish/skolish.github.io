@@ -34,7 +34,7 @@ addEventListener('hashchange',render);
 function go(v){if(location.hash==='#'+v)render();else location.hash=v;}
 function render(){stopAll();hidePop();closeModal();loadSprite(0);const v=(location.hash||'').slice(1);
  if(!PROFILE)return vWelcome();
- if(v==='unit-1')return vUnit(1);
+ if(v==='unit-1'||v.startsWith('unit-1/'))return vUnit(1,v.split('/')[1]||'');
  if(v==='writing')return vWriting();
  if(v==='mistakes')return vMistakes();
  if(v==='me')return vMe();
@@ -46,7 +46,7 @@ function topBar(back){const ini=(PROFILE?PROFILE.name:'?').trim().charAt(0).toUp
   <a class="logo" href="#home"><img class="wordmark" src="img/logo.png" alt="Skolish"></a><span class="sp"></span>
   <span class="pill p-or">🔥 ${PROFILE.streak||0}</span><span class="pill p-g">⭐ ${PROFILE.xp||0}</span><button class="avatar" title="حسابي" onclick="go('me')">${esc(ini)}</button></div></header>`;}
 /* ---------- welcome ---------- */
-function vWelcome(){app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-wave.png" alt="Foxy"></div>
+function vWelcome(){app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/foxy-speak.png" alt="Foxy"></div>
  <img class="wm" src="img/logo.png" alt="Skolish"><div class="en" style="font-weight:700;color:var(--mut);margin:2px 0 8px;letter-spacing:.3px">Learn · Practice · Play · Improve</div><div class="ar" style="font-weight:800;color:var(--mut);margin-bottom:14px">أنا فوكسي 🦊 — هذاكر معاك إنجليزي الثانوية العامة خطوة بخطوة!</div>
  <label class="fld"><span>اسمك</span><input id="nm" placeholder="اكتب اسمك" maxlength="30"></label>
  <label class="fld"><span>سنتك</span><select id="gr" class="inp"><option value="sec1">أولى ثانوي</option><option value="sec2" disabled>تانية ثانوي (قريبًا)</option><option value="sec3" disabled>تالتة ثانوي (قريبًا)</option></select></label>
@@ -61,7 +61,7 @@ function vHome(){const first=PROFILE.name.split(' ')[0];const tb=(PROFILE.tests|
  <section class="hero"><div class="tx"><span class="lv">أولى ثانوي · الترم الأول</span><h1>Hi, <span>${esc(first)}</span>! 👋</h1>
   <p class="ar">${rnd(['النهارده درس واحد يقربك من الدرجة النهائية 🎯','كمّل السلسلة 🔥 وما تكسرهاش!','كل تمرين بتحله = نقطة أقرب للـ 100% 💪'])}</p>
   <div class="stats3"><div class="stat"><b data-progt="all">0%</b><small>تقدّم الترم</small></div><div class="stat"><b>${tb?tb.best+'%':'—'}</b><small>امتحان الوحدة ١</small></div><div class="stat"><b>${(PROFILE.mist||[]).length}</b><small>بنك الأخطاء</small></div></div></div>
-  <div class="bubble">Hi! I'm <b>Foxy</b> 🦊<br>Let's master English together!</div><img class="ch" src="img/foxy-wave.png" alt="Foxy" data-say="Hi! I'm Foxy. Let's master English together!"></section>
+  <div class="bubble">Hi! I'm <b>Foxy</b> 🦊<br>Let's master English together!</div><img class="ch" src="img/foxy-speak.png" alt="Foxy" data-say="Hi! I'm Foxy. Let's master English together!"></section>
  <div class="tabsx" style="margin:6px 0 4px"><button class="on">📘 أولى ثانوي</button><button onclick="toast('🚀 تانية ثانوي جاية قريب')">🔒 تانية ثانوي</button><button onclick="toast('🚀 تالتة ثانوي جاية قريب')">🔒 تالتة ثانوي</button></div>
  <h2 class="fred" style="color:var(--g7);margin:20px 0 4px">📚 Units <span class="ar" style="font-size:15px;color:var(--mut)">· وحدات الترم الأول</span></h2>
  <div class="ugrid">${[1,2,3,4,5,6].map(n=>{const u=UNITS[n],s=G.soon.find(x=>x[0]===n);const open=!!u;const t=open?u.title:s[1],ar=open?u.ar:s[2],ic=open?u.icon:s[3];
@@ -104,12 +104,12 @@ function exList(prefix,list,act){mixAll(list);return list.map((x,i)=>makeEx(pref
 function mixAll(root){const seen=new Set();const hs=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};const mix=x=>{if(!x||typeof x!=='object'||seen.has(x))return;seen.add(x);if(Array.isArray(x)){x.forEach(mix);return;}if(Array.isArray(x.o)&&Number.isInteger(x.a)&&!x._m&&x.o.length>1&&!(x.o[0]==='True'&&x.o[1]==='False')){x._m=1;let r=hs(String(x.q||'')+'|'+x.o.join('|'));const R=()=>{r=Math.imul(r^(r>>>15),2246822507)>>>0;r^=r>>>13;return (r>>>0)/4294967296;};const right=x.o[x.a];const o=x.o.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[o[i],o[j]]=[o[j],o[i]];}x.o=o;x.a=o.indexOf(right);}Object.keys(x).forEach(k=>mix(x[k]));};mix(root);return root;}
 function vcard(k,w){return `<div class="vc" data-w="${esc(k)}" data-s="${esc(w.ex)}"><div class="pic">${img(k)}</div><div class="b"><b class="w" data-w="${esc(k)}" data-ar="${esc(w.ar)}">${esc(k)}</b><div class="ar">${esc(w.ar)}</div><div class="s" style="text-align:left">${esc(w.def)}</div></div></div>`;}
 /* ---------- unit page ---------- */
-function vUnit(n){CUR=n;loadSprite(0);loadSprite(n);const u=UNITS[n];Object.keys(S).forEach(k=>delete S[k]);
+const TILES=[['convo','🎬','Conversation','المحادثة','#E9EEFA'],['vocab','🔑','Key Words','كلمات الوحدة','#FFF3E3'],['wpractice','✏️','Word Practice','تدريب الكلمات','#EAF7EF'],['extra','➕','Extra Words','كلمات إضافية','#F3EEFB'],['synant','🔁','Synonyms & Antonyms','المرادف والعكس','#E6F6F8'],['vstudy','🔤','Vocabulary Study','دراسة الكلمات','#FDEFF2'],['reading','📖','Reading','القراءة','#E9EEFA'],['listening','🎧','Listening','الاستماع','#FFF7DF'],['grammar','📘','Grammar','الجرامر','#E9EEFA'],['writing','✍️','Writing','الكتابة','#EAF7EF'],['games','🎮','Games','الألعاب','#FDEFF2'],['mywords','📒','My Words','كلماتي','#FFF3E3'],['mymist','🧩','My Mistakes','أخطائي','#F3EEFB'],['test','📝','Unit Test','امتحان الوحدة','#E6F6F8']];
+function vUnit(n,SEC){CUR=n;SEC=SEC||'';loadSprite(0);loadSprite(n);const u=UNITS[n];Object.keys(S).forEach(k=>delete S[k]);
  const NAV=[['convo','🎬 Conversation'],['vocab','🔑 Key Words'],['wpractice','✏️ Word Practice'],['extra','➕ Extra Words'],['vstudy','🔤 Vocabulary Study'],['reading','📖 Reading'],['listening','🎧 Listening'],['grammar','📘 Grammar'],['writing','✍️ Writing'],['games','🎮 Games'],['test','📝 Unit Test']];
- let H=topBar(true)+`<main class="wrapc"><section class="uhero" style="background-image:linear-gradient(110deg,rgba(30,11,75,.93),rgba(76,29,149,.86) 45%,rgba(109,40,217,.45)),url(${u.cover})"><div class="tx"><span class="k">UNIT ${n} · أولى ثانوي</span><h1>${u.title} ${u.icon}</h1>
-  <div class="ar" style="margin-top:8px;font-weight:700;color:#E3EFFF">${u.intro}</div><div class="uprog"><div class="bar"><i data-prog="${n}"></i></div><b data-progt="${n}">0%</b></div></div><img class="ch" src="img/foxy-explain.png" alt="Foxy" data-say="Welcome to unit ${n}! Tap any word to hear it."></section>
-  <nav class="secnav" id="secnav"><button class="on" data-jump="all">📚 All · الكل</button>${NAV.map(x=>`<button data-jump="${x[0]}">${x[1]}</button>`).join('')}</nav>
-  <div class="tip-top">${tip('Tap any English word to hear it and see its meaning!','👆 اضغط على أي كلمة إنجليزي في الصفحة كلها تسمع نطقها وتشوف معناها.')}</div>`;
+ let H=topBar(true)+`<main class="wrapc"><section class="uhero"><div class="tx"><span class="k">UNIT ${n} · أولى ثانوي</span><h1>${u.title} ${u.icon}</h1>
+  <div class="ar" style="margin-top:8px;font-weight:700;color:#E3EFFF">${u.intro}</div><div class="uprog"><div class="bar"><i data-prog="${n}"></i></div><b data-progt="${n}">0%</b></div></div><img class="ch" src="img/foxy-thumb.png" alt="Foxy" data-say="Welcome to unit ${n}! Tap any word to hear it."></section>
+  ${SEC?`<div class="secbar"><button class="pill p-mint" onclick="go('unit-${n}')">← Unit ${n} · ${u.title}</button></div>`:`<div class="tiles">${TILES.map(t=>`<a class="tile" href="${t[0]==='mymist'?'#mistakes':'#unit-'+n+'/'+t[0]}" style="--tc:${t[4]}"><span class="ti">${t[1]}</span><b>${t[2]}</b><span class="ar">${t[3]}</span><i class="tdone" data-tile="${t[0]}"></i></a>`).join('')}</div>`}`;
  /* conversation */
  const C=CONVO;H+=`<section class="sec" id="s-convo">${secH('🎬','Conversation: '+C.title,'فيديو محادثة فيه كل كلمات الوحدة — شاهد واقرأ وحل','cv,cvq,cvf')}${videoPlayer(VIDEO.convo,'video/u1-convo.jpg','cv')}
   <div class="card trans-card"><div class="row" style="padding:10px 12px"><button class="btn b-g" onclick="playLines('cv')">▶ Listen line by line</button><button class="btn b-soft" onclick="stopAll()">■</button><button class="btn b-soft" onclick="this.closest('.trans-card').classList.toggle('noar')">ع Translation</button></div>
@@ -142,6 +142,18 @@ function vUnit(n){CUR=n;loadSprite(0);loadSprite(n);const u=UNITS[n];Object.keys
   ${writeTask(WR.narrative,'nar')}${writeTask(WR.essay,'ess')}${writeTask(WR.english,'eng')}
   <div class="row" style="justify-content:center;margin-top:10px"><a class="btn b-or" href="#writing">✍️ Writing Lab — من الصفر للاحتراف</a></div></section>`;
  /* games */
+ /* synonyms & antonyms */
+ const SA=(window.SYNANT||{})[n]||[];H+=`<section class="sec" id="s-synant">${secH('🔁','Synonyms & Antonyms','المرادف والعكس لكلمات الوحدة — السؤال الأول في الامتحان','sa')}
+  <div class="sagrid">${SA.map(r=>`<div class="sac"><div class="sah"><b class="w" data-w="${esc(r[0])}" data-ar="${esc(r[3])}">${esc(r[0])}</b><button class="mini" data-say="${esc(r[0])}">🔊</button><span class="ar">${esc(r[3])}</span></div><div class="sar"><span class="lb s">=</span>${r[1].split(',').map(x=>`<span class="chip cs">${esc(x.trim())}</span>`).join('')}</div>${r[2]!=='—'?`<div class="sar"><span class="lb a">≠</span>${r[2].split(',').map(x=>`<span class="chip ca">${esc(x.trim())}</span>`).join('')}</div>`:''}</div>`).join('')}</div>
+  <div class="sub">✏️ Practice <small>تدريبات</small></div>${(()=>{const sy=SA.filter(r=>r[1]),an=SA.filter(r=>r[2]!=='—');const pick=(arr,i,f)=>arr.filter((_,j)=>j!==i).slice((i*3)%Math.max(1,arr.length-3),(i*3)%Math.max(1,arr.length-3)+3).map(f);
+   const q1={type:'mcq',title:'Choose the synonym',ar:'اختار المرادف',items:sy.slice(0,10).map((r,i)=>({q:'The synonym of "'+r[0]+'" is ......',o:[r[1].split(',')[0].trim(),...pick(sy,i,x=>x[1].split(',')[0].trim())],a:0}))};
+   const q2={type:'mcq',title:'Choose the antonym',ar:'اختار العكس',items:an.slice(0,10).map((r,i)=>({q:'The opposite of "'+r[0]+'" is ......',o:[r[2].split(',')[0].trim(),...pick(an,i,x=>x[2].split(',')[0].trim())],a:0}))};
+   return exList('sa',[q1,q2],'sa');})()}</section>`;
+ /* my words */
+ const MW=[...Object.keys(u.W).map(k=>[k,u.W[k].ar,'key']),...Object.keys(u.X).map(k=>[k,u.X[k].ar,'extra'])];
+ H+=`<section class="sec" id="s-mywords">${secH('📒','My Words','كل كلمات الوحدة في مكان واحد — دوّر واسمع وعلّم على اللي حفظته','mw')}
+  <div class="mwtools"><input id="mwq" placeholder="🔍 دوّر على كلمة..." oninput="mwFilter()"><div class="mwf"><button class="on" data-mf="all" onclick="mwSet(this)">All · ${MW.length}</button><button data-mf="key" onclick="mwSet(this)">Key</button><button data-mf="extra" onclick="mwSet(this)">Extra</button><button data-mf="todo" onclick="mwSet(this)">لسه بحفظ</button></div></div>
+  <div class="mwlist">${MW.map(r=>`<div class="mwr" data-k="${r[2]}" data-q="${esc((r[0]+' '+r[1]).toLowerCase())}" data-w="${esc(r[0])}"><button class="mini" data-say="${esc(r[0])}">🔊</button><b>${esc(r[0])}</b><span class="ar">${esc(r[1])}</span><button class="mwk" onclick="mwKnow(this)" title="حفظتها">✓</button></div>`).join('')}</div></section>`;
  H+=`<section class="sec" id="s-games">${secH('🎮','Games & Challenges','العب وكسّر الرقم القياسي بتاعك','game')}
   <div class="ggrid"><div class="gcard gc1"><div class="em">🧠</div><h3>Memory Challenge</h3><p class="ar">وصّل كل كلمة بصورتها بأقل محاولات.</p><div class="best" id="best-memory"></div><button class="btn b-lime" onclick="gMemory()">▶ Play</button></div>
   <div class="gcard gc2"><div class="em">🔤</div><h3>Spelling Bee</h3><p class="ar">اسمع الكلمة ورتّب حروفها.</p><div class="best" id="best-spell"></div><button class="btn b-w" onclick="gSpell()">▶ Play</button></div>
@@ -150,7 +162,7 @@ function vUnit(n){CUR=n;loadSprite(0);loadSprite(n);const u=UNITS[n];Object.keys
  H+=`<section class="sec" id="s-test">${secH('📝','Unit '+n+' Test','امتحان الوحدة بمواصفات الورقة الرسمية — ٣٠ درجة','test')}<div id="testArea"></div></section><div class="foot"><img src="img/logo.png" alt="Skolish" style="height:30px;margin:0 auto"></div></main>`;
  app.innerHTML=H;scrollTo(0,0);
  renderVocab(0);renderWP(0);renderGram(0);renderParas();renderBests();testStart();updateProg(n);
- SECMODE='all';$$('[data-jump]').forEach(a=>a.onclick=()=>jump(a.dataset.jump));
+ $$('.sec').forEach(x=>x.classList.toggle('hide',!SEC||x.id!=='s-'+SEC));if(SEC){const h=$('.uhero');if(h)h.classList.add('hide');}mwInit();tileMarks(n);
  const tabs=(sel,attr,fn)=>$$(sel+' button').forEach(b=>b.onclick=()=>{$$(sel+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(+b.dataset[attr]);});
  tabs('#vtabs','vt',renderVocab);tabs('#wtabs','wt',renderWP);tabs('#gtabs','gt',renderGram);
  wireVideos();$$('.essay[data-wc]').forEach(wireEssay);}
@@ -180,13 +192,13 @@ function renderParas(){const P=UNITS[CUR].WRITING.orderParas;const box=$('#paraB
   $('#prs').onclick=()=>{seq.length=0;draw();};};draw();}
 function renderBests(){const B=PROFILE.best||{};['memory','spell','speed'].forEach(g=>{const el=$('#best-'+g);if(el)el.innerHTML=B[g]?`🏆 Your best: ${B[g]}`:'🏆 No record yet';});}
 async function endGame(game,score,msg){PROFILE.best=PROFILE.best||{};const nb=score>(PROFILE.best[game]||0);if(nb)PROFILE.best[game]=score;done(CUR,'game');addXP(Math.min(40,Math.round(score/25)));psave();renderBests();
- $('#mbody').innerHTML=`<div style="text-align:center"><img src="img/foxy-celebrate.png" style="width:130px;margin:0 auto" alt=""><h2 class="fred" style="color:var(--g7);margin:6px 0">${msg}</h2><div class="fred" style="font-size:56px;color:var(--g5);line-height:1">${score}</div><div style="font-weight:800;color:var(--mut)">${nb?'🏆 رقم قياسي جديد!':'أعلى رقم ليك: '+PROFILE.best[game]}</div>
+ $('#mbody').innerHTML=`<div style="text-align:center"><img src="img/foxy-great.png" style="width:130px;margin:0 auto" alt=""><h2 class="fred" style="color:var(--g7);margin:6px 0">${msg}</h2><div class="fred" style="font-size:56px;color:var(--g5);line-height:1">${score}</div><div style="font-weight:800;color:var(--mut)">${nb?'🏆 رقم قياسي جديد!':'أعلى رقم ليك: '+PROFILE.best[game]}</div>
   <div class="row" style="justify-content:center;margin-top:14px"><button class="btn b-g" onclick="closeModal();${game==='memory'?'gMemory':game==='spell'?'gSpell':'gSpeed'}()">↻ Play again</button><button class="btn b-soft" onclick="closeModal()">✖</button></div></div>`;speakNow(score>0?'Great job!':'Try again!');}
 /* ---------- exam-style test (30 marks) ---------- */
 let TT=null;
 function testStart(){const T0=UNITS[CUR].TEST,tb=(PROFILE.tests||{})['u'+CUR];
  $('#testArea').innerHTML=`<div class="test-start"><h2 class="fred" style="margin:0;font-size:28px">Ready for the Unit ${CUR} test? 🎯</h2><div class="ar" style="color:#d6f0c6;font-weight:700;margin-top:4px">نفس مواصفات الورقة الامتحانية: ٧ أسئلة – ٣٠ درجة – ${T0.minutes} دقيقة. النتيجة وتحليل مستواك بيظهروا في الآخر.</div>
- <ul>${T0.sections.map(s=>`<li>${s.icon} ${s.title}</li>`).join('')}</ul>${tb?`<div style="font-weight:900;margin-bottom:10px">🏅 Best score: ${tb.best}%</div>`:''}<button class="btn b-lime" style="font-size:17px" onclick="testRender()">▶ Start the test</button><img class="ch" src="img/foxy-explain.png" alt=""></div>`;}
+ <ul>${T0.sections.map(s=>`<li>${s.icon} ${s.title}</li>`).join('')}</ul>${tb?`<div style="font-weight:900;margin-bottom:10px">🏅 Best score: ${tb.best}%</div>`:''}<button class="btn b-lime" style="font-size:17px" onclick="testRender()">▶ Start the test</button><img class="ch" src="img/foxy-cando.png" alt=""></div>`;}
 const mk=q=>q.m||(q.t==='essay'?3:1);
 function testRender(target,T0,key){T0=T0||UNITS[CUR].TEST;target=target||'#testArea';TT={T0,A:{},key:key||('u'+CUR),target,t0:Date.now(),left:T0.minutes*60};let q=0;
  $(target).innerHTML=`<div class="card pad row" style="position:sticky;top:64px;z-index:5;justify-content:space-between"><b class="fred" style="color:var(--g7)">⏱ <span id="tmr">${T0.minutes}:00</span></b><span class="ar" style="font-weight:800">${esc(T0.title)} · 30 درجة</span></div>`+T0.sections.map(s=>`<div class="tsec"><div class="tsec-h"><span class="e">${s.icon}</span><div><b>${s.title}</b> <span class="ar" style="color:var(--mut)">· ${s.ar}</span></div></div><div class="tsec-b">
@@ -208,7 +220,7 @@ function testSubmit(force){const {T0,A}=TT;const all=T0.sections.flatMap(s=>s.qs
  $$('.opt[data-tq]').forEach(b=>{const x=R.find(r=>r.k===b.dataset.tq);b.disabled=true;const right=x.tp==='two'?x.q.a.includes(+b.dataset.k):+b.dataset.k===x.q.a;if(right)b.classList.add(b.classList.contains('pick')?'ok':'show');else if(b.classList.contains('pick'))b.classList.add('bad');});
  $$('textarea[data-tk]').forEach(t=>t.disabled=true);
  const draw=()=>{const got=R.reduce((s,x)=>s+x.pts,0),tot=R.reduce((s,x)=>s+x.m,0);const pc=Math.round(got/tot*100);const bySec=T0.sections.map(s=>{const r=R.filter(x=>x.s===s);return {s,g:r.reduce((a,x)=>a+x.pts,0),t:r.reduce((a,x)=>a+x.m,0)};});
-  $('#testRes').innerHTML=`<div class="result"><div class="res-top"><img class="ch" src="img/foxy-celebrate.png" alt=""><div class="pc">${got} / ${tot}</div><div class="st">${pc>=90?'⭐⭐⭐':pc>=75?'⭐⭐☆':pc>=50?'⭐☆☆':'☆☆☆'}</div><div class="pass ${pc>=50?'y':'n'}">${pc}% · ${pc>=90?'مستوى الدرجة النهائية 🏆':pc>=75?'ممتاز 🔥':pc>=50?'كويس 👍':'محتاج مراجعة 💪'}</div></div>
+  $('#testRes').innerHTML=`<div class="result"><div class="res-top"><img class="ch" src="img/foxy-great.png" alt=""><div class="pc">${got} / ${tot}</div><div class="st">${pc>=90?'⭐⭐⭐':pc>=75?'⭐⭐☆':pc>=50?'⭐☆☆':'☆☆☆'}</div><div class="pass ${pc>=50?'y':'n'}">${pc}% · ${pc>=90?'مستوى الدرجة النهائية 🏆':pc>=75?'ممتاز 🔥':pc>=50?'كويس 👍':'محتاج مراجعة 💪'}</div></div>
   <div class="res-b">${bySec.map(x=>`<div class="rrow"><span class="e">${x.s.icon}</span><b>${x.s.title}</b><div class="bar"><i style="width:${x.t?x.g/x.t*100:0}%"></i></div><span class="s">${x.g}/${x.t}</span></div>`).join('')}
   ${R.filter(x=>x.self).map(x=>`<div class="fb"><h4>✍️ ${T(x.q.q)}</h4><div class="ar" style="font-size:13px">إجابتك:</div><div style="white-space:pre-line">${esc(x.a||'')}</div><div class="ar" style="font-size:13px;margin-top:6px">✔ الإجابة النموذجية:</div><div style="white-space:pre-line">${T(x.q.model||(x.q.a&&x.q.a[0])||'')}</div><div class="row" style="margin-top:8px">${(x.tp==='essay'?[3,2.5,2,1.5,1,.5,0]:[x.m,x.m/2,0]).map(v=>`<button class="btn ${x.pts===v?'b-g':'b-soft'}" data-sm="${x.k}" data-v="${v}">${v}</button>`).join('')}<span class="ar" style="font-size:13px;color:var(--mut)">قيّم نفسك بأمانة</span></div></div>`).join('')}
   ${R.filter(x=>!x.self&&x.pts<x.m&&x.tp!=='essay').length?`<div class="fb"><h4>🔁 Review your mistakes · راجع أخطاءك</h4>${R.filter(x=>!x.self&&x.pts<x.m).map(x=>`<div class="rev">${esc(x.q.q)}<br><span class="hl">✔ ${esc(x.tp==='two'?x.q.a.map(k=>x.q.o[k]).join(' / '):x.tp==='rw'?x.q.a[0]:x.tp==='mcq'?x.q.o[x.q.a]:(x.q.model||''))}</span></div>`).join('')}</div>`:''}
@@ -225,7 +237,7 @@ function vWriting(){CUR=1;const u=UNITS[1],WR=u.WRITING;Object.keys(S).forEach(k
   ${makeEx('wl1','📐',{type:'mcq',title:'Essay structure',ar:'أسئلة الكتابة في الامتحان',items:WR.theory},'wr')}${writeTask(WR.narrative,'lnar')}${writeTask(WR.essay,'less')}${writeTask(WR.english,'leng')}`);$$('.essay[data-wc]').forEach(wireEssay);}
 function vMistakes(){CUR=1;Object.keys(S).forEach(k=>delete S[k]);const M=(PROFILE.mist||[]).slice(-20);
  const mc=M.filter(m=>m.q.t!=='two'&&Number.isInteger(m.q.a)),tw=M.filter(m=>m.q.t==='two');
- page('🧩 Mistakes Bank','كل سؤال غلطت فيه — لما تحله صح بيخرج من البنك',M.length?(mc.length?makeEx('mm','🧩',{type:'mcq',title:'Fix your mistakes',ar:'حل أخطاءك تاني',items:mc.map(m=>m.q)},''):'')+(tw.length?makeEx('mt','✌️',{type:'two',title:'Two correct answers',ar:'اختار إجابتين',items:tw.map(m=>m.q)},''):''):`<div class="card pad ar" style="text-align:center"><img src="img/foxy-explain.png" style="width:120px;margin:0 auto"><h3 class="fred">البنك فاضي 🎉</h3>كمّل حل التدريبات، وأي غلطة هتتسجل هنا علشان ترجعلها.</div>`);}
+ page('🧩 Mistakes Bank','كل سؤال غلطت فيه — لما تحله صح بيخرج من البنك',M.length?(mc.length?makeEx('mm','🧩',{type:'mcq',title:'Fix your mistakes',ar:'حل أخطاءك تاني',items:mc.map(m=>m.q)},''):'')+(tw.length?makeEx('mt','✌️',{type:'two',title:'Two correct answers',ar:'اختار إجابتين',items:tw.map(m=>m.q)},''):''):`<div class="card pad ar" style="text-align:center"><img src="img/foxy-cando.png" style="width:120px;margin:0 auto"><h3 class="fred">البنك فاضي 🎉</h3>كمّل حل التدريبات، وأي غلطة هتتسجل هنا علشان ترجعلها.</div>`);}
 function vExams(){const tb=(PROFILE.tests||{}).u1;
  page('🎯 Full Exams','امتحانات كاملة بمواصفات الورقة الرسمية (٣٠ درجة)',`<div class="card pad"><div class="row"><b class="fred" style="font-size:20px;color:var(--g7)">📝 Unit 1 Exam</b><span style="flex:1"></span>${tb?`<span class="pill p-g">🏅 ${tb.best}%</span>`:''}<a class="btn b-or" href="#unit-1" onclick="setTimeout(()=>jump('test'),400)">▶ ابدأ</a></div><div class="ar" style="color:var(--mut)">٧ أسئلة • ٣٠ درجة • ٤٥ دقيقة</div></div>
  <div class="ugrid" style="margin-top:14px">${[1,2,3,4,5,6,7,8].map(i=>`<div class="ucard lock" onclick="toast('🔒 الامتحانات الكاملة بتفتح لما وحدات الترم تكمل')"><div class="num">EXAM ${i}</div><h3>Full Exam ${i}</h3><div class="ar">المنهج كله • ٣٠ درجة • ساعتين</div><div class="pc">🔒 قريبًا</div></div>`).join('')}</div>
@@ -244,3 +256,10 @@ render();
 /* swap emoji glyphs for 3D Fluent images in cards */
 (function(){const E=window.EMOJI||{};const sw=root=>{(root||document).querySelectorAll('.use .e,.prep .e,.sec-h .ic,.ggrid .em,.bc .em').forEach(el=>{if(el.dataset.img)return;const t=el.textContent.trim();const f=E[t]||E[t.replace(/️/g,'')];if(f){el.dataset.img=1;el.innerHTML=`<img src="img/e/${f}" alt="${t}" style="width:1.25em;height:1.25em;object-fit:contain;vertical-align:middle">`;}});};
  new MutationObserver(()=>sw()).observe(document.getElementById('app'),{childList:true,subtree:true});sw();})();
+
+function mwKey(){return 'mw_known';}
+function mwInit(){const K=(PROFILE.known||[]);$$('.mwr').forEach(r=>r.classList.toggle('known',K.includes(r.dataset.w)));}
+function mwKnow(b){const r=b.closest('.mwr'),w=r.dataset.w;PROFILE.known=PROFILE.known||[];const i=PROFILE.known.indexOf(w);if(i<0){PROFILE.known.push(w);burstAt(b,'⭐');}else PROFILE.known.splice(i,1);psave();mwInit();done(CUR,'mw');}
+function mwSet(b){$$('.mwf button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mwFilter();}
+function mwFilter(){const q=($('#mwq').value||'').toLowerCase().trim(),f=($('.mwf .on')||{}).dataset.mf||'all';$$('.mwr').forEach(r=>{const ok=(!q||r.dataset.q.includes(q))&&(f==='all'||r.dataset.k===f||(f==='todo'&&!r.classList.contains('known')));r.classList.toggle('hide',!ok);});}
+function tileMarks(n){const D=prog(n);const map={convo:['cv'],vocab:['voc'],wpractice:['wp'],extra:['xp','xw'],synant:['sa'],vstudy:['vs'],reading:['r1','r4'],listening:['r2','r3'],grammar:['g1','g2','g3'],writing:['wr'],games:['game'],mywords:['mw'],test:['test']};$$('[data-tile]').forEach(t=>{const ks=map[t.dataset.tile]||[];t.classList.toggle('ok',ks.length&&ks.some(k=>D[k]));});}
