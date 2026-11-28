@@ -176,3 +176,12 @@ h1,h2,h3,.sub,.sec-h h2,.secbar b,.ucard h3{font-family:Fredoka,Cairo,sans-serif
 .cheer img{width:54px;height:54px;object-fit:contain}
 @keyframes cheer{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.05)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
 :root,html,body{color-scheme:only light!important;forced-color-adjust:none}
+/* Samsung Internet / TWA: declare a (light) dark-theme so the browser doesn't force-invert */
+@media (prefers-color-scheme: dark){
+ :root{color-scheme:only light!important}
+ html,body{background:#F4F7FF!important;color:#14286B!important}
+ .sec,.card,.disc,.ex,.ucard,.auth .box{background:rgba(255,255,255,.92)!important;color:#14286B!important}
+ header.top{background:rgba(255,255,255,.85)!important}
+ .aicon b{color:#14286B!important}.aicon .ar{color:#6B7A99!important}
+ input,select,textarea{background:#fff!important;color:#14286B!important}
+}
