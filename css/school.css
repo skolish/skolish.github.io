@@ -206,3 +206,12 @@ h1,h2,h3,.sub,.sec-h h2,.secbar b,.ucard h3{font-family:Fredoka,Cairo,sans-serif
 .nwords{display:flex;flex-wrap:wrap;gap:8px}
 .nword{border:0;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 0 #D8E2F7;cursor:pointer;text-align:center}
 .nword b{display:block;font-family:Fredoka,sans-serif;color:#2A3C9A;font-size:15px}.nword .ar{font-size:12px;color:#6B7A99}
+/* header fit on small phones */
+header.top .in{gap:6px!important;min-width:0;overflow:hidden}
+header.top .pill{padding:5px 9px!important;font-size:13px!important;white-space:nowrap;flex:none}
+header.top .sklogo{font-size:24px!important;flex:none}
+header.top .avatar{flex:none}
+header.top .back,header.top a.pill:first-child{max-width:96px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:380px){header.top .sndbtn{display:none}}
+header.top .p-mint{max-width:92px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:400px){header.top .p-mint{font-size:0!important;padding:5px 10px!important}header.top .p-mint::before{content:"←";font-size:16px}}
