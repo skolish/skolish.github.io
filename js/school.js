@@ -1,7 +1,7 @@
 /* ===== Skolish · app (grades → units → sections) ===== */
-const G=window.SCHOOL.sec1, UNITS={}, LVL='sec1';
+const DG=window.SKG===4?4:1;const G=window.SCHOOL[DG===4?'bac2':'sec1'], UNITS={}, LVL=DG===4?'bac2':'sec1';const UK=n=>(DG===4?'b4u':'u')+n;const DB=DG===4?'b4/':'';
 Object.keys(G.units).forEach(n=>UNITS[n]=G.units[n]);
-let CUR=1;const UNIT_LIST=Object.keys(UNITS).map(Number);const SPR=n=>n;
+let CUR=1;const UNIT_LIST=Object.keys(UNITS).map(Number);const SPR=n=>DG===4&&n>0&&n<8?40+n:n;
 const PK=()=>({ch:'img/foxy-head.png'}),LV=()=>({chn:'Foxy'});
 const DISCLAIMER=`<div class="disc"><div class="dh"><img src="img/icon-192.png" alt=""><b>قبل ما نبدأ 📌</b></div>
 <p><b>Skolish</b> أداة مساعدة للتدريب، بتساعدك تحفظ كلمات المنهج، وتتقن الجرامر، وتتدرب على القراءة والكتابة والترجمة بطريقة ممتعة وسهلة.</p>
@@ -10,7 +10,7 @@ const DISCLAIMER=`<div class="disc"><div class="dh"><img src="img/icon-192.png" 
 <li>كل النصوص والأسئلة والمحادثات والفيديوهات في التطبيق <b>من إعداد فريق Skolish</b>، مستوحاة من موضوعات المنهج.</li></ul>
 <p class="en">Skolish is an independent practice tool. It does not replace your school book or any approved study materials, and it is not affiliated with any official body.</p></div>`;
 
-const VP=()=>CUR===1?'':'u'+CUR+'-';const VIDEO={get convo(){return 'video/u'+CUR+'-convo.mp4'},w:i=>`video/${VP()}w${i}.mp4`,get wx(){return `video/${VP()}wx.mp4`},g:id=>`video/${id}.mp4`};
+const VP=()=>DB+(CUR===1&&DG===1?'':'u'+CUR+'-');const VIDEO={get convo(){return 'video/'+DB+'u'+CUR+'-convo.mp4'},w:i=>`video/${VP()}w${i}.mp4`,get wx(){return `video/${VP()}wx.mp4`},g:id=>`video/${DB}${id}.mp4`};
 const CV=()=>(window.CONVOS&&CONVOS[CUR])||CONVO;
 const WIMG=k=>'img/w/'+encodeURIComponent(k.replace(/ /g,'-'))+'.webp';
 const img=(k,cls)=>`<img class="${cls||''}" src="${WIMG(k)}" alt="" loading="lazy">`;
@@ -19,7 +19,7 @@ const PKEY='lps_profile_v2';let PROFILE=null;
 try{PROFILE=JSON.parse(localStorage.getItem(PKEY)||'null');}catch(e){}
 function psave(){try{localStorage.setItem(PKEY,JSON.stringify(PROFILE));}catch(e){}try{CLOUD.saveProg(PROFILE);}catch(e){}}
 const API={saveProg:psave};
-function prog(n){PROFILE.prog=PROFILE.prog||{};PROFILE.prog['u'+n]=PROFILE.prog['u'+n]||{};return PROFILE.prog['u'+n];}
+function prog(n){PROFILE.prog=PROFILE.prog||{};PROFILE.prog[UK(n)]=PROFILE.prog[UK(n)]||{};return PROFILE.prog[UK(n)];}
 function unitActs(n){const u=UNITS[n];const a=['cv','cvq','cvf','voc','wp','xw','xp','vs'];u.READING.forEach(r=>a.push(r.id));u.GRAMMAR.forEach(g=>a.push(g.id));a.push('wr','game','test');return a;}
 function done(n,a){if(!PROFILE||!a)return;const p=prog(n);a.split(',').forEach(x=>{if(!p[x]){p[x]=1;addXP(5);}});psave();updateProg(n);}
 function pct(n){const p=prog(n);const A=unitActs(n);return Math.round(A.filter(a=>p[a]).length/A.length*100);}
@@ -37,9 +37,9 @@ function render(){stopAll();hidePop();closeModal();loadSprite(0);const v=(locati
  if(CLOUD.ok){if(!CLOUD.user)return vWelcome();if(!CLOUD.doc&&!CLOUD.isOwner())return vRegister();if(!CLOUD.anyGranted())return vWait();
    const nm=(CLOUD.doc&&CLOUD.doc.name)||(CLOUD.user.displayName||'Student');if(!PROFILE||PROFILE.uid!==CLOUD.user.uid){const old=PROFILE&&!PROFILE.uid?PROFILE:{};PROFILE=Object.assign({xp:0,streak:1,last:new Date().toDateString(),prog:{},tests:{},mist:[]},old,CLOUD.doc&&CLOUD.doc.prog?{prog:CLOUD.doc.prog,tests:CLOUD.doc.tests||{},xp:CLOUD.doc.xp||0,streak:CLOUD.doc.streak||1}:{},{uid:CLOUD.user.uid,name:nm,grade:'sec'+((CLOUD.doc&&CLOUD.doc.grade)||1)});psave();}}
  else if(!PROFILE)return vWelcome();
- if(v&&!['home','me','about'].includes(v)&&!acc(1,1)){if(location.hash!=='#home')history.replaceState(null,'','#home');return vHome();}
+ if(v&&!['home','me','about'].includes(v)&&termLocked()){if(location.hash!=='#home')history.replaceState(null,'','#home');return vHome();}
  {const m=v.match(/^unit-(\d)(?:\/(\w+))?$/);if(m&&UNITS[+m[1]])return vUnit(+m[1],m[2]||'');}
- if(v==='translation')return vTranslation(1);
+ if(v==='translation')return vTranslation(DG);
  if(v==='novel')return vNovel();
  if(v==='novel-test')return vNovelTest();
  {const nm=v.match(/^novel-(\d)$/);if(nm)return vNovelCh(+nm[1]);}
@@ -72,36 +72,38 @@ function vRegister(){const u=CLOUD.user;
  <button class="btn b-g" style="width:100%;justify-content:center;font-size:17px" id="go">ابعت طلب التفعيل ✅</button>
  <button class="btn b-soft" style="width:100%;justify-content:center;margin-top:8px" onclick="CLOUD.logout()">↩️ حساب تاني</button></div></div>`;
  $('#go').onclick=async()=>{const n=$('#nm').value.trim();if(n.length<3){toast('✍️ اكتب اسمك بالكامل');return;}$('#go').disabled=true;try{await CLOUD.register(n,$('#gr').value,$('#ph').value.trim(),$('#tm').value);render();}catch(e){toast('⚠️ حصلت مشكلة ('+(e.code||e.message||'')+')، جرّب تاني');$('#go').disabled=false;console.warn(e);}};}
-function vWait(){const d=CLOUD.doc||{},rej=d.status==='rejected';const wa=((CLOUD.pub&&CLOUD.pub.whatsapp)||[]).filter(Boolean);const gn=({1:'أولى ثانوي',2:'تانية ثانوي عام',4:'تانية بكالوريا',3:'تالتة ثانوي عام'}[d.grade||1]||'أولى ثانوي')+' – '+(d.term===2?'الترم التاني':'الترم الأول');
+function vWait(){const d=CLOUD.doc||{},rej=d.status==='rejected';const wa=WAN();const gn=({1:'أولى ثانوي',2:'تانية ثانوي عام',4:'تانية بكالوريا',3:'تالتة ثانوي عام'}[d.grade||1]||'أولى ثانوي')+' – '+(d.term===2?'الترم التاني':'الترم الأول');
  app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/${rej?'foxy-think':'foxy-book'}.png" alt="Foxy"></div><span class="sklogo big" aria-label="Skolish">${'Skolish'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span>
  <h2 class="ar" style="margin:12px 0 6px">${rej?'طلبك محتاج مراجعة ⚠️':'طلبك وصل ✅'}</h2>
  <p class="ar" style="font-weight:700;color:var(--mut);line-height:1.8">أهلاً <b>${esc(d.name||'')}</b>! ${rej?'كلّم الأدمنز علشان نراجع طلبك.':`طلب تفعيل <b>${gn}</b> مستني موافقة الأدمن. لو حابب تشترك وتفعّل حسابك، كلّم الأدمنز وابعتلهم الجيميل بتاعك.`}</p>
  <div class="card" style="padding:12px;margin:12px 0;direction:ltr;font-weight:800">${esc(CLOUD.user.email)}</div>
- ${wa.map(n=>`<a class="btn b-g" style="width:100%;justify-content:center;margin-top:8px;background:#25D366!important;box-shadow:0 3px 0 #1a9e4b!important" target="_blank" href="https://wa.me/${n.replace(/\D/g,'')}?text=${encodeURIComponent('عايز أفعّل Skolish ('+gn+') — '+CLOUD.user.email)}">💬 واتساب ${esc(n)}</a>`).join('')}
+ ${wa.map(n=>`<a class="btn b-g" style="width:100%;justify-content:center;margin-top:8px;background:#25D366!important;box-shadow:0 3px 0 #1a9e4b!important" target="_blank" href="https://wa.me/${waNum(n)}?text=${encodeURIComponent('عايز أفعّل Skolish ('+gn+') — '+CLOUD.user.email)}">💬 واتساب ${esc(n)}</a>`).join('')}
  <button class="btn b-soft" style="width:100%;justify-content:center;margin-top:10px" id="rf">🔄 اتفعّلت؟ اضغط هنا</button>
  <button class="btn b-soft" style="width:100%;justify-content:center;margin-top:8px" onclick="CLOUD.logout()">↩️ تسجيل خروج</button></div></div>`;
  $('#rf').onclick=async()=>{await CLOUD.refresh();if(CLOUD.anyGranted())render();else toast('لسه مستني الموافقة ⏳');};}
 /* ---------- years & terms ---------- */
+const ADMIN_WA=['01080402572'];function WAN(){const l=((CLOUD.pub&&CLOUD.pub.whatsapp)||[]).filter(Boolean);return l.length?l:ADMIN_WA;}function waNum(n){n=String(n).replace(/\D/g,'');return n.startsWith('0')?'2'+n:n;}
 const YEARS=[[1,'أولى ثانوي','📘'],[2,'تانية ثانوي عام','📗'],[4,'تانية بكالوريا','📙'],[3,'تالتة ثانوي عام','📕']];
-const READY={'1_1':true};/* محتوى منشور */
+const READY={'1_1':true,'4_1':!!(window.SCHOOL&&window.SCHOOL.bac2&&window.SCHOOL.bac2.ready)};/* محتوى منشور */
+function RDY(k){return !!(READY[k]||(k==='4_1'&&window.SCHOOL.bac2&&CLOUD.ok&&CLOUD.user&&(CLOUD.isOwner()||CLOUD.staff)));}
 const YN=g=>(YEARS.find(y=>y[0]===g)||YEARS[0])[1],TN=t=>t===2?'الترم التاني':'الترم الأول';
 function acc(g,t){return !CLOUD.ok||CLOUD.granted(g,t);}
 function getSel(){let s=null;try{s=JSON.parse(localStorage.getItem('sk_sel')||'null')}catch(e){}
  if(!s||!YEARS.some(y=>y[0]===s.g)){const d=CLOUD.doc||{};let g=d.grade||1,t=d.term||1;
-  for(const y of YEARS)for(const tt of [1,2])if(acc(y[0],tt)&&READY[y[0]+'_'+tt]){g=y[0];t=tt;break;}
-  s={g,t};}
+  for(const y of YEARS)for(const tt of [1,2])if(acc(y[0],tt)&&RDY(y[0]+'_'+tt)){g=y[0];t=tt;break;}
+  s={g,t};if((g===4?4:1)!==DG){try{localStorage.setItem('sk_sel',JSON.stringify(s))}catch(e){}location.reload();}}
  return s;}
-function setSel(g,t){try{localStorage.setItem('sk_sel',JSON.stringify({g,t}))}catch(e){}render();}
-function termLocked(){const s=getSel();return !(READY[s.g+'_'+s.t]&&acc(s.g,s.t));}
+function setSel(g,t){try{localStorage.setItem('sk_sel',JSON.stringify({g,t}))}catch(e){}if((g===4?4:1)!==DG){location.hash='home';location.reload();return;}render();}
+function termLocked(){const s=getSel();return (s.g===4?4:1)!==DG||!(RDY(s.g+'_'+s.t)&&acc(s.g,s.t));}
 function yearTermUI(s){return `<div class="yrs">${YEARS.map(y=>`<button class="yr ${s.g===y[0]?'on':''}" onclick="setSel(${y[0]},1)">${y[2]} ${y[1]}</button>`).join('')}</div>
- <div class="terms">${[1,2].map(t=>{const a=acc(s.g,t),r=READY[s.g+'_'+t];const st=!r?'⏳ قريبًا':a?'✅ مشترك':'🔒 مش مشترك';
+ <div class="terms">${[1,2].map(t=>{const a=acc(s.g,t),r=RDY(s.g+'_'+t);const st=!r?'⏳ قريبًا':a?'✅ مشترك':'🔒 مش مشترك';
   return `<button class="term ${s.t===t?'on':''} ${r&&a?'ok':''}" onclick="setSel(${s.g},${t})"><span class="ti">${t===1?'1️⃣':'2️⃣'}</span><b>${TN(t)}</b><small>${st}</small></button>`;}).join('')}</div>`;}
-function lockedPanel(s){const r=READY[s.g+'_'+s.t],a=acc(s.g,s.t);const wa=((CLOUD.pub&&CLOUD.pub.whatsapp)||[]).filter(Boolean);
+function lockedPanel(s){const r=RDY(s.g+'_'+s.t),a=acc(s.g,s.t);const wa=WAN();
  return `<div class="card pad lockp"><img src="img/${r?'foxy-think':'foxy-book'}.png" alt=""><h3 class="fred">${YN(s.g)} · ${TN(s.t)}</h3>
  <p class="ar">${!r?(a?'إنت مشترك ✅ — المحتوى بيتجهّز وهينزل قريب جدًا 🚀':'المحتوى ده بيتجهّز وهينزل قريب جدًا 🚀'):'الترم ده محتاج اشتراك لوحده. كلّم الأدمنز وابعتلهم الجيميل بتاعك علشان يفعّلوه.'}</p>
- ${r&&!a?wa.map(n=>`<a class="btn b-g" style="background:#25D366!important;box-shadow:0 3px 0 #1a9e4b!important" target="_blank" href="https://wa.me/${n.replace(/\D/g,'')}?text=${encodeURIComponent('عايز أشترك في Skolish ('+YN(s.g)+' – '+TN(s.t)+') — '+((CLOUD.user&&CLOUD.user.email)||''))}">💬 واتساب ${esc(n)}</a>`).join(' '):''}</div>`;}
+ ${r&&!a?wa.map(n=>`<a class="btn b-g" style="background:#25D366!important;box-shadow:0 3px 0 #1a9e4b!important" target="_blank" href="https://wa.me/${waNum(n)}?text=${encodeURIComponent('عايز أشترك في Skolish ('+YN(s.g)+' – '+TN(s.t)+') — '+((CLOUD.user&&CLOUD.user.email)||''))}">💬 واتساب ${esc(n)}</a>`).join(' '):''}</div>`;}
 /* ---------- home ---------- */
-function vHome(){const first=PROFILE.name.split(' ')[0];const tb=(PROFILE.tests||{}).u1;const SEL=getSel(),LOCK=termLocked();
+function vHome(){const first=PROFILE.name.split(' ')[0];const tb=(PROFILE.tests||{})[UK(1)];const SEL=getSel(),LOCK=termLocked();
  app.innerHTML=topBar()+`<main class="wrapc">${yearTermUI(SEL)}
  <section class="hero"><div class="tx"><span class="lv">${YN(SEL.g)} · ${TN(SEL.t)}</span><h1>Hi, <span>${esc(first)}</span>! 👋</h1>
   <p class="ar">${rnd(['النهارده درس واحد يقربك من الدرجة النهائية 🎯','كمّل السلسلة 🔥 وما تكسرهاش!','كل تمرين بتحله = نقطة أقرب للـ 100% 💪'])}</p>
@@ -109,11 +111,11 @@ function vHome(){const first=PROFILE.name.split(' ')[0];const tb=(PROFILE.tests|
   <div class="bubble">Hi! I'm <b>Foxy</b> 🦊<br>Let's make studying fun!</div><img class="ch" src="img/foxy-fun.png" alt="Foxy" data-say="Hi! I'm Foxy. Let's make studying fun!"></section>
  ${LOCK?lockedPanel(SEL):`
  <h2 class="fred" style="color:var(--g7);margin:20px 0 4px">📚 Units <span class="ar" style="font-size:15px;color:var(--mut)">· وحدات الترم الأول</span></h2>
- <div class="ugrid">${[1,2,3,4,5,6].map(n=>{const u=UNITS[n],s=G.soon.find(x=>x[0]===n);const open=!!u;const t=open?u.title:s[1],ar=open?u.ar:s[2],ic=open?u.icon:s[3];
-  return `<${open?'a':'div'} class="ucard ${open?'open':'lock'}" ${open?`href="#unit-${n}"`:`onclick="toast('🚀 الوحدة ${n} جاية قريب جدًا')"`}><div class="ucov" style="background-image:url(img/u${n}.jpg)"><span>${ic}</span></div><div class="num">UNIT ${n}</div><h3>${t}</h3><div class="ar">${ar}</div>${open?`<div class="bar"><i data-prog="${n}" style="width:${pct(n)}%"></i></div><div class="pc">${pct(n)}% done${tb?` · 📝 ${tb.best}%`:''}</div>`:'<div class="pc">🔒 قريبًا</div>'}</${open?'a':'div'}>`;}).join('')}</div>
+ <div class="ugrid">${(G.all||[1,2,3,4,5,6]).map(n=>{const u=UNITS[n],s=G.soon.find(x=>x[0]===n)||[n,'Coming soon','قريبًا','⏳'];const open=!!u;const t=open?u.title:s[1],ar=open?u.ar:s[2],ic=open?u.icon:s[3];
+  return `<${open?'a':'div'} class="ucard ${open?'open':'lock'}" ${open?`href="#unit-${n}"`:`onclick="toast('🚀 الوحدة ${n} جاية قريب جدًا')"`}><div class="ucov" style="background-image:url(img/${DB}u${n}.jpg)"><span>${ic}</span></div><div class="num">UNIT ${n}</div><h3>${t}</h3><div class="ar">${ar}</div>${open?`<div class="bar"><i data-prog="${n}" style="width:${pct(n)}%"></i></div><div class="pc">${pct(n)}% done${tb?` · 📝 ${tb.best}%`:''}</div>`:'<div class="pc">🔒 قريبًا</div>'}</${open?'a':'div'}>`;}).join('')}</div>
  <div class="bigcards">
   <div class="bc bc-trans"><h3>🔤 Translation Lab</h3><p class="ar">الترجمة من الصفر للاحتراف: قواعد + جمل بنفس شكل أسئلة التقييمات والامتحان + اكتب ترجمتك وقارنها بالمقترحة.</p><a class="btn b-g" href="#translation">▶ ابدأ التدريب</a></div>
-  <div class="bc bc-novel"><h3>📕 The Old Man and the Sea</h3><p class="ar">القصة المقررة: ٦ فصول بفيديوهات تعيشك أجواء القصة + ملخص + كلمات + أسئلة بنظام الامتحان.</p><a class="btn b-g" href="#novel">▶ افتح القصة</a></div>
+  <div class="bc bc-novel"><h3>📕 ${NOVEL.title}</h3><p class="ar">القصة المقررة: ${NOVEL.CH.length} فصول بفيديوهات تعيشك أجواء القصة + ملخص + كلمات + أسئلة بنظام الامتحان.</p><a class="btn b-g" href="#novel">▶ افتح القصة</a></div>
   <div class="bc bc-exam"><h3>📝 Full Exams</h3><p class="ar">٨ امتحانات كاملة على المنهج بنفس مواصفات الورقة الرسمية (٣٠ درجة) — بتفتح مع اكتمال الوحدات.</p><a class="btn b-lime" href="#exams">▶ الامتحانات</a><div class="em">🎯</div></div>
   <div class="bc bc-game"><h3>✍️ Writing Lab</h3><p class="ar">من الجملة للمقال والإيميل والترجمة — خطوة بخطوة.</p><a class="btn b-lime" href="#writing">ادخل المعمل</a><div class="em">🖊️</div></div>
   <div class="bc bc-me"><h3>🧩 Mistakes Bank</h3><p class="ar">كل سؤال غلطت فيه بيتسجل هنا لحد ما تحله صح.</p><a class="btn b-lime" href="#mistakes">راجع أخطاءك</a><div class="em">🧠</div></div>
@@ -232,7 +234,7 @@ function writeTask(t,id){return `<div class="card pad" style="margin-top:14px"><
  ${t.plan?`<div class="uses" style="grid-template-columns:repeat(4,1fr)">${t.plan.map(p=>`<div class="use"><div class="e">${p[0]}</div><b>${p[1]}</b>${T(p[2])}<div class="ar">${p[3]}</div></div>`).join('')}</div>`:''}
  <textarea class="essay" data-wc="${id}" id="es-${id}" placeholder="Write your answer here… (الإجابة المقترحة هتظهر بعد ما تكتب ٤٠ كلمة)" spellcheck="false"></textarea><div class="row"><span class="wc" id="wc-${id}">0 words</span><span style="flex:1"></span><button class="btn b-g mdlbtn" disabled title="اكتب إجابتك الأول" onclick="this.closest('.card').querySelector('.mdl').classList.remove('hide');this.remove()">👀 شوف الإجابة المقترحة</button></div>
  <div class="mdl hide fb" style="margin-top:8px"><b>✔ Model</b>${t.model.split('\n').map(p=>`<p style="margin:8px 0">${T(p)}</p>`).join('')}<div class="row"><button class="btn b-g" data-say="${esc(t.model)}">🔊 Listen</button></div></div></div>`;}
-function wireEssay(ta){ta.addEventListener('input',()=>{const c=(ta.value.match(/[A-Za-z']+/g)||[]).length;const mb=ta.closest('.card')&&ta.closest('.card').querySelector('.mdlbtn');if(mb)mb.disabled=c<40;const w=$('#wc-'+ta.dataset.wc);w.textContent=c+' words'+(c>=120?' ✅':' (الهدف ١٢٠–١٥٠)');w.classList.toggle('okk',c>=120);if(c>=60)done(CUR,'wr');});}
+function wireEssay(ta){ta.addEventListener('input',()=>{const c=(ta.value.match(/[A-Za-z']+/g)||[]).length;const mb=ta.closest('.card')&&ta.closest('.card').querySelector('.mdlbtn');if(mb)mb.disabled=c<40;const w=$('#wc-'+ta.dataset.wc);w.textContent=c+' words'+(c>=(DG===4?150:120)?' ✅':(DG===4?' (الهدف ١٥٠–١٨٠)':' (الهدف ١٢٠–١٥٠)'));w.classList.toggle('okk',c>=(DG===4?150:120));if(c>=60)done(CUR,'wr');});}
 function renderParas(){const P=UNITS[CUR].WRITING.orderParas;const box=$('#paraBox');if(!box)return;const order=seeded(P.map((_,i)=>i),17);const seq=[];
  const draw=()=>{box.innerHTML=`<div class="ar" style="color:var(--mut);margin:8px 0">اضغط على الفقرات بالترتيب الصح</div>${order.map(i=>`<button class="tline" style="width:100%;text-align:left;border:0;cursor:pointer;${seq.includes(i)?'background:var(--mint)':''}" data-pi="${i}"><span class="who-av">${seq.includes(i)?seq.indexOf(i)+1:'?'}</span><div style="flex:1">${esc(P[i])}</div></button>`).join('')}<div class="ex-foot"><button class="btn b-soft" id="prs">↻</button></div>`;
   $$('[data-pi]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pi;if(seq.includes(i)||seq.length===P.length)return;seq.push(i);draw();if(seq.length===P.length){const ok=seq.every((v,k)=>v===k);toast(ok?'🌟 Perfect order!':'❌ الترتيب الصح: Introduction → To begin with → In addition → To sum up');ok?sfx(true):sfx(false);}});
@@ -243,11 +245,11 @@ async function endGame(game,score,msg){PROFILE.best=PROFILE.best||{};const nb=sc
   <div class="row" style="justify-content:center;margin-top:14px"><button class="btn b-g" onclick="closeModal();${game==='memory'?'gMemory':game==='spell'?'gSpell':'gSpeed'}()">↻ Play again</button><button class="btn b-soft" onclick="closeModal()">✖</button></div></div>`;speakNow(score>0?'Great job!':'Try again!');}
 /* ---------- exam-style test (30 marks) ---------- */
 let TT=null;
-function testStart(){const T0=UNITS[CUR].TEST,tb=(PROFILE.tests||{})['u'+CUR];
+function testStart(){const T0=UNITS[CUR].TEST,tb=(PROFILE.tests||{})[UK(CUR)];
  $('#testArea').innerHTML=`<div class="test-start"><h2 class="fred" style="margin:0;font-size:28px">Ready for the Unit ${CUR} test? 🎯</h2><div class="ar" style="color:#d6f0c6;font-weight:700;margin-top:4px">نفس مواصفات الورقة الامتحانية: ٧ أسئلة – ٣٠ درجة – ${T0.minutes} دقيقة. النتيجة وتحليل مستواك بيظهروا في الآخر.</div>
  <ul>${T0.sections.map(s=>`<li>${s.icon} ${s.title}</li>`).join('')}</ul>${tb?`<div style="font-weight:900;margin-bottom:10px">🏅 Best score: ${tb.best}%</div>`:''}<button class="btn b-lime" style="font-size:17px" onclick="testRender()">▶ Start the test</button><img class="ch" src="img/foxy-cando.png" alt=""></div>`;}
 const mk=q=>q.m||(q.t==='essay'?3:1);
-function testRender(target,T0,key){T0=T0||UNITS[CUR].TEST;target=target||'#testArea';TT={T0,A:{},key:key||('u'+CUR),target,t0:Date.now(),left:T0.minutes*60};let q=0;
+function testRender(target,T0,key){T0=T0||UNITS[CUR].TEST;target=target||'#testArea';TT={T0,A:{},key:key||UK(CUR),target,t0:Date.now(),left:T0.minutes*60};let q=0;
  $(target).innerHTML=`<div class="card pad row" style="position:sticky;top:64px;z-index:5;justify-content:space-between"><b class="fred" style="color:var(--g7)">⏱ <span id="tmr">${T0.minutes}:00</span></b><span class="ar" style="font-weight:800">${esc(T0.title)} · 30 درجة</span></div>`+T0.sections.map(s=>`<div class="tsec"><div class="tsec-h"><span class="e">${s.icon}</span><div><b>${s.title}</b> <span class="ar" style="color:var(--mut)">· ${s.ar}</span></div></div><div class="tsec-b">
  ${s.passage?`<div class="passage">${s.passage.map(p=>`<p style="margin:0 0 8px">${T(p)}</p>`).join('')}</div>`:''}
  ${s.qs.map((it,i)=>{q++;const k=s.id+'-'+i;const tp=it.t||'mcq';
@@ -274,7 +276,7 @@ function testSubmit(force){const {T0,A}=TT;const all=T0.sections.flatMap(s=>s.qs
   <div class="row" style="justify-content:center;margin-top:14px"><button class="btn b-g" onclick="saveTest()">💾 Save my score</button><button class="btn b-soft" onclick="testRender(TT.target,TT.T0,TT.key)">↻ Retake</button></div></div></div>`;
   $$('[data-sm]').forEach(b=>b.onclick=()=>{R.find(r=>r.k===b.dataset.sm).pts=+b.dataset.v;draw();});TT.pc=pc;TT.bySec=bySec;};
  draw();$('#testRes').scrollIntoView({behavior:'smooth'});speakNow('Well done! Here is your result.');}
-function saveTest(){PROFILE.tests=PROFILE.tests||{};const k=TT.key,prev=PROFILE.tests[k];PROFILE.tests[k]={best:Math.max(TT.pc,prev?prev.best:0),last:TT.pc,date:Date.now(),secs:TT.bySec.map(x=>[x.s.title,x.g,x.t])};if(k==='u'+CUR)done(CUR,'test');addXP(Math.round(TT.pc/2));psave();toast('💾 '+rnd(CHEER));if(TT.pc>=80)burstAt($('#testRes'),'🏆');}
+function saveTest(){PROFILE.tests=PROFILE.tests||{};const k=TT.key,prev=PROFILE.tests[k];PROFILE.tests[k]={best:Math.max(TT.pc,prev?prev.best:0),last:TT.pc,date:Date.now(),secs:TT.bySec.map(x=>[x.s.title,x.g,x.t])};if(k===UK(CUR))done(CUR,'test');addXP(Math.round(TT.pc/2));psave();toast('💾 '+rnd(CHEER));if(TT.pc>=80)burstAt($('#testRes'),'🏆');}
 /* ---------- other pages ---------- */
 function page(title,ar,body){app.innerHTML=topBar(true)+`<main class="wrapc"><div class="sec"><div class="sec-h"><div class="ic">${title.split(' ')[0]}</div><div><h2>${title.split(' ').slice(1).join(' ')}</h2><div class="ar">${ar}</div></div></div>${body}</div></main>`;scrollTo(0,0);}
 function vWriting(){CUR=1;const u=UNITS[1],WR=u.WRITING;Object.keys(S).forEach(k=>delete S[k]);
@@ -285,11 +287,11 @@ function vWriting(){CUR=1;const u=UNITS[1],WR=u.WRITING;Object.keys(S).forEach(k
 function vMistakes(){CUR=1;Object.keys(S).forEach(k=>delete S[k]);const M=(PROFILE.mist||[]).slice(-20);
  const mc=M.filter(m=>m.q.t!=='two'&&Number.isInteger(m.q.a)),tw=M.filter(m=>m.q.t==='two');
  page('🧩 Mistakes Bank','كل سؤال غلطت فيه — لما تحله صح بيخرج من البنك',M.length?(mc.length?makeEx('mm','🧩',{type:'mcq',title:'Fix your mistakes',ar:'حل أخطاءك تاني',items:mc.map(m=>m.q)},''):'')+(tw.length?makeEx('mt','✌️',{type:'two',title:'Two correct answers',ar:'اختار إجابتين',items:tw.map(m=>m.q)},''):''):`<div class="card pad ar" style="text-align:center"><img src="img/foxy-cando.png" style="width:120px;margin:0 auto"><h3 class="fred">البنك فاضي 🎉</h3>كمّل حل التدريبات، وأي غلطة هتتسجل هنا علشان ترجعلها.</div>`);}
-function vExams(){const tb=(PROFILE.tests||{}).u1;
+function vExams(){const tb=(PROFILE.tests||{})[UK(1)];
  page('🎯 Full Exams','امتحانات كاملة بمواصفات الورقة الرسمية (٣٠ درجة)',`<div class="card pad"><div class="row"><b class="fred" style="font-size:20px;color:var(--g7)">📝 Unit 1 Exam</b><span style="flex:1"></span>${tb?`<span class="pill p-g">🏅 ${tb.best}%</span>`:''}<a class="btn b-or" href="#unit-1" onclick="setTimeout(()=>jump('test'),400)">▶ ابدأ</a></div><div class="ar" style="color:var(--mut)">٧ أسئلة • ٣٠ درجة • ٤٥ دقيقة</div></div>
  <div class="ugrid" style="margin-top:14px">${[1,2,3,4,5,6,7,8].map(i=>`<div class="ucard lock" onclick="toast('🔒 الامتحانات الكاملة بتفتح لما وحدات الترم تكمل')"><div class="num">EXAM ${i}</div><h3>Full Exam ${i}</h3><div class="ar">المنهج كله • ٣٠ درجة • ساعتين</div><div class="pc">🔒 قريبًا</div></div>`).join('')}</div>
  ${tip('Each full exam covers all six units, the novel and writing.','كل امتحان كامل هيغطي الست وحدات والقصة والكتابة بنفس توزيع الدرجات.')}`);}
-function vMe(){const P=PROFILE,tb=(P.tests||{}).u1;const lv=[[0,'Beginner'],[100,'Explorer'],[300,'Achiever'],[700,'Pro'],[1200,'Master'],[2000,'Legend']].filter(l=>(P.xp||0)>=l[0]).pop()[1];
+function vMe(){const P=PROFILE,tb=(P.tests||{})[UK(1)];const lv=[[0,'Beginner'],[100,'Explorer'],[300,'Achiever'],[700,'Pro'],[1200,'Master'],[2000,'Legend']].filter(l=>(P.xp||0)>=l[0]).pop()[1];
  const rep=`تقرير متابعة — Skolish\nالطالب: ${P.name}\nالمستوى: ${lv} • ${P.xp||0} XP • 🔥 ${P.streak||0} يوم\nالوحدة الأولى: ${pct(1)}% من الأنشطة\nامتحان الوحدة: ${tb?tb.best+'% (آخر محاولة '+tb.last+'%)':'لم يُحل بعد'}\n${tb&&tb.secs?tb.secs.map(s=>'- '+s[0]+': '+s[1]+'/'+s[2]).join('\n'):''}\nأخطاء تنتظر المراجعة: ${(P.mist||[]).length}`;
  page('📈 My Progress','تقدّمك وتقرير ولي الأمر',`<div class="stats3 lt"><div class="stat" style="background:var(--mint)"><b>${P.xp||0}</b><small>XP · ${lv}</small></div><div class="stat" style="background:var(--mint)"><b>${P.streak||0} 🔥</b><small>أيام ورا بعض</small></div><div class="stat" style="background:var(--mint)"><b>${pct(1)}%</b><small>الوحدة ١</small></div></div>
   <div class="card pad" style="margin-top:14px"><h3 class="fred" style="color:var(--g7)">📄 Parent report · تقرير ولي الأمر</h3><pre class="ar" style="white-space:pre-wrap;font-family:Cairo">${esc(rep)}</pre><button class="btn b-g" id="cpy">📋 انسخ التقرير وابعته</button></div>

@@ -1,0 +1,1 @@
+window.CONVOS=window.CONVOS||{};

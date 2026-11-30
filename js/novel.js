@@ -208,22 +208,22 @@ TESTOPEN:[
 
 /* ---------- Novel views ---------- */
 window.NREAD={};
-function nSpeaker(k){return k==='S'?['Santiago','m2']:k==='M'?['Manolin','m']:['Narrator','f'];}
+function nSpeaker(k){if(NOVEL.sp)return NOVEL.sp[k]||['Narrator','f'];return k==='S'?['Santiago','m2']:k==='M'?['Manolin','m']:['Narrator','f'];}
 function vNovel(){CUR=1;const N=NOVEL;
- page('📕 '+N.title,N.ar+' — '+N.author+' · الترم الأول (الفصول ١–٦)',`
- <div class="card pad nhero"><img src="img/novel/skiff.png" class="nsk" alt=""><div><div class="ar" style="font-weight:700;line-height:1.9">${N.intro}</div></div></div>
+ page('📕 '+N.title,N.ar+' — '+N.author+' · '+(N.sub||'الترم الأول (الفصول ١–٦)'),`
+ <div class="card pad nhero"><img src="img/${N.dir||'novel'}/${N.hero||'skiff'}.png" class="nsk" alt=""><div><div class="ar" style="font-weight:700;line-height:1.9">${N.intro}</div></div></div>
  <div class="sub">🎭 Characters <small>الشخصيات</small></div>
- <div class="nchars">${N.chars.map(c=>`<div class="nchar"><img src="img/novel/${c[0]}.png" alt=""><b>${c[1]}</b><span class="ar">${c[2]}</span><p>${c[3]}</p><p class="ar">${c[4]}</p></div>`).join('')}</div>
+ <div class="nchars">${N.chars.map(c=>`<div class="nchar"><img src="img/${N.dir||'novel'}/${c[0]}.png" alt=""><b>${c[1]}</b><span class="ar">${c[2]}</span><p>${c[3]}</p><p class="ar">${c[4]}</p></div>`).join('')}</div>
  <div class="sub">📚 Chapters <small>الفصول</small></div>
  <div class="nchaps">${N.CH.map(c=>`<a class="nchap" href="#novel-${c.n}"><span class="nn">${c.n}</span><div><b>${c.title}</b><span class="ar">${c.ar}</span></div><span class="go">▶</span></a>`).join('')}
- <a class="nchap ntest" href="#novel-test"><span class="nn">🏆</span><div><b>Novel Test</b><span class="ar">امتحان شامل على الفصول ٦</span></div><span class="go">▶</span></a></div>
+ <a class="nchap ntest" href="#novel-test"><span class="nn">🏆</span><div><b>Novel Test</b><span class="ar">امتحان شامل على كل الفصول</span></div><span class="go">▶</span></a></div>
  <div class="sub">💡 Themes <small>أفكار القصة</small></div>
  <div class="uses" style="grid-template-columns:repeat(2,1fr)">${N.themes.map(t=>`<div class="use"><div class="e">${t[0]}</div><b>${t[1]}</b><div class="ar">${t[2]}</div><small>${t[3]}</small></div>`).join('')}</div>`);}
 function vNovelCh(n){CUR=1;const c=NOVEL.CH.find(x=>x.n===n);if(!c)return go('novel');
  const rid='nv'+n;NREAD[rid]={id:rid,lines:c.story.map(l=>[l[1],l[2]]),g:'f',title:'The story',ar:'القصة'};
  page(`📕 Chapter ${n}`,`${c.title} — ${c.ar}`,`
- <div class="row" style="gap:8px;margin-bottom:6px">${n>1?`<a class="btn b-soft" href="#novel-${n-1}">◀ Chapter ${n-1}</a>`:''}<a class="btn b-soft" href="#novel">📕 كل الفصول</a>${n<6?`<a class="btn b-soft" href="#novel-${n+1}">Chapter ${n+1} ▶</a>`:''}</div>
- <div class="sub">🎬 Story video <small>عيش أجواء الفصل</small></div>${videoPlayer(`video/novel${n}.mp4`,`video/novel${n}.jpg`,'nv'+n)}
+ <div class="row" style="gap:8px;margin-bottom:6px">${n>1?`<a class="btn b-soft" href="#novel-${n-1}">◀ Chapter ${n-1}</a>`:''}<a class="btn b-soft" href="#novel">📕 كل الفصول</a>${n<NOVEL.CH.length?`<a class="btn b-soft" href="#novel-${n+1}">Chapter ${n+1} ▶</a>`:''}</div>
+ <div class="sub">🎬 Story video <small>عيش أجواء الفصل</small></div>${videoPlayer(`video/${NOVEL.vdir||''}novel${n}.mp4`,`video/${NOVEL.vdir||''}novel${n}.jpg`,'nv'+n)}
  <div class="sub">📖 The story <small>القصة بالعربي والإنجليزي — دوس على أي جملة تسمعها</small></div>
  <div class="card pad"><div class="row" style="margin-bottom:8px"><button class="btn b-g" onclick="readLines('${rid}')">▶ Read to me</button><button class="btn b-soft" onclick="stopAll()">■</button><button class="btn b-soft" onclick="$('#rd-${rid}').classList.toggle('tr')">ع Translation</button></div>
  <div class="read nstory" id="rd-${rid}">${c.story.map((l,i)=>{const s=nSpeaker(l[0]);return `<p id="rl-${rid}-${i}" class="${l[0]==='N'?'nar':'dia'}"><button class="mini" data-say="${esc(l[1])}" data-g="${s[1]}">🔊</button>${l[0]!=='N'?`<b class="who">${s[0]}:</b> `:''}<span class="tx">${l[1]}</span><span class="ar">${l[2]}</span></p>`}).join('')}</div></div>
@@ -234,7 +234,7 @@ function vNovelCh(n){CUR=1;const c=NOVEL.CH.find(x=>x.n===n);if(!c)return go('no
  <div class="sub">✅ Questions <small>أسئلة بنظام الامتحان</small></div>
  ${makeEx('nq'+n,'?',{type:'mcq',title:'Choose the correct answer',ar:'اختار الإجابة الصح',items:c.qs},'nq'+n)}
  ${makeEx('no'+n,'✎',{type:'open',title:'Answer the following questions',ar:'أسئلة تفكير ناقد — جاوب بجملة كاملة وقارن بالإجابة النموذجية',items:c.open},'no'+n)}
- ${n<6?`<a class="btn b-g" style="width:100%;justify-content:center;margin-top:16px" href="#novel-${n+1}">الفصل اللي بعده ▶</a>`:`<a class="btn b-g" style="width:100%;justify-content:center;margin-top:16px" href="#novel-test">🏆 امتحان القصة الشامل</a>`}`);
+ ${n<NOVEL.CH.length?`<a class="btn b-g" style="width:100%;justify-content:center;margin-top:16px" href="#novel-${n+1}">الفصل اللي بعده ▶</a>`:`<a class="btn b-g" style="width:100%;justify-content:center;margin-top:16px" href="#novel-test">🏆 امتحان القصة الشامل</a>`}`);
  wireVideos();}
 function vNovelTest(){CUR=1;
- page('🏆 Novel Test','امتحان شامل على الفصول من ١ لـ ٦',`${makeEx('ntm','?',{type:'mcq',title:'Choose the correct answer',ar:'١٥ سؤال اختيار',items:NOVEL.TEST},'ntm')}${makeEx('nto','✎',{type:'open',title:'Answer the following questions',ar:'أسئلة تفكير ناقد زي الامتحان',items:NOVEL.TESTOPEN},'nto')}<a class="btn b-soft" style="margin-top:14px" href="#novel">📕 رجوع للقصة</a>`);}
+ page('🏆 Novel Test','امتحان شامل على كل فصول الترم',`${makeEx('ntm','?',{type:'mcq',title:'Choose the correct answer',ar:'١٥ سؤال اختيار',items:NOVEL.TEST},'ntm')}${makeEx('nto','✎',{type:'open',title:'Answer the following questions',ar:'أسئلة تفكير ناقد زي الامتحان',items:NOVEL.TESTOPEN},'nto')}<a class="btn b-soft" style="margin-top:14px" href="#novel">📕 رجوع للقصة</a>`);}
