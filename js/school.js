@@ -100,8 +100,8 @@ function yearTermUI(s){return `<div class="yrs">${YEARS.map(y=>`<button class="y
   return `<button class="term ${s.t===t?'on':''} ${r&&a?'ok':''}" onclick="setSel(${s.g},${t})"><span class="ti">${t===1?'1️⃣':'2️⃣'}</span><b>${TN(t)}</b><small>${st}</small></button>`;}).join('')}</div>`;}
 function lockedPanel(s){const r=RDY(s.g+'_'+s.t),a=acc(s.g,s.t);const wa=WAN();
  return `<div class="card pad lockp"><img src="img/${r?'foxy-think':'foxy-book'}.png" alt=""><h3 class="fred">${YN(s.g)} · ${TN(s.t)}</h3>
- <p class="ar">${!r?(a?'إنت مشترك ✅ — المحتوى بيتجهّز وهينزل قريب جدًا 🚀':'المحتوى ده بيتجهّز وهينزل قريب جدًا 🚀'):'الترم ده محتاج اشتراك لوحده. كلّم الأدمنز وابعتلهم الجيميل بتاعك علشان يفعّلوه.'}</p>
- ${r&&!a?wa.map(n=>`<a class="btn b-g" style="background:#25D366!important;box-shadow:0 3px 0 #1a9e4b!important" target="_blank" href="https://wa.me/${waNum(n)}?text=${encodeURIComponent('عايز أشترك في Skolish ('+YN(s.g)+' – '+TN(s.t)+') — '+((CLOUD.user&&CLOUD.user.email)||''))}">💬 واتساب ${esc(n)}</a>`).join(' '):''}</div>`;}
+ <p class="ar">${!r?(a?'إنت مشترك ✅ — المحتوى بيتجهّز وهينزل قريب جدًا 🚀':'المحتوى ده بيتجهّز وهينزل قريب جدًا 🚀 — والترم ده اشتراكه لوحده، تقدر تحجزه من دلوقتي: كلّم الأدمن على واتساب.'):'الترم ده محتاج اشتراك لوحده. كلّم الأدمن على واتساب وابعتله الجيميل بتاعك علشان يفعّله.'}</p>
+ ${!a?wa.map(n=>`<a class="btn b-g" style="background:#25D366!important;box-shadow:0 3px 0 #1a9e4b!important" target="_blank" href="https://wa.me/${waNum(n)}?text=${encodeURIComponent('عايز أشترك في Skolish ('+YN(s.g)+' – '+TN(s.t)+') — '+((CLOUD.user&&CLOUD.user.email)||''))}">💬 واتساب ${esc(n)}</a>`).join(' '):''}</div>`;}
 /* ---------- home ---------- */
 function vHome(){const first=PROFILE.name.split(' ')[0];const tb=(PROFILE.tests||{})[UK(1)];const SEL=getSel(),LOCK=termLocked();
  app.innerHTML=topBar()+`<main class="wrapc">${yearTermUI(SEL)}
