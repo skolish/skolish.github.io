@@ -1,1 +1,67 @@
+/* تانية بكالوريا — Synonyms & Antonyms (Skolish original list) */
 window.SYNANT=window.SYNANT||{};
+window.SYNANT[1]=[
+ ['curated','selected, chosen','random, unedited','منتقى بعناية'],
+ ['bias','prejudice, partiality','fairness, neutrality','تحيّز'],
+ ['isolation','loneliness, separation','connection, company','عزلة'],
+ ['sedentary','inactive, seated','active, energetic','قليل الحركة'],
+ ['balanced','moderate, even','extreme, unbalanced','متوازن'],
+ ['mindful','aware, attentive','mindless, careless','واعٍ'],
+ ['resilience','toughness, flexibility','fragility, weakness','مرونة'],
+ ['empower','enable, strengthen','weaken, restrain','يمكّن'],
+ ['anonymous','unnamed, unidentified','named, identified','مجهول الاسم'],
+ ['cope','manage, deal with','fail, collapse','يتأقلم'],
+ ['reliable','trustworthy, dependable','unreliable, doubtful','موثوق'],
+ ['obstacle','barrier, difficulty','help, advantage','عقبة']];
+window.SYNANT[2]=[
+ ['fulfilling','satisfying, rewarding','unsatisfying, empty','مُرضي'],
+ ['addictive','habit-forming, compulsive','harmless','إدماني'],
+ ['withdraw','retreat, pull back','engage, join','ينعزل'],
+ ['absorbed','engrossed, focused','distracted, bored','مندمج'],
+ ['authentic','genuine, real','fake, false','أصلي'],
+ ['enjoyment','pleasure, fun','boredom, misery','استمتاع'],
+ ['inactive','idle, sedentary','active, energetic','خامل'],
+ ['psychological','mental, emotional','physical, bodily','نفسي'],
+ ['competitive','rival, challenging','cooperative, friendly','تنافسي'],
+ ['exhausted','worn out, drained','energetic, refreshed','منهك'],
+ ['shimmer','glimmer, sparkle','darken, dull','يلمع'],
+ ['boundary','limit, border','—','حد']];
+window.SYNANT[3]=[
+ ['massive','huge, enormous','tiny, small','ضخم'],
+ ['fragile','delicate, breakable','strong, sturdy','هش'],
+ ['significant','important, notable','trivial, minor','مهم'],
+ ['trivial','minor, unimportant','significant, important','تافه'],
+ ['verify','confirm, check','ignore, doubt','يتحقق'],
+ ['claim','assertion, statement','proof, fact','ادعاء'],
+ ['remarkable','extraordinary, impressive','ordinary, common','لافت'],
+ ['accurate','correct, precise','inaccurate, wrong','دقيق'],
+ ['conservation','protection, preservation','destruction, damage','حفظ'],
+ ['submerged','underwater, sunken','exposed, surfaced','مغمور'],
+ ['devotion','dedication, loyalty','neglect, indifference','إخلاص'],
+ ['accessible','reachable, available','inaccessible, restricted','متاح']];
+window.SYNANT[4]=[
+ ['reduce','decrease, cut','increase, raise','يقلل'],
+ ['significantly','considerably, greatly','slightly, barely','بشكل ملحوظ'],
+ ['generosity','kindness, charity','selfishness, greed','كرم'],
+ ['confusion','uncertainty, misunderstanding','clarity, understanding','لخبطة'],
+ ['resist','refuse, withstand','surrender, give in','يقاوم'],
+ ['loyalty','faithfulness, devotion','disloyalty, betrayal','ولاء'],
+ ['preference','choice, liking','dislike','تفضيل'],
+ ['impulsive','hasty, rash','careful, cautious','اندفاعي'],
+ ['purchase','buy','sell','يشتري'],
+ ['urgency','pressure, haste','calm, delay','استعجال'],
+ ['concentration','focus, attention','distraction','تركيز'],
+ ['drawback','disadvantage, weakness','advantage, benefit','عيب']];
+window.SYNANT[5]=[
+ ['arid','dry, barren','fertile, wet','جاف'],
+ ['consensus','agreement, harmony','disagreement, conflict','إجماع'],
+ ['renewable','sustainable, inexhaustible','non-renewable, finite','متجدد'],
+ ['harness','use, exploit','waste','يسخّر'],
+ ['sustainable','lasting, eco-friendly','unsustainable, damaging','مستدام'],
+ ['awareness','knowledge, understanding','ignorance, unawareness','وعي'],
+ ['efficiency','productivity, effectiveness','waste, inefficiency','كفاءة'],
+ ['determination','persistence, resolve','hesitation, weakness','عزيمة'],
+ ['collective','joint, shared','individual, personal','جماعي'],
+ ['innovation','invention, novelty','tradition, imitation','ابتكار'],
+ ['trap','catch, hold','release, free','يحبس'],
+ ['reduce','lower, cut','increase, raise','يقلل']];

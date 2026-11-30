@@ -221,7 +221,7 @@ function renderVocab(g){const u=UNITS[CUR],grp=u.VOCAB[g];
  $('#vgrid').innerHTML=`<div class="sub">🎬 ${grp.t} — key words video <small>فيديو كلمات ${grp.ar}</small></div>${videoPlayer(VIDEO.w(g+1),VIDEO.w(g+1).replace('.mp4','.jpg'),'voc')}<div class="vgrid" style="margin-top:12px">${grp.keys.map(k=>vcard(k,u.W[k])).join('')}</div>`;
  $$('#vgrid .vc').forEach(c=>c.onclick=e=>{if(e.target.closest('.w'))return;stopAll();const tok=playTok;say(c.dataset.w,{onend:()=>{if(tok===playTok)setTimeout(()=>say(c.dataset.s),250);}});vocabSeen();burstAt(c,'⭐');});wireVideos();}
 function renderWP(g){const u=UNITS[CUR];const L=wordDrills(u.VOCAB[g].keys,u.W);$('#wpbox').innerHTML=exList('wp'+g+'_',L,'wp');}
-function renderGram(i){const g=UNITS[CUR].GRAMMAR[i];$('#gbox').innerHTML=`<div class="sub">🎬 ${g.title} <small>${g.ar} — فيديو شرح</small></div>${videoPlayer(VIDEO.g(g.video),`video/${g.video}.jpg`)}${gramBlocks(g.blocks)}<div class="sub">✍️ Practice <small>تدريبات</small></div>${exList(g.id+'_',g.ex,g.id)}`;wireVideos();}
+function renderGram(i){const g=UNITS[CUR].GRAMMAR[i];$('#gbox').innerHTML=`<div class="sub">🎬 ${g.title} <small>${g.ar} — فيديو شرح</small></div>${videoPlayer(VIDEO.g(g.video),`video/${DB}${g.video}.jpg`)}${gramBlocks(g.blocks)}<div class="sub">✍️ Practice <small>تدريبات</small></div>${exList(g.id+'_',g.ex,g.id)}`;wireVideos();}
 function readBox(r){const id=r.id;return `<div class="sub">📄 ${r.title} <small>${r.ar}</small></div><div class="card pad"><div class="row" style="margin-bottom:8px"><button class="btn b-g" onclick="readLines('${id}')">▶ Read to me</button><button class="btn b-soft" onclick="stopAll()">■</button><button class="btn b-soft" onclick="$('#rd-${id}').classList.toggle('tr')">ع Translation</button></div>
  <div class="read" id="rd-${id}">${r.lines.map((l,i)=>`<p id="rl-${id}-${i}"><button class="mini" data-say="${esc(l[0])}" data-g="${r.g}">🔊</button><span class="tx">${T(l[0])}</span><span class="ar">${l[1]}</span></p>`).join('')}</div></div>
  ${makeEx(id,'?',{type:'mcq',title:'Reading questions',ar:'٧ أسئلة اختيار — زي السؤال التالت في الامتحان',items:r.qs},id)}${r.open?makeEx(id+'o','✎',{type:'open',title:'Answer in full sentences',ar:'جاوب بجمل كاملة وقارن بالإجابة النموذجية',items:r.open},id):''}`;}
@@ -300,7 +300,7 @@ function vMe(){const P=PROFILE,tb=(P.tests||{})[UK(1)];const lv=[[0,'Beginner'],
 function confirmReset(){}
 /* games data */
 Object.values(UNITS).forEach(U=>{U.games={pairs:U.GAMES.pairs.map(p=>[img(p[1]),p[1]]),spell:U.GAMES.spell.map(p=>[img(p[1]),p[1]]),speed:U.GAMES.speed};});
-mixAll(UNITS);mixAll(CONVO);if(window.CONVOS)mixAll(CONVOS);
+mixAll(UNITS);if(window.CONVO)mixAll(CONVO);if(window.CONVOS)mixAll(CONVOS);
 CLOUD.init(render);
 /* swap emoji glyphs for 3D Fluent images in cards */
 (function(){const E=window.EMOJI||{};const sw=root=>{(root||document).querySelectorAll('.use .e,.prep .e,.sec-h .ic,.ggrid .em,.bc .em').forEach(el=>{if(el.dataset.img)return;const t=el.textContent.trim();const f=E[t]||E[t.replace(/️/g,'')];if(f){el.dataset.img=1;el.innerHTML=`<img src="img/e/${f}" alt="${t}" style="width:1.25em;height:1.25em;object-fit:contain;vertical-align:middle">`;}});};
