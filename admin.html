@@ -39,6 +39,16 @@ td.em{direction:ltr;text-align:left;font-family:Nunito,sans-serif;font-weight:70
 .tg.on{background:#E7F7EE;border-color:#3BB273;color:#1E874B}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 @media(max-width:480px){.yrow{grid-template-columns:96px 1fr 1fr}.tg{font-size:12px}}
+.ylbl{font-weight:800;color:#344054;margin-top:10px;font-size:14px}
+.ychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ych{border:2px solid #DCE3EF;background:#fff;border-radius:999px;padding:8px 14px;font:800 14px Cairo,sans-serif;color:#344054;cursor:pointer}
+.ych i{font-style:normal;background:#E7F7EE;color:#1E874B;border-radius:8px;padding:0 6px;font-size:12px;margin-inline-start:4px}
+.ych.on{border-color:#3BB273}.ych.sel{background:#1F3F99;border-color:#1F3F99;color:#fff}.ych.sel i{background:#fff}
+.tpick{margin-top:10px;background:#F6F8FC;border:2px dashed #C9D4EA;border-radius:14px;padding:10px}
+.tq{font-weight:800;color:#1F3F99;margin-bottom:8px}
+.tbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tg.big2{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;font-size:14px}
+.tg.big2 b{font-size:17px;color:#14213D}.tg.big2 small{font-weight:700;color:#98A2B3;font-size:12px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>.sklogo{display:inline-flex;font-family:Fredoka,sans-serif;font-weight:700;font-size:44px;line-height:1;direction:ltr}.sklogo i{font-style:normal;display:inline-block;text-shadow:0 3px 0 rgba(40,50,140,.25);animation:sklb 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}.sklogo i:nth-child(1),.sklogo i:nth-child(4){color:#3D6FE8}.sklogo i:nth-child(2){color:#4FA3F2}.sklogo i:nth-child(3){color:#7A6BE6}.sklogo i:nth-child(5){color:#35B0E8}.sklogo i:nth-child(6){color:#8E6FE6}.sklogo i:nth-child(7){color:#4F7BF0}@keyframes sklb{0%,60%,100%{transform:none}20%{transform:translateY(-5px) rotate(-6deg)}40%{transform:rotate(4deg)}}</style></head><body><div id="app"></div><div class="toast" id="toast"></div>
@@ -68,8 +78,10 @@ function draw(){const c=k=>ALL.filter(s=>s.status===k).length;const q=($('#q')&&
   <div class="sh"><div><b class="nm">${esc(s.name)}</b> <span class="st ${s.status}">${{pending:'⏳ مستني',approved:'✅ متفعّل',rejected:'⛔ مقفول'}[s.status]||s.status}</span>
    <div class="em">${esc(s.email)}</div>
    <div class="meta">طالب: <b>${GN[s.grade]||'-'} – ${s.term===2?'الترم التاني':'الترم الأول'}</b>${s.phone?` · <a href="https://wa.me/2${esc(s.phone.replace(/\D/g,'').replace(/^2/,''))}" target="_blank" style="color:#1E874B;font-weight:800;direction:ltr">💬 ${esc(s.phone)}</a>`:''}${s.created?` · ${new Date(s.created).toLocaleDateString('ar-EG')}`:''}${s.xp?` · ⭐ ${s.xp}`:''}</div></div>
-   ${s.status==='pending'?`<button class="btn g big" onclick="approve('${s.uid}')">✅ فعّل ${GN[s.grade]||''} – ${s.term===2?'ت٢':'ت١'}</button>`:''}</div>
-  <div class="yt">${[1,2,4,3].map(g=>`<div class="yrow"><span>${GN[g]}</span>${[1,2].map(t=>`<button class="tg ${has(s,g,t)?'on':''}" onclick="toggle('${s.uid}',${g},${t})">${has(s,g,t)?'✅':'➕'} ${t===1?'الترم الأول':'الترم التاني'}</button>`).join('')}</div>`).join('')}</div>
+   </div>
+  <div class="ylbl">🔓 افتح له سنة:</div>
+  <div class="ychips">${[1,2,4,3].map(g=>{const n=[1,2].filter(t=>has(s,g,t)).length;return `<button class="ych ${oy(s)===g?'sel':''} ${n?'on':''}" onclick="pickY('${s.uid}',${g})">${GN[g]}${n?` <i>${n===2?'ت١+ت٢':has(s,g,1)?'ت١':'ت٢'}</i>`:''}</button>`;}).join('')}</div>
+  ${oy(s)?(g=>`<div class="tpick"><div class="tq">${GN[g]} — اختار الترم:</div><div class="tbtns">${[1,2].map(t=>`<button class="tg big2 ${has(s,g,t)?'on':''}" onclick="toggle('${s.uid}',${g},${t})">${has(s,g,t)?'✅ مفتوح':'⬜ مقفول'}<b>${t===1?'الترم الأول':'الترم التاني'}</b><small>${has(s,g,t)?'دوس للقفل':'دوس للفتح'}</small></button>`).join('')}</div></div>`)(oy(s)):''}
   <div class="acts">${s.status!=='rejected'?`<button class="btn r" onclick="setStatus('${s.uid}','rejected')">⛔ اقفل الحساب</button>`:''} ${OWNER?`<button class="btn s" onclick="del('${s.uid}')">🗑 امسح</button>`:''}</div>
  </div>`).join('')||`<div class="sc" style="text-align:center;color:#98A2B3;padding:24px">مفيش طلاب هنا</div>`}</div>
  <div class="box"><h3 style="margin-top:0">💬 أرقام واتساب الأدمنز <small style="color:#667085">(بتظهر للطالب علشان يشترك)</small></h3><div class="bar"><input id="wa" value="${esc((PUB.whatsapp||[]).join(', '))}" placeholder="2010xxxxxxxx, 2011xxxxxxxx" dir="ltr" ${OWNER?'':'disabled'}>${OWNER?`<button class="btn" onclick="saveWA()">حفظ</button>`:''}</div></div>
@@ -77,6 +89,9 @@ function draw(){const c=k=>ALL.filter(s=>s.status===k).length;const q=($('#q')&&
  </div>`;}
 const upd=(uid,data)=>db.collection('sk_students').doc(uid).set(data,{merge:true});
 /* key "g_t" (سنة_ترم). المفتاح القديم "g" = الترم الأول فقط */
+const OPENY={};
+function pickY(uid,g){OPENY[uid]=OPENY[uid]===g?0:g;draw();}
+function oy(s){return OPENY[s.uid]!==undefined?OPENY[s.uid]:(s.status==='pending'?(+s.grade||1):0);}
 function has(s,g,t){const G=s.grades||{};return s.status==='approved'&&!!(G[g+'_'+t]||(t===1&&G[g]===true));}
 function norm(G){const o={};for(const k in G){if(!G[k])continue;if(/^\d$/.test(k))o[k+'_1']=true;else o[k]=true;}return o;}
 async function approve(uid){const s=ALL.find(x=>x.uid===uid);const g=norm(s.grades||{});g[(s.grade||1)+'_'+(s.term||1)]=true;await db.collection('sk_students').doc(uid).update({status:'approved',grades:g,approvedBy:ME.email,approvedAt:Date.now()});Object.assign(s,{status:'approved',grades:g});toast('✅ اتفعّل '+GN[s.grade||1]+' – '+((s.term||1)===2?'الترم التاني':'الترم الأول'));draw();}
