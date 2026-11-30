@@ -1,6 +1,6 @@
 /* Skolish · تانية بكالوريا · Term 1 · Unit 1 — original Skolish content */
 window.SCHOOL=window.SCHOOL||{};
-window.SCHOOL.bac2=window.SCHOOL.bac2||{grade:'bac2',code:'Bacc 2',all:[1,2,3,4,5],units:{},soon:[]};
+window.SCHOOL.bac2=window.SCHOOL.bac2||{grade:'bac2',code:'Bacc 2',all:[1,2,3,4,5],units:{},soon:[],ready:true};
 (function(){
 const W={
 "self-image":{e:"🪞",pos:"n",ar:"صورة الشخص عن نفسه",def:"the way you see yourself and judge your own looks, abilities and value",ex:"Comparing herself with influencers slowly damaged her self-image.",exAr:"مقارنة نفسها بالمؤثرين بوّظت صورتها عن نفسها شوية بشوية."},
