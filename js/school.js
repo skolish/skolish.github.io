@@ -38,6 +38,7 @@ function render(){stopAll();hidePop();closeModal();loadSprite(0);const v=(locati
    const nm=(CLOUD.doc&&CLOUD.doc.name)||(CLOUD.user.displayName||'Student');if(!PROFILE||PROFILE.uid!==CLOUD.user.uid){const old=PROFILE&&!PROFILE.uid?PROFILE:{};PROFILE=Object.assign({xp:0,streak:1,last:new Date().toDateString(),prog:{},tests:{},mist:[]},old,CLOUD.doc&&CLOUD.doc.prog?{prog:CLOUD.doc.prog,tests:CLOUD.doc.tests||{},xp:CLOUD.doc.xp||0,streak:CLOUD.doc.streak||1}:{},{uid:CLOUD.user.uid,name:nm,grade:'sec'+((CLOUD.doc&&CLOUD.doc.grade)||1)});psave();}}
  else if(!PROFILE)return vWelcome();
  {const m=v.match(/^unit-(\d)(?:\/(\w+))?$/);if(m&&UNITS[+m[1]])return vUnit(+m[1],m[2]||'');}
+ if(v==='translation')return vTranslation(1);
  if(v==='novel')return vNovel();
  if(v==='novel-test')return vNovelTest();
  {const nm=v.match(/^novel-(\d)$/);if(nm)return vNovelCh(+nm[1]);}
@@ -90,6 +91,7 @@ function vHome(){const first=PROFILE.name.split(' ')[0];const tb=(PROFILE.tests|
  <div class="ugrid">${[1,2,3,4,5,6].map(n=>{const u=UNITS[n],s=G.soon.find(x=>x[0]===n);const open=!!u;const t=open?u.title:s[1],ar=open?u.ar:s[2],ic=open?u.icon:s[3];
   return `<${open?'a':'div'} class="ucard ${open?'open':'lock'}" ${open?`href="#unit-${n}"`:`onclick="toast('🚀 الوحدة ${n} جاية قريب جدًا')"`}><div class="ucov" style="background-image:url(img/u${n}.jpg)"><span>${ic}</span></div><div class="num">UNIT ${n}</div><h3>${t}</h3><div class="ar">${ar}</div>${open?`<div class="bar"><i data-prog="${n}" style="width:${pct(n)}%"></i></div><div class="pc">${pct(n)}% done${tb?` · 📝 ${tb.best}%`:''}</div>`:'<div class="pc">🔒 قريبًا</div>'}</${open?'a':'div'}>`;}).join('')}</div>
  <div class="bigcards">
+  <div class="bc bc-trans"><h3>🔤 Translation Lab</h3><p class="ar">الترجمة من الصفر للاحتراف: قواعد + جمل بنفس شكل أسئلة التقييمات والامتحان + اكتب ترجمتك وقارنها بالمقترحة.</p><a class="btn b-g" href="#translation">▶ ابدأ التدريب</a></div>
   <div class="bc bc-novel"><h3>📕 The Old Man and the Sea</h3><p class="ar">القصة المقررة: ٦ فصول بفيديوهات تعيشك أجواء القصة + ملخص + كلمات + أسئلة بنظام الامتحان.</p><a class="btn b-g" href="#novel">▶ افتح القصة</a></div>
   <div class="bc bc-exam"><h3>📝 Full Exams</h3><p class="ar">٨ امتحانات كاملة على المنهج بنفس مواصفات الورقة الرسمية (٣٠ درجة) — بتفتح مع اكتمال الوحدات.</p><a class="btn b-lime" href="#exams">▶ الامتحانات</a><div class="em">🎯</div></div>
   <div class="bc bc-game"><h3>✍️ Writing Lab</h3><p class="ar">من الجملة للمقال والإيميل والترجمة — خطوة بخطوة.</p><a class="btn b-lime" href="#writing">ادخل المعمل</a><div class="em">🖊️</div></div>
@@ -163,7 +165,7 @@ function vUnit(n,SEC){CUR=n;SEC=SEC||'';loadSprite(0);loadSprite(n);const u=UNIT
  const WR=u.WRITING;H+=`<section class="sec" id="s-writing">${secH('✍️','Writing Skills','الفقرة السردية والمقال — خطة، نموذج، واكتب بنفسك','wr')}
   ${makeEx('wth','📐',{type:'mcq',title:'Essay structure',ar:'تركيب المقال — أسئلة الكتابة في الامتحان',items:WR.theory},'wr')}
   <div class="ex" id="paraEx"><div class="ex-h"><span class="n">🧩</span><div><b>Put the paragraphs in order</b><div class="ar">رتّب الفقرات: مقدمة ← عرض ← خاتمة</div></div></div><div id="paraBox"></div></div>
-  ${writeTask(WR.narrative,'nar')}${writeTask(WR.essay,'ess')}${writeTask(WR.english,'eng')}
+  ${writeTask(WR.narrative,'nar')}${writeTask(WR.essay,'ess')}${writeTask(WR.english,'eng')}${((window.ESSAYS||{})[CUR]||[]).length?`<div class="sub" style="margin-top:22px">🏋️ More essay practice <small>مقالات إضافية — اكتب الأول وبعدين شوف الإجابة المقترحة</small></div>${ESSAYS[CUR].map((t,i)=>writeTask(t,'x'+i)).join('')}`:''}
   <div class="row" style="justify-content:center;margin-top:10px"><a class="btn b-or" href="#writing">✍️ Writing Lab — من الصفر للاحتراف</a></div></section>`;
  /* games */
  /* synonyms & antonyms */
@@ -207,9 +209,9 @@ function readLines(id){const r=UNITS[CUR].READING.find(x=>x.id===id)||(window.NR
 function playLines(){const v=CV();stopAll();$$('video').forEach(o=>o.pause());const tok=playTok;let i=0;const next=()=>{$$('#tr-cv .tline').forEach(t=>t.classList.remove('now'));if(tok!==playTok||i>=v.lines.length)return;const el=$(`#tr-cv [data-li="${i}"]`);el.classList.add('now');el.scrollIntoView({block:'nearest',behavior:'smooth'});const L=v.lines[i];say(L[1],{g:v.sp[L[0]].g,onend:()=>{i++;setTimeout(next,350);}});};next();}
 function writeTask(t,id){return `<div class="card pad" style="margin-top:14px"><div class="sub" style="margin-top:0">📝 ${t.title} <small>${t.ar} · ${t.type||''}</small></div>
  ${t.plan?`<div class="uses" style="grid-template-columns:repeat(4,1fr)">${t.plan.map(p=>`<div class="use"><div class="e">${p[0]}</div><b>${p[1]}</b>${T(p[2])}<div class="ar">${p[3]}</div></div>`).join('')}</div>`:''}
- <textarea class="essay" data-wc="${id}" id="es-${id}" placeholder="Write your answer here…" spellcheck="false"></textarea><div class="row"><span class="wc" id="wc-${id}">0 words</span><span style="flex:1"></span><button class="btn b-soft" onclick="this.closest('.card').querySelector('.mdl').classList.toggle('hide')">💡 Model answer</button></div>
+ <textarea class="essay" data-wc="${id}" id="es-${id}" placeholder="Write your answer here… (الإجابة المقترحة هتظهر بعد ما تكتب ٤٠ كلمة)" spellcheck="false"></textarea><div class="row"><span class="wc" id="wc-${id}">0 words</span><span style="flex:1"></span><button class="btn b-g mdlbtn" disabled title="اكتب إجابتك الأول" onclick="this.closest('.card').querySelector('.mdl').classList.remove('hide');this.remove()">👀 شوف الإجابة المقترحة</button></div>
  <div class="mdl hide fb" style="margin-top:8px"><b>✔ Model</b>${t.model.split('\n').map(p=>`<p style="margin:8px 0">${T(p)}</p>`).join('')}<div class="row"><button class="btn b-g" data-say="${esc(t.model)}">🔊 Listen</button></div></div></div>`;}
-function wireEssay(ta){ta.addEventListener('input',()=>{const c=(ta.value.match(/[A-Za-z']+/g)||[]).length;const w=$('#wc-'+ta.dataset.wc);w.textContent=c+' words'+(c>=120?' ✅':' (الهدف ١٢٠–١٥٠)');w.classList.toggle('okk',c>=120);if(c>=60)done(CUR,'wr');});}
+function wireEssay(ta){ta.addEventListener('input',()=>{const c=(ta.value.match(/[A-Za-z']+/g)||[]).length;const mb=ta.closest('.card')&&ta.closest('.card').querySelector('.mdlbtn');if(mb)mb.disabled=c<40;const w=$('#wc-'+ta.dataset.wc);w.textContent=c+' words'+(c>=120?' ✅':' (الهدف ١٢٠–١٥٠)');w.classList.toggle('okk',c>=120);if(c>=60)done(CUR,'wr');});}
 function renderParas(){const P=UNITS[CUR].WRITING.orderParas;const box=$('#paraBox');if(!box)return;const order=seeded(P.map((_,i)=>i),17);const seq=[];
  const draw=()=>{box.innerHTML=`<div class="ar" style="color:var(--mut);margin:8px 0">اضغط على الفقرات بالترتيب الصح</div>${order.map(i=>`<button class="tline" style="width:100%;text-align:left;border:0;cursor:pointer;${seq.includes(i)?'background:var(--mint)':''}" data-pi="${i}"><span class="who-av">${seq.includes(i)?seq.indexOf(i)+1:'?'}</span><div style="flex:1">${esc(P[i])}</div></button>`).join('')}<div class="ex-foot"><button class="btn b-soft" id="prs">↻</button></div>`;
   $$('[data-pi]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pi;if(seq.includes(i)||seq.length===P.length)return;seq.push(i);draw();if(seq.length===P.length){const ok=seq.every((v,k)=>v===k);toast(ok?'🌟 Perfect order!':'❌ الترتيب الصح: Introduction → To begin with → In addition → To sum up');ok?sfx(true):sfx(false);}});

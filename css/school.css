@@ -215,3 +215,6 @@ header.top .back,header.top a.pill:first-child{max-width:96px;overflow:hidden;te
 @media(max-width:380px){header.top .sndbtn{display:none}}
 header.top .p-mint{max-width:92px;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:400px){header.top .p-mint{font-size:0!important;padding:5px 10px!important}header.top .p-mint::before{content:"←";font-size:16px}}
+.bc-trans{background:linear-gradient(135deg,#6A5AE0,#8E7BF0 60%,#B9A6F7)!important;color:#fff}.bc-trans h3,.bc-trans p{color:#fff!important}
+.mdlbtn[disabled]{opacity:.45;cursor:not-allowed}
+.opt,.ex .q,.ex .qt,.ex li>span{unicode-bidi:plaintext}
