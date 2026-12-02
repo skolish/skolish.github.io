@@ -1,6 +1,6 @@
 /* Skolish · تالتة ثانوي · Term 1 · Unit 1 — original Skolish content */
 window.SCHOOL=window.SCHOOL||{};
-window.SCHOOL.sec3=window.SCHOOL.sec3||{grade:'sec3',code:'Sec 3',all:[1,2,3,4,5,6],units:{},soon:[]};
+window.SCHOOL.sec3=window.SCHOOL.sec3||{grade:'sec3',code:'Sec 3',all:[1,2,3,4,5,6],units:{},soon:[],ready:true};
 (function(){
 const W={
 shift:{e:"🕗",pos:"n",ar:"وردية / نوبتجية",def:"a fixed period of work, for example in a hospital or factory",ex:"Nurse Hala starts her twelve-hour shift at seven.",exAr:"الممرضة هالة بتبدأ وردية الـ ١٢ ساعة الساعة سبعة."},
