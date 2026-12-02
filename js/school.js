@@ -1,7 +1,7 @@
 /* ===== Skolish · app (grades → units → sections) ===== */
-const DG=window.SKG===4?4:1;const G=window.SCHOOL[DG===4?'bac2':'sec1'], UNITS={}, LVL=DG===4?'bac2':'sec1';const UK=n=>(DG===4?'b4u':'u')+n;const DB=DG===4?'b4/':'';
+const DG=[3,4].includes(window.SKG)?window.SKG:1;const LVL={1:'sec1',3:'sec3',4:'bac2'}[DG];const G=window.SCHOOL[LVL]||{units:{},soon:[],all:[]}, UNITS={};const UK=n=>({1:'u',3:'s3u',4:'b4u'}[DG])+n;const DB={1:'',3:'s3/',4:'b4/'}[DG];const DGOF=g=>g===4?4:(g===3?3:1);
 Object.keys(G.units).forEach(n=>UNITS[n]=G.units[n]);
-let CUR=1;const UNIT_LIST=Object.keys(UNITS).map(Number);const SPR=n=>DG===4&&n>0&&n<8?40+n:n;
+let CUR=1;const UNIT_LIST=Object.keys(UNITS).map(Number);const SPR=n=>DG!==1&&n>0&&n<8?DG*10+n:n;
 const PK=()=>({ch:'img/foxy-head.png'}),LV=()=>({chn:'Foxy'});
 const DISCLAIMER=`<div class="disc"><div class="dh"><img src="img/icon-192.png" alt=""><b>قبل ما نبدأ 📌</b></div>
 <p><b>Skolish</b> أداة مساعدة للتدريب، بتساعدك تحفظ كلمات المنهج، وتتقن الجرامر، وتتدرب على القراءة والكتابة والترجمة بطريقة ممتعة وسهلة.</p>
@@ -84,17 +84,17 @@ function vWait(){const d=CLOUD.doc||{},rej=d.status==='rejected';const wa=WAN();
 /* ---------- years & terms ---------- */
 const ADMIN_WA=['01080402572'];function WAN(){const l=((CLOUD.pub&&CLOUD.pub.whatsapp)||[]).filter(Boolean);return l.length?l:ADMIN_WA;}function waNum(n){n=String(n).replace(/\D/g,'');return n.startsWith('0')?'2'+n:n;}
 const YEARS=[[1,'أولى ثانوي','📘'],[2,'تانية ثانوي عام','📗'],[4,'تانية بكالوريا','📙'],[3,'تالتة ثانوي عام','📕']];
-const READY={'1_1':true,'4_1':!!(window.SCHOOL&&window.SCHOOL.bac2&&window.SCHOOL.bac2.ready)};/* محتوى منشور */
-function RDY(k){return !!(READY[k]||(k==='4_1'&&window.SCHOOL.bac2&&CLOUD.ok&&CLOUD.user&&(CLOUD.isOwner()||CLOUD.staff)));}
+const READY={'1_1':true,'4_1':!!(window.SCHOOL&&window.SCHOOL.bac2&&window.SCHOOL.bac2.ready),'3_1':!!(window.SCHOOL&&window.SCHOOL.sec3&&window.SCHOOL.sec3.ready)};/* محتوى منشور */
+function RDY(k){return !!(READY[k]||(((k==='4_1'&&window.SCHOOL.bac2)||(k==='3_1'&&window.SCHOOL.sec3))&&CLOUD.ok&&CLOUD.user&&(CLOUD.isOwner()||CLOUD.staff)));}
 const YN=g=>(YEARS.find(y=>y[0]===g)||YEARS[0])[1],TN=t=>t===2?'الترم التاني':'الترم الأول';
 function acc(g,t){return !CLOUD.ok||CLOUD.granted(g,t);}
 function getSel(){let s=null;try{s=JSON.parse(localStorage.getItem('sk_sel')||'null')}catch(e){}
  if(!s||!YEARS.some(y=>y[0]===s.g)){const d=CLOUD.doc||{};let g=d.grade||1,t=d.term||1;
   for(const y of YEARS)for(const tt of [1,2])if(acc(y[0],tt)&&RDY(y[0]+'_'+tt)){g=y[0];t=tt;break;}
-  s={g,t};if((g===4?4:1)!==DG){try{localStorage.setItem('sk_sel',JSON.stringify(s))}catch(e){}location.reload();}}
+  s={g,t};if(DGOF(g)!==DG){try{localStorage.setItem('sk_sel',JSON.stringify(s))}catch(e){}location.reload();}}
  return s;}
-function setSel(g,t){try{localStorage.setItem('sk_sel',JSON.stringify({g,t}))}catch(e){}if((g===4?4:1)!==DG){location.hash='home';location.reload();return;}render();}
-function termLocked(){const s=getSel();return (s.g===4?4:1)!==DG||!(RDY(s.g+'_'+s.t)&&acc(s.g,s.t));}
+function setSel(g,t){try{localStorage.setItem('sk_sel',JSON.stringify({g,t}))}catch(e){}if(DGOF(g)!==DG){location.hash='home';location.reload();return;}render();}
+function termLocked(){const s=getSel();return DGOF(s.g)!==DG||!(RDY(s.g+'_'+s.t)&&acc(s.g,s.t));}
 function yearTermUI(s){return `<div class="yrs">${YEARS.map(y=>`<button class="yr ${s.g===y[0]?'on':''}" onclick="setSel(${y[0]},1)">${y[2]} ${y[1]}</button>`).join('')}</div>
  <div class="terms">${[1,2].map(t=>{const a=acc(s.g,t),r=RDY(s.g+'_'+t);const st=!r?'⏳ قريبًا':a?'✅ مشترك':'🔒 مش مشترك';
   return `<button class="term ${s.t===t?'on':''} ${r&&a?'ok':''}" onclick="setSel(${s.g},${t})"><span class="ti">${t===1?'1️⃣':'2️⃣'}</span><b>${TN(t)}</b><small>${st}</small></button>`;}).join('')}</div>`;}
