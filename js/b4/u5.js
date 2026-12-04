@@ -114,8 +114,8 @@ ex:[{type:"mcq",title:"Choose the correct answer",ar:"اختار الإجابة 
 {q:"Burning fossil fuels ____ higher temperatures.",o:["leads to","results from","is due","because"],a:0},
 {q:"Coral bleaching ____ warmer sea water.",o:["results from","results in","leads to","causes"],a:0}]},
 {type:"fill",title:"Rewrite / complete",ar:"أعد الكتابة أو كمّل",items:[
-{q:"The ice melts. Sea levels rise. → ____ the ice melts, sea levels rise.",a:"Because"},
-{q:"Habitats are shifting. ____, many species struggle to adapt.",a:"As a result"},
+{q:"The ice melts. Sea levels rise. → ____ the ice melts, sea levels rise.",a:"Because|As|Since|When|If|Whenever|Once"},
+{q:"Habitats are shifting. ____, many species struggle to adapt.",a:"As a result|Therefore|Consequently|As a consequence|Thus|So|Hence"},
 {q:"The drought happened. Crops died. → Crops died because ____ the drought.",a:"of"}]}]},
 {id:"b4u5g2",title:"Modals + Adverbs of Degree & Frequency",ar:"الأفعال الناقصة وظروف الدرجة والتكرار",video:"u5g2",blocks:[
 {type:"intro",en:"In arguments and leaflets we use *modals* to express necessity, recommendation and possibility, and *adverbs* to show how much and how often.",ar:"في المقالات والمطويات بنستخدم الأفعال الناقصة علشان نعبر عن الضرورة والنصيحة والاحتمال، والظروف علشان نقول قد إيه وكل قد إيه."},
@@ -131,9 +131,9 @@ ex:[{type:"mcq",title:"Choose the correct answer",ar:"اختار الإجابة 
 {q:"Volunteers ____ meet to clean the local area. (frequency)",o:["regularly","significantly","slightly","greatly"],a:0},
 {q:"You should ____ off the lights when you leave.",o:["switch","to switch","switches","switching"],a:0}]},
 {type:"fill",title:"Complete",ar:"كمّل",items:[
-{q:"Recycling can ____ (adverb of degree) reduce waste sent to landfills.",a:"greatly"},
-{q:"Community volunteers ____ (adverb of frequency) plant trees in the neighbourhood.",a:"often"},
-{q:"Every citizen ____ (necessity) save water during the summer.",a:"must"}]}]}
+{q:"Recycling can ____ (adverb of degree) reduce waste sent to landfills.",a:"greatly|significantly|considerably|really|largely|dramatically"},
+{q:"Community volunteers ____ (adverb of frequency) plant trees in the neighbourhood.",a:"often|regularly|usually|always|sometimes|frequently|occasionally"},
+{q:"Every citizen ____ (necessity) save water during the summer.",a:"must|should"}]}]}
 ];
 const VSTUDY={fam:[["emit","emissions (n)"],["diverse","biodiversity (n) · diversity (n)"],["acid","acidic (adj) · acidification (n)"],["adapt","adaptation (n) · adaptable (adj)"],["renew","renewable (adj) · renewal (n)"],["sustain","sustainable (adj) · sustainability (n)"],["aware","awareness (n) · unaware (adj)"],["efficient","efficiency (n) · efficiently (adv) · inefficient (adj)"],["recycle","recycling (n) · recyclable (adj)"],["determine","determination (n) · determined (adj)"],["innovate","innovation (n) · innovative (adj)"],["urgent","urgency (n) · urgently (adv)"]],
 preps:[["🌡️","contribute to","Emissions contribute to global warming."],["🦎","adapt to","Species struggle to adapt to new temperatures."],["💡","raise awareness of","The campaign raised awareness of recycling."],["🔄","convert … into","Panels convert sunlight into electricity."],["🔗","lead to / result in","Deforestation leads to biodiversity loss."],["📌","depend on","Farming depends on regular rainfall."]],

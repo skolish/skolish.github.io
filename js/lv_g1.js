@@ -12,7 +12,7 @@ h:[
 ["Ancient Egypt left us a rich ____ that we must protect.",["heritage","inheritance","inherit","heir"],"[heritage] = تراث ثقافي، أما [inheritance] = ميراث (فلوس وأملاك)."],
 ["My grandfather was very ____ of his son's success.",["proud","pride","proudly","proudness"],"بعد [very] صفة، و [be proud of] = فخور بـ."],
 ["Tourism is very important for Egypt's ____ .",["economy","economic","economical","economist"],"بعد الملكية ['s] اسم ← [economy]؛ [economist] ده شخص."],
-["Ancient Egyptians ____ with each other using hieroglyphs.",["communicated","commuted","contributed","connected"],"كلمات شكلها قريب: [communicate] = يتواصل."],
+["Ancient Egyptians ____ with each other using hieroglyphs.",["communicated","commuted","contributed","competed"],"كلمات شكلها قريب: [communicate] = يتواصل."],
 ["We need to raise people's ____ of the value of old buildings.",["awareness","aware","unaware","awarely"],"[raise awareness of] = ينشر الوعي بـ (اسم)."],
 ["The statue is so ____ that no one can put a price on it.",["priceless","worthless","valueless","cheap"],"فخ مشهور: [priceless] = لا يقدّر بثمن (قيمته عالية جدًا)، أما [worthless] و [valueless] = ملوش قيمة."]]},
 g:{m:[
@@ -63,7 +63,7 @@ g:{m:[
 ["You'd better ____ your phone before the meeting.",["switch off","to switch off","switching off","switched off"],"[had better] + مصدر بدون [to]."],
 ["You ought ____ thank the volunteers.",["to","for","by","at"],"[ought to] + مصدر."]],
 h:[
-["You ____ have bought more water; we already had ten bottles.",["needn't","mustn't","can't","wouldn't"],"[needn't have] + [p.p.] = عملت حاجة ماكانش لها لزوم."],
+["You ____ have bought more water; we already had ten bottles.",["needn't","mustn't","can't","won't"],"[needn't have] + [p.p.] = عملت حاجة ماكانش لها لزوم."],
 ["Visitors ____ touch the paintings. It's strictly forbidden.",["mustn't","don't have to","needn't","don't need"],"[forbidden] = ممنوع ← [mustn't]."],
 ["You ____ to come if you're busy.",["don't need","needn't","mustn't","shouldn't"],"فخ: [needn't] مابييجيش بعدها [to]، لكن [don't need to] صح."],
 ["We had better ____ late, or the coach will leave without us.",["not be","not to be","don't be","be not"],"نفي [had better] ← [had better not] + مصدر."],
@@ -127,7 +127,7 @@ h:[
 ["Our school ran a ____ to find out how much water students use.",["survey","slogan","recipient","subject line"],"survey = استطلاع / مسح."],
 ["The ____ of natural resources is a serious problem.",["depletion","deplete","depleted","depleting"],"بعد [The] اسم ← [depletion] = استنزاف."],
 ["Our everyday actions have a big impact ____ the environment.",["on","in","at","to"],"[have an impact on]."],
-["Let's swap plastic bottles ____ glass ones.",["for","with","by","to"],"[swap A for B] = يبدّل حاجة بحاجة."],
+["Let's swap plastic bottles ____ glass ones.",["for","at","by","of"],"[swap A for B] = يبدّل حاجة بحاجة."],
 ["In a formal email to someone whose name you know, you end with 'Yours ____ '.",["sincerely","sincere","sincerity","since"],"[Yours sincerely] = الختام الرسمي."]]},
 g:{m:[
 ["We decided ____ less plastic.",["to use","using","use","used"],"[decide to]."],
@@ -182,7 +182,7 @@ h:[
 ["The news ____ surprising.",["was","were","are","have been"],"فخ: [news] مفرد رغم الـ s."],
 ["Can you give me ____ ?",["some advice","an advice","some advices","many advices"],"[advice] غير معدود: مفيش [an] ولا جمع."],
 ["There ____ a lot of luggage in the car.",["was","were","are","have"],"[luggage] غير معدود ← فعل مفرد."],
-["Would you like ____ more tea?",["some","any","many","few"],"العرض المؤدب ← [some] حتى في السؤال."],
+["Would you like ____ more tea?",["some","a","many","few"],"العرض المؤدب ← [some] حتى في السؤال."],
 ["How ____ does the new tablet cost?",["much","many","long","few"],"السؤال عن السعر ← [How much]."],
 ["We have ____ time, so let's hurry.",["little","few","a few","many"],"[little] = مش كفاية (سلبي) ← علشان كده لازم نستعجل."]]},
 r:{t:"Two Cities, One Screen",p:"Every Thursday, a Grade 10 class at a school in Fayoum meets students from a school in Osaka, Japan, through a video call. At first, both groups felt anxious. The Egyptian students worried about their pronunciation, and the Japanese students were too shy to speak. Their teachers had a clever idea: each student would show one object from home and explain why it was special. Soon, the screen was full of mugs, photos, musical instruments and laughter. After three months, the students' English had improved, and so had their understanding of each other's culture. 'I used to think we were very different,' says Laila. 'Now I know we laugh at the same jokes.'",

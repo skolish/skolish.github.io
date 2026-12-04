@@ -122,7 +122,7 @@ ex:[{type:"mcq",title:"Choose the correct answer",ar:"اختار الإجابة 
 {q:"Leaders ____ their pledges, but they broke them.",o:["ought to have kept","ought keep","must have kept","can't have kept"],a:0},
 {q:"You ____ an umbrella; it didn't rain.",o:["needn't have brought","mustn't have brought","can't have brought","should have brought"],a:0}]},
 {type:"fill",title:"Rewrite using should/shouldn't have",ar:"أعد الكتابة",items:[
-{q:"It was a mistake to cut down the trees. → They ____ the trees.",a:"shouldn't have cut down"},
+{q:"It was a mistake to cut down the trees. → They ____ the trees.",a:"shouldn't have cut down|shouldn't have cut"},
 {q:"I regret not recycling. → I ____ .",a:"should have recycled"},
 {q:"It was wrong to ignore the farmers. → Leaders ____ the farmers.",a:"shouldn't have ignored"}]}]}
 ];
@@ -154,7 +154,7 @@ spell:[["🛖","vulnerable"],["🚷","marginalized"],["⚖️","equity"],["🏭"
 speed:[["It must have rained last night.",true],["It must rained last night.",false],["He can't have seen it.",true],["He mustn't have seen it.",false],["You shouldn't have wasted water.",true],["You shouldn't wasted water.",false],["We should have gone earlier.",true],["We should have went earlier.",false],["They might have left.",true],["They might left.",false],["She must be exhausted.",true],["She must to be exhausted.",false]]};
 const TEST={title:"Unit 3 Test",minutes:50,sections:[
 {id:"s1",icon:"✅",title:"Choose the correct answer",ar:"اختار الإجابة الصحيحة (كلمات وقواعد)",qs:[
-{q:"Poor countries ____ the brunt of climate change.",o:["bear","carry","hold","take"],a:0},
+{q:"Poor countries ____ the brunt of climate change.",o:["bear","carry","hold","make"],a:0},
 {q:"People who are easily harmed are ____ .",o:["vulnerable","sustainable","persuasive","marginal"],a:0},
 {q:"A long period without rain is a ____ .",o:["drought","flood","summit","pledge"],a:0},
 {q:"Leaders made a ____ to reduce emissions.",o:["pledge","drought","deduction","regret"],a:0},

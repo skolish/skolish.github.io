@@ -93,23 +93,27 @@ function scoreIt(id,ok){const s=S[id];s.ans++;if(ok)s.got++;const sc=$('#sc-'+id
 function exWrap(id,num,d,inner){return `<div class="ex" id="ex-${id}"><div class="ex-h"><span class="n">${num}</span><div><b>${d.title}</b><div class="ar">${d.ar||''}</div></div><span class="sc" id="sc-${id}">0 / ${S[id].total}</span></div><div id="in-${id}">${inner}</div></div>`;}
 function mcqInner(id,d){
   return d.items.map((it,i)=>{
-    const q=it.q!==undefined?T(it.q).replace(/_{2,}/g,`<span class="blank" id="bl-${id}-${i}">&nbsp;</span>`):'';
+    let bk=0;const q=it.q!==undefined?T(it.q).replace(/_{2,}/g,()=>`<span class="blank" data-bl="${id}|${i}" data-bk="${bk++}">&nbsp;</span>`):'';
     const sayT=it.say||(it.sayNum?nWord(it.sayNum):(it.q||''));
     return `<div class="it"><span class="qn">${i+1}.</span>${it.pic?`<span class="pic">${it.pic}</span>`:''}<button class="spk sm" data-say="${esc(plain(sayT))}" title="Listen">🔊</button><span class="qt">${q||'<i style="color:var(--mut)">Listen 🎧</i>'}</span><span class="opts">${it.o.map((o,k)=>`<button class="opt" data-ex="${id}" data-i="${i}" data-k="${k}">${esc(o)}</button>`).join('')}</span><span class="mark" id="mk-${id}-${i}"></span></div>`;
   }).join('')+`<div class="ex-foot"><button class="btn b-soft" onclick="resetEx('${id}')">↻ Try again</button></div>`;
 }
 function ordInner(id,d){return d.items.map((it,i)=>{const sh=seeded(it.c.map((c,k)=>k),i*7+3);
   return `<div class="it ord" id="o-${id}-${i}"><span class="qn">${i+1}.</span><div class="line" id="ol-${id}-${i}"></div><div class="tiles" id="ot-${id}-${i}">${sh.map(k=>`<button class="tile" data-ord="${id}" data-i="${i}" data-k="${k}">${esc(it.c[k])}</button>`).join('')}</div></div>`;}).join('')+`<div class="ex-foot"><button class="btn b-soft" onclick="resetEx('${id}')">↻ Try again</button></div>`;}
-function fillInner(id,d){return d.items.map((it,i)=>`<div class="it"><span class="qn">${i+1}.</span><button class="spk sm" data-say="${esc(it.full)}" data-g="${it.g||''}">🔊</button><span class="qt">${it.who?`<b style="color:var(--g5)">${it.who}:</b> `:''}${T(it.before)} <input class="fillin" data-fill="${id}" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="?"> ${T(it.after)}</span><span class="mark" id="mk-${id}-${i}"></span></div>`).join('')
-  +`<div class="ex-foot"><span class="ar" style="color:var(--mut);font-size:13px;margin-inline-end:auto">💡 ${d.items.map(x=>x.ans).sort().join(' · ')}</span><button class="btn b-g" onclick="checkFill('${id}')">✔ Check</button><button class="btn b-soft" onclick="resetEx('${id}')">↻</button></div>`;}
+function fillParts(it){if(it.before!==undefined)return {parts:[it.before||'',it.after||''],ans:it.ans,full:it.full,bank:1};const q=String(it.q||'');return {parts:q.split(/_{2,}/),ans:String(it.a==null?'':it.a),full:q.replace(/_{2,}/,String(it.a||'').split('|')[0].split(' / ')[0]).replace(/\s*\(.*?\)/g,''),bank:0};}
+const fexp=w=>String(w).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim().replace(/\bcan't\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not').replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/'re\b/g,' are').replace(/'d\b/g,' would').replace(/\bi'm\b/g,'i am').replace(/\bcan not\b/g,'cannot').replace(/\s+/g,' ').trim();
+function fillOk(v,ans){return String(ans).split('|').some(a=>fexp(a)===fexp(v));}
+function fillInner(id,d){const bank=d.items.some(it=>it.before!==undefined);return d.items.map((it,i)=>{const F=fillParts(it);return `<div class="it"><span class="qn">${i+1}.</span><button class="spk sm" data-say="${esc(F.full||'')}" data-g="${it.g||''}">🔊</button><span class="qt">${it.who?`<b style="color:var(--g5)">${it.who}:</b> `:''}${F.parts.map((pt,k)=>T(pt)+(k<F.parts.length-1?` <input class="fillin" data-fill="${id}" data-i="${i}" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="?"> `:'')).join('')}</span><span class="mark" id="mk-${id}-${i}"></span></div>`;}).join('')
+  +`<div class="ex-foot">${bank?`<span class="ar" style="color:var(--mut);font-size:13px;margin-inline-end:auto">💡 ${d.items.map(x=>x.ans).sort().join(' · ')}</span>`:'<span style="margin-inline-end:auto"></span>'}<button class="btn b-g" onclick="checkFill('${id}')">✔ Check</button><button class="btn b-soft" onclick="resetEx('${id}')">↻</button></div>`;}
 function innerOf(id,d){return d.type==='ord'?ordInner(id,d):d.type==='fill'?fillInner(id,d):mcqInner(id,d);}
+function fillBlanks(sel,ans){const bs=$$(sel);if(!bs.length)return;const parts=String(ans).split(/\s+\/\s+/);bs.forEach((b,j)=>{b.textContent=parts.length===bs.length?parts[j]:(j===0?ans:'');b.classList.add('ok');});}
 function makeEx(id,num,d,act){if(window.mixAll&&d&&d.items)mixAll(d.items);EXD[id]=d;reg(id,d.items.length,act);return exWrap(id,num,d,innerOf(id,d));}
 function resetEx(id){const d=EXD[id];S[id].got=0;S[id].ans=0;$('#in-'+id).innerHTML=innerOf(id,d);const sc=$('#sc-'+id);sc.textContent=`0 / ${S[id].total}`;sc.classList.remove('full');}
 document.addEventListener('click',e=>{
   const b=e.target.closest('.opt[data-ex]'); if(b){
     const id=b.dataset.ex,i=+b.dataset.i,k=+b.dataset.k,it=EXD[id].items[i];const btns=$$(`.opt[data-ex="${id}"][data-i="${i}"]`);if(btns[0].disabled)return;
     btns.forEach(x=>x.disabled=true);const ok=k===it.a;b.classList.add(ok?'ok':'bad');if(!ok)btns[it.a].classList.add('show');
-    $(`#mk-${id}-${i}`).textContent=ok?'✅':'❌';const bl=$(`#bl-${id}-${i}`);if(bl){bl.textContent=it.o[it.a];bl.classList.add('ok');}
+    $(`#mk-${id}-${i}`).textContent=ok?'✅':'❌';fillBlanks(`.blank[data-bl="${id}|${i}"]`,it.o[it.a]);
     if(ok){burstAt(b,'🎉');if(it.q&&EXD[id].speak&&/_{2,}/.test(it.q))speakNow(plain(it.q.replace(/_{2,}/,it.o[it.a]).replace(/ \(.*\)$/,'').replace(/ — .*$/,'')));} else sfx(false);
     if(it.x){const row=b.closest('.it');if(row&&!(row.nextElementSibling&&row.nextElementSibling.classList.contains('xpl')))row.insertAdjacentHTML('afterend',`<div class="xpl ${ok?'xok':'xbad'}" dir="rtl"><b>${ok?'✅ صح!':'💡 الفخ هنا:'}</b> ${window.XPL?XPL(it.x):esc(it.x)}</div>`);}
     scoreIt(id,ok);return;}
@@ -122,7 +126,9 @@ document.addEventListener('click',e=>{
 });
 function ordSentence(it){const s=it.a.map(k=>it.c[k]).join(' ');return s.charAt(0).toUpperCase()+s.slice(1)+(/[.!?]$/.test(s)?'':'.');}
 function checkFill(id){const d=EXD[id];if(S[id].ans)return;
-  $$(`.fillin[data-fill="${id}"]`).forEach(inp=>{const i=+inp.dataset.i,it=d.items[i];const ok=norm(inp.value.trim())===norm(it.ans);inp.classList.add(ok?'ok':'bad');inp.disabled=true;if(!ok)inp.value=inp.value?`${inp.value} → ${it.ans}`:it.ans;$(`#mk-${id}-${i}`).textContent=ok?'✅':'❌';scoreIt(id,ok);});}
+  d.items.forEach((it,i)=>{const F=fillParts(it);const ins=$$(`.fillin[data-fill="${id}"][data-i="${i}"]`);if(!ins.length)return;const parts=ins.length>1?F.ans.split(/\s+\/\s+/):[F.ans];let ok=true;
+   ins.forEach((inp,j)=>{const a=parts[j]!==undefined?parts[j]:'';const good=fillOk(inp.value.trim(),a);if(!good)ok=false;inp.classList.add(good?'ok':'bad');inp.disabled=true;if(!good){const show=a.split('|')[0];inp.value=inp.value?`${inp.value} → ${show}`:show;}});
+   $(`#mk-${id}-${i}`).textContent=ok?'✅':'❌';scoreIt(id,ok);});}
 let AC=null;function sfx(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=ok?880:200;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.25);o.stop(AC.currentTime+.26);}catch(e){}}
 
 /* ================= SECTION BUILDERS ================= */

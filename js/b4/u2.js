@@ -113,7 +113,7 @@ ex:[{type:"mcq",title:"Choose the correct answer",ar:"اختار الإجابة 
 {q:"Lina remembered ____ her violin, so she put it in her bag before leaving.",o:["to bring","bringing","bring","brought"],a:0},
 {q:"Teenagers should avoid ____ online activities to replace all offline experiences.",o:["allowing","to allow","allow","allowed"],a:0},
 {q:"Students should remember ____ clear boundaries.",o:["to set","setting","set","sets"],a:0},
-{q:"Teenagers may stop ____ their leisure choices with others.",o:["comparing","to compare","compare","compared"],a:0},
+{q:"Teenagers may stop ____ their leisure choices with others.",o:["comparing","compares","compare","compared"],a:0},
 {q:"The coach encouraged us ____ again after we lost.",o:["to try","trying","try","tried"],a:0},
 {q:"I'm looking forward to ____ in the concert.",o:["performing","perform","performed","to performing"],a:0}]},
 {type:"fill",title:"Complete with the correct form",ar:"كمّل بالصيغة الصح",items:[
@@ -128,12 +128,12 @@ ex:[{type:"mcq",title:"Choose the correct answer",ar:"اختار الإجابة 
 {type:"tip",en:"*By the time* + past simple → the other clause is usually *past perfect*.",ar:"By the time + ماضي بسيط ← الجملة التانية ماضي تام غالبًا."},
 {type:"list",title:"Common mistakes · أخطاء شائعة",items:["✘ While she cycled beside the Nile, … → ✔ While she was cycling …","✘ By the time Hady reached, the sun rose → ✔ the sun had risen","✘ After she finish → ✔ After she had finished / finished"]}],
 ex:[{type:"mcq",title:"Choose the correct answer",ar:"اختار الإجابة الصح",items:[
-{q:"By the time Hady reached the river, the sun ____ .",o:["had risen","rose","was rising","has risen"],a:0},
-{q:"While Mariam ____ beside the Nile, the heat grew stronger.",o:["was cycling","cycled","had cycled","cycles"],a:0},
+{q:"By the time Hady reached the river, the sun ____ .",o:["had risen","rose","rises","has risen"],a:0},
+{q:"While Mariam ____ beside the Nile, the heat grew stronger.",o:["was cycling","has cycled","had cycled","cycles"],a:0},
 {q:"After Mariam ____ the trip, she felt a sense of achievement.",o:["had finished","has finished","was finishing","finishes"],a:0},
 {q:"By the time Challenger showed the evidence, Malone ____ more willing to listen.",o:["had become","becomes","was becoming","has become"],a:0},
-{q:"She almost stopped, but her friend ____ her to continue.",o:["encouraged","was encouraging","had been encouraged","encourages"],a:0},
-{q:"We ____ dinner when the lights went out.",o:["were having","had","have had","are having"],a:0}]},
+{q:"She almost stopped, but her friend ____ her to continue.",o:["encouraged","has encouraged","had been encouraged","encourages"],a:0},
+{q:"We ____ dinner when the lights went out.",o:["were having","has","have had","are having"],a:0}]},
 {type:"fill",title:"Complete with the correct tense",ar:"كمّل بالزمن الصح",items:[
 {q:"Last Saturday, Mariam ____ (go) on a long cycling trip.",a:"went"},
 {q:"By the time she reached the river, the sun ____ (rise).",a:"had risen"},
@@ -177,7 +177,7 @@ const TEST={title:"Unit 2 Test",minutes:50,sections:[
 {q:"Students enjoy ____ art in their free time.",o:["creating","to create","create","created"],a:0},
 {q:"Lina remembered ____ her violin, so she packed it the night before.",o:["to bring","bringing","bring","brought"],a:0},
 {q:"By the time we arrived, the rehearsal ____ .",o:["had started","has started","starts","was start"],a:0},
-{q:"While Hady ____ up the hill, it started to rain.",o:["was cycling","cycled","had cycled","cycles"],a:0}]},
+{q:"While Hady ____ up the hill, it started to rain.",o:["was cycling","has cycled","had cycled","cycles"],a:0}]},
 {id:"s2",icon:"🔤",title:"Word formation",ar:"كوّن الكلمة الصح",qs:[
 {q:"Schools should encourage every student to ____ in sport. (participation)",o:["participate","participant","participating","participated"],a:0},
 {q:"The final was highly ____ . (compete)",o:["competitive","competition","competitor","competing"],a:0},

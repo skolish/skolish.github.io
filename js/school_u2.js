@@ -154,7 +154,7 @@ GRAMMAR:[
    {q:"It's a good idea to learn first aid. = You ____ learn first aid.",o:["shouldn't","should","mustn't","needn't"],a:1},
    {q:"You'd better ____ an umbrella. It looks like rain.",o:["take","to take","taking","took"],a:0}]},
    {type:"fill",title:"Complete with should or shouldn't",ar:"كمّل بـ should أو shouldn't",items:[
-   {q:"You ____ waste water. It's precious.",a:"shouldn't"},{q:"We ____ help our elderly neighbours.",a:"should"},{q:"Students ____ cheat in exams.",a:"shouldn't"},{q:"He ____ apologise to his friend.",a:"should"}]}]},
+   {q:"You ____ waste water. It's precious.",a:"shouldn't|mustn't"},{q:"We ____ help our elderly neighbours.",a:"should|must"},{q:"Students ____ cheat in exams.",a:"mustn't|shouldn't"},{q:"He ____ apologise to his friend.",a:"should|must"}]}]},
  {id:"u2g2",title:"must · mustn't · have to · don't have to",ar:"الإلزام والمنع وعدم الضرورة",video:"u2g2",blocks:[
   {type:"intro",en:"*must* = rules, laws and strong advice. *mustn't* = it is not allowed. *have to* = it is necessary (there's no choice). *don't have to* = it is not necessary.",ar:"must للقواعد والقوانين والنصيحة القوية • mustn't ممنوع • have to لازم ومفيش اختيار • don't have to مش ضروري."},
   {type:"table",title:"Meaning · المعنى",head:["","Meaning","Example"],rows:[["must","rule / law / strong advice","Drivers must wear seat belts."],["mustn't","prohibition (not allowed)","You mustn't smoke in hospitals."],["have to / has to","necessity, no choice","I have to renew my ID card."],["don't / doesn't have to","not necessary","You don't have to bring food. We have plenty."]],neg:-1},

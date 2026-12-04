@@ -141,7 +141,7 @@ GRAMMAR:[
    {q:"My teacher gave me some useful ____ .",o:["advices","advice","an advice","advise"],a:1},
    {q:"I need ____ information about the course.",o:["an","some","many","a few"],a:1},
    {q:"How much ____ do you have tonight?",o:["homeworks","homework","a homework","homework's"],a:1},
-   {q:"Could I have ____ of bread, please?",o:["a piece","a slice","a cup","a bottle"],a:1},
+   {q:"Could I have ____ of bread, please?",o:["a glass","a slice","a cup","a bottle"],a:1},
    {q:"I've been to Alexandria three ____ .",o:["time","times","timing","a time"],a:1}]},
    {type:"fill",title:"Write C (countable) or U (uncountable)",ar:"اكتب C أو U",items:[
    {q:"application → ____",a:"C"},{q:"progress → ____",a:"U"},{q:"luggage → ____",a:"U"},{q:"device → ____",a:"C"}]}]},
@@ -154,8 +154,8 @@ GRAMMAR:[
   ex:[{type:"mcq",title:"Choose the correct answer",ar:"اختار الإجابة الصح",items:[
    {q:"How ____ students are in your class?",o:["much","many","little","a little"],a:1},
    {q:"I don't have ____ time to play today.",o:["many","much","a few","few"],a:1},
-   {q:"Would you like ____ juice?",o:["any","some","many","a few"],a:1},
-   {q:"Are there ____ good podcasts for learners?",o:["some","any","much","a little"],a:1},
+   {q:"Would you like ____ juice?",o:["an","some","many","a few"],a:1},
+   {q:"Are there ____ good podcasts for learners?",o:["a","any","much","a little"],a:1},
    {q:"There's ____ milk left; let's buy some.",o:["a few","many","little","few"],a:2},
    {q:"I know ____ English words, so I can read short stories.",o:["a little","a few","much","little"],a:1}]},
    {type:"fill",title:"Complete with much or many",ar:"كمّل بـ much أو many",items:[
@@ -217,7 +217,7 @@ TEST:{title:"Unit 5 Test",minutes:45,sections:[
   {q:"How ____ information do you need?",o:["many","much","few","a few"],a:1},
   {q:"My teacher gave me some good ____ .",o:["advices","advice","an advice","advise"],a:1},
   {q:"There are ____ students in the library. It's almost empty.",o:["a few","few","little","a little"],a:1},
-  {q:"Would you like ____ coffee?",o:["any","some","many","few"],a:1},
+  {q:"Would you like ____ coffee?",o:["an","some","many","few"],a:1},
   {q:"Which is an informal sign-off?",o:["Yours faithfully,","Best wishes,","Yours sincerely,","Dear Sir,"],a:1},
   {q:"In an informal email to a friend, we start with ____ .",o:["Hi Ali,","Dear Sir,","To the manager,","Yours,"],a:0}]},
  {id:"s3",icon:"📖",title:"Reading",ar:"اقرأ القطعة ثم أجب",passage:[

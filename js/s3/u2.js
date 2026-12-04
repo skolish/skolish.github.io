@@ -135,7 +135,7 @@ ex:[{type:"mcq",title:"Word forms and prepositions",ar:"صيغ الكلمات و
 {q:"The new train works very ____ . (efficient)",o:["efficiently","efficient","efficiency","inefficient"],a:0},
 {q:"This machine is very ____ ; it never breaks. (rely)",o:["reliable","rely","reliance","reliably"],a:0},
 {q:"Students shouldn't depend too much ____ devices.",o:["on","in","at","with"],a:0},
-{q:"The company replaced the workers ____ robots.",o:["with","by","for","to"],a:0},
+{q:"The company replaced the workers ____ robots.",o:["with","at","for","to"],a:0},
 {q:"Egyptian engineers are very ____ . (innovate)",o:["innovative","innovation","innovate","innovator"],a:0}]}]};
 const WRITING={
 narrative:{title:"Argumentative Essay: Will Machines Replace Teachers?",ar:"مقال حِجاجي: المكن هيحل محل المدرسين؟",type:"Argumentative essay · 120–150 words",plan:[["📌","Thesis","Your clear claim in the introduction","رأيك الواضح"],["🧱","Reasons","Two reasons with examples","سببين وأمثلة"],["🔁","Counter-argument","The other view + your reply","الرأي المعارض والرد"],["🏁","Conclusion","Restate your claim","تأكيد الرأي"]],

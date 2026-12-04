@@ -123,7 +123,7 @@ ex:[{type:"mcq",title:"Choose the correct answer",ar:"اختار الإجابة 
 {type:"fill",title:"Make a compound adjective",ar:"كوّن صفة مركبة",items:[
 {q:"a girl who is ten years old → a ____ girl",a:"ten-year-old"},
 {q:"a fish with a long nose → a ____ fish",a:"long-nosed"},
-{q:"a reef with bright colours → a ____ reef",a:"brightly-coloured"}]}]}
+{q:"a reef with bright colours → a ____ reef",a:"brightly-coloured|brightly coloured|bright-coloured|brightly-colored|brightly colored|bright-colored|colourful|colorful"}]}]}
 ];
 const VSTUDY={fam:[["magnify","magnificent (adj) · magnificence (n)"],["danger","endangered (adj) · dangerous (adj) · endanger (v)"],["disrupt","disruption (n) · disruptive (adj)"],["hazard","hazardous (adj)"],["dedicate","dedicated (adj) · dedication (n)"],["invade","invasive (adj) · non-invasive (adj) · invasion (n)"],["estimate","underestimate (v) · overestimate (v)"],["conserve","conservation (n)"],["tense","tension (n)"],["pollute","pollution (n) · pollutant (n) · polluted (adj)"]],
 preps:[["🐠","be home to","The reef is home to many species."],["🕸️","be entangled in","A turtle was entangled in a net."],["⚠️","be in danger of","Many species are in danger of extinction."],["🛡️","protect from","Reefs protect the coast from waves."],["💪","struggle to","The whale struggled to breathe."],["🎯","be dedicated to","They are dedicated to marine conservation."]],
@@ -157,7 +157,7 @@ const TEST={title:"Unit 4 Test",minutes:50,sections:[
 {q:"A dolphin was ____ in an old fishing net.",o:["entangled","disrupted","underestimated","dedicated"],a:0},
 {q:"Plastic waste is ____ to marine life.",o:["hazardous","magnificent","non-invasive","haunting"],a:0},
 {q:"Noise from ships can ____ whales' communication.",o:["disrupt","struggle","glow","dedicate"],a:0},
-{q:"If we keep polluting the sea, we'll be in ____ water.",o:["deep","high","hot","shallow"],a:0},
+{q:"If we keep polluting the sea, we'll be in ____ water.",o:["deep","high","cold","shallow"],a:0},
 {q:"Never ____ the power of the ocean.",o:["underestimate","undergo","understand","underline"],a:0},
 {q:"We sailed in ____ boat.",o:["an old wooden fishing","a wooden old fishing","a fishing wooden old","an old fishing wooden"],a:0},
 {q:"We went on a ____ trip to the islands.",o:["two-day","two-days","two day's","two-dayed"],a:0},

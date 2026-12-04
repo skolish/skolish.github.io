@@ -113,16 +113,16 @@ const GRAMMAR=[
 {type:"list",title:"Exam patterns · أشكال الامتحان",items:["Karnak changed during (✔) / at / on / along (✘) the reigns of several pharaohs","Write a paragraph using THREE prepositional phrases of place and time","in the 19th century · at the end of · on the edge of · across the desert"]}],
 ex:[{type:"mcq",title:"Choose the correct answer",ar:"اختار الإجابة الصح",items:[
 {q:"Karnak Temple changed ____ the reigns of several pharaohs.",o:["during","at","on","along"],a:0},
-{q:"The Valley of the Kings lies ____ the west bank of the Nile.",o:["on","in","at","by"],a:0},
+{q:"The Valley of the Kings lies ____ the west bank of the Nile.",o:["on","in","at","since"],a:0},
 {q:"The statue was found ____ three metres of sand.",o:["beneath","during","since","throughout"],a:0},
 {q:"The temple was used ____ the whole Roman period.",o:["throughout","since","at","by"],a:0},
 {q:"Tutankhamun's tomb was discovered ____ 1922.",o:["in","on","at","during"],a:0},
-{q:"The museum is located ____ the heart of the city.",o:["in","on","at","by"],a:0}]},
+{q:"The museum is located ____ the heart of the city.",o:["in","on","during","by"],a:0}]},
 {type:"fill",title:"Complete with a suitable preposition",ar:"كمّل بحرف الجر المناسب",items:[
 {q:"The workers lived in a village ____ the foot of the cliffs.",a:"at"},
-{q:"Sand accumulated ____ the centuries.",a:"over"},
+{q:"Sand accumulated ____ the centuries.",a:"over|during|throughout|for"},
 {q:"The museum has been open ____ 2023.",a:"since"},
-{q:"The festival took place ____ the flood season.",a:"during"}]}]},
+{q:"The festival took place ____ the flood season.",a:"during|in"}]}]},
 {id:"b4u3g2",title:"Concession: although, despite, however…",ar:"أدوات التناقض / الاستدراك",video:"u3g2",blocks:[
 {type:"intro",en:"We use *concession* to show contrast: one idea is true, *but* another surprising idea is also true. It is essential in *discursive* writing.",ar:"بنستخدم أدوات التناقض علشان نوري إن فكرتين بيعارضوا بعض، وده أساسي في المقال الجدلي."},
 {type:"table",title:"What follows? · إيه اللي بييجي بعدها؟",head:["Connector","Followed by","Example"],rows:[["Although / Though / Even though","subject + verb","Although the museum is modern, it presents ancient history."],["Despite / In spite of","noun / V-ing","Despite its enormous size, visitors follow a clear journey."],["Despite the fact that","subject + verb","Despite the fact that it is large, it is easy to visit."],["However / Nevertheless","new sentence + comma","Some visitors prefer small museums. However, …"],["While / Whereas","clause (contrast)","While some prefer…, others …"]],neg:-1},
