@@ -103,7 +103,7 @@ function ordInner(id,d){return d.items.map((it,i)=>{const sh=seeded(it.c.map((c,
 function fillInner(id,d){return d.items.map((it,i)=>`<div class="it"><span class="qn">${i+1}.</span><button class="spk sm" data-say="${esc(it.full)}" data-g="${it.g||''}">🔊</button><span class="qt">${it.who?`<b style="color:var(--g5)">${it.who}:</b> `:''}${T(it.before)} <input class="fillin" data-fill="${id}" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="?"> ${T(it.after)}</span><span class="mark" id="mk-${id}-${i}"></span></div>`).join('')
   +`<div class="ex-foot"><span class="ar" style="color:var(--mut);font-size:13px;margin-inline-end:auto">💡 ${d.items.map(x=>x.ans).sort().join(' · ')}</span><button class="btn b-g" onclick="checkFill('${id}')">✔ Check</button><button class="btn b-soft" onclick="resetEx('${id}')">↻</button></div>`;}
 function innerOf(id,d){return d.type==='ord'?ordInner(id,d):d.type==='fill'?fillInner(id,d):mcqInner(id,d);}
-function makeEx(id,num,d,act){EXD[id]=d;reg(id,d.items.length,act);return exWrap(id,num,d,innerOf(id,d));}
+function makeEx(id,num,d,act){if(window.mixAll&&d&&d.items)mixAll(d.items);EXD[id]=d;reg(id,d.items.length,act);return exWrap(id,num,d,innerOf(id,d));}
 function resetEx(id){const d=EXD[id];S[id].got=0;S[id].ans=0;$('#in-'+id).innerHTML=innerOf(id,d);const sc=$('#sc-'+id);sc.textContent=`0 / ${S[id].total}`;sc.classList.remove('full');}
 document.addEventListener('click',e=>{
   const b=e.target.closest('.opt[data-ex]'); if(b){
@@ -111,6 +111,7 @@ document.addEventListener('click',e=>{
     btns.forEach(x=>x.disabled=true);const ok=k===it.a;b.classList.add(ok?'ok':'bad');if(!ok)btns[it.a].classList.add('show');
     $(`#mk-${id}-${i}`).textContent=ok?'✅':'❌';const bl=$(`#bl-${id}-${i}`);if(bl){bl.textContent=it.o[it.a];bl.classList.add('ok');}
     if(ok){burstAt(b,'🎉');if(it.q&&EXD[id].speak&&/_{2,}/.test(it.q))speakNow(plain(it.q.replace(/_{2,}/,it.o[it.a]).replace(/ \(.*\)$/,'').replace(/ — .*$/,'')));} else sfx(false);
+    if(it.x){const row=b.closest('.it');if(row&&!(row.nextElementSibling&&row.nextElementSibling.classList.contains('xpl')))row.insertAdjacentHTML('afterend',`<div class="xpl ${ok?'xok':'xbad'}" dir="rtl"><b>${ok?'✅ صح!':'💡 الفخ هنا:'}</b> ${window.XPL?XPL(it.x):esc(it.x)}</div>`);}
     scoreIt(id,ok);return;}
   const t=e.target.closest('.tile[data-ord]'); if(t){
     const id=t.dataset.ord,i=+t.dataset.i;const line=$(`#ol-${id}-${i}`),tiles=$(`#ot-${id}-${i}`);if(line.dataset.done)return;

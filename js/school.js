@@ -27,7 +27,7 @@ function updateProg(n){$$('[data-prog]').forEach(b=>{const k=+b.dataset.prog;b.s
  $$('.sec-h .done').forEach(d=>{const acts=d.dataset.act.split(',');const ok=acts.every(a=>prog(CUR)[a]);d.textContent=ok?'✅':'⬜';d.classList.toggle('on',ok);});}
 function addXP(n){PROFILE.xp=(PROFILE.xp||0)+n;const t=new Date().toDateString();if(PROFILE.last!==t){const y=new Date(Date.now()-864e5).toDateString();PROFILE.streak=PROFILE.last===y?(PROFILE.streak||0)+1:1;PROFILE.last=t;}psave();}
 function vocabSeen(){done(CUR,'voc');}
-function mistake(q,ok){PROFILE.mist=PROFILE.mist||[];const id=q.q+'|'+(q.o||[]).join();PROFILE.mist=PROFILE.mist.filter(m=>m.id!==id);if(!ok)PROFILE.mist.push({id,q});if(PROFILE.mist.length>120)PROFILE.mist.shift();psave();}
+function mistake(q,ok){PROFILE.mist=PROFILE.mist||[];const id=q.q+'|'+(q.o||[]).slice().sort().join();PROFILE.mist=PROFILE.mist.filter(m=>m.id!==id);if(!ok)PROFILE.mist.push({id,q});if(PROFILE.mist.length>120)PROFILE.mist.shift();psave();}
 const CHEER=['🔥 Excellent!','🌟 Perfect!','💪 Great job!','🎉 Brilliant!','👏 Well done!','🚀 Amazing!'];
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 /* ---------- router ---------- */
@@ -150,10 +150,21 @@ function wordDrills(keys,src,tag){const pool=keys.map(k=>Object.assign({w:k},src
  out.push({type:'ord',title:'Put the words in order',ar:'رتّب الكلمات وكوّن الجملة',items:pool.filter(w=>w.ex.split(' ').length<=9).slice(0,4).map(w=>{const c=w.ex.replace(/[.!?]$/,'').split(' ');return {c,a:c.map((_,k)=>k)};})});
  return out;}
 function exList(prefix,list,act){mixAll(list);return list.map((x,i)=>makeEx(prefix+i,i+1,x,act)).join('');}
-function mixAll(root){const seen=new Set();const hs=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};const mix=x=>{if(!x||typeof x!=='object'||seen.has(x))return;seen.add(x);if(Array.isArray(x)){x.forEach(mix);return;}if(Array.isArray(x.o)&&Number.isInteger(x.a)&&!x._m&&x.o.length>1&&!(x.o[0]==='True'&&x.o[1]==='False')){x._m=1;let r=hs(String(x.q||'')+'|'+x.o.join('|'));const R=()=>{r=Math.imul(r^(r>>>15),2246822507)>>>0;r^=r>>>13;return (r>>>0)/4294967296;};const right=x.o[x.a];const o=x.o.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[o[i],o[j]]=[o[j],o[i]];}x.o=o;x.a=o.indexOf(right);}Object.keys(x).forEach(k=>mix(x[k]));};mix(root);return root;}
+function mixAll(root){const seen=new Set();
+ const isQ=x=>x&&typeof x==='object'&&!Array.isArray(x)&&Array.isArray(x.o)&&Number.isInteger(x.a)&&x.o.length>1&&!(x.o[0]==='True'&&x.o[1]==='False');
+ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+ const place=(x,p)=>{const right=x.o[x.a];const rest=shuf(x.o.filter((_,i)=>i!==x.a));rest.splice(p,0,right);x.o=rest;x.a=p;x._m=1;};
+ const mix=x=>{if(!x||typeof x!=='object'||seen.has(x))return;seen.add(x);
+  if(Array.isArray(x)){let last=-1;const bags={};
+   x.forEach(it=>{if(isQ(it)&&!it._m){const L=it.o.length;let b=bags[L];if(!b||!b.length){b=bags[L]=shuf([...Array(L).keys()]);}
+     let i=0;if(b[0]===last&&b.length>1)i=1;const p=b.splice(i,1)[0];place(it,p);last=p;}});
+   x.forEach(mix);return;}
+  if(isQ(x)&&!x._m)place(x,Math.floor(Math.random()*x.o.length));
+  Object.keys(x).forEach(k=>mix(x[k]));};
+ mix(root);return root;}
 function vcard(k,w){return `<div class="vc" data-w="${esc(k)}" data-s="${esc(w.ex)}"><div class="pic">${img(k)}</div><div class="b"><b class="w" data-w="${esc(k)}" data-ar="${esc(w.ar)}">${esc(k)}</b><div class="ar">${esc(w.ar)}</div><div class="s" style="text-align:left">${esc(w.def)}</div></div></div>`;}
 /* ---------- unit page ---------- */
-const TILES=[['convo','💬','Conversation','المحادثة'],['vocab','🔑','Key Words','كلمات الوحدة'],['wpractice','✏️','Practice','تدريب الكلمات'],['extra','📚','Extra Words','كلمات إضافية'],['synant','⚖️','Synonyms','مرادف وعكس'],['vstudy','🧠','Word Study','دراسة الكلمات'],['reading','📖','Reading','القراءة'],['listening','🎧','Listening','الاستماع'],['grammar','📘','Grammar','الجرامر'],['writing','✍️','Writing','الكتابة'],['games','🎮','Games','الألعاب'],['mywords','📒','My Words','كلماتي'],['mymist','🎯','My Mistakes','أخطائي'],['test','📝','Unit Test','امتحان الوحدة']];
+const TILES=[['convo','💬','Conversation','المحادثة'],['vocab','🔑','Key Words','كلمات الوحدة'],['wpractice','✏️','Practice','تدريب الكلمات'],['extra','📚','Extra Words','كلمات إضافية'],['synant','⚖️','Synonyms','مرادف وعكس'],['vstudy','🧠','Word Study','دراسة الكلمات'],['reading','📖','Reading','القراءة'],['listening','🎧','Listening','الاستماع'],['grammar','📘','Grammar','الجرامر'],['writing','✍️','Writing','الكتابة'],['games','🎮','Games','الألعاب'],['mywords','📒','My Words','كلماتي'],['mymist','🎯','My Mistakes','أخطائي'],['levels','📶','Level Up','تدريب بالمستويات'],['test','📝','Unit Test','امتحان الوحدة']];
 function vUnit(n,SEC){CUR=n;SEC=SEC||'';loadSprite(0);loadSprite(n);const u=UNITS[n];Object.keys(S).forEach(k=>delete S[k]);
  const NAV=[['convo','🎬 Conversation'],['vocab','🔑 Key Words'],['wpractice','✏️ Word Practice'],['extra','➕ Extra Words'],['vstudy','🔤 Vocabulary Study'],['reading','📖 Reading'],['listening','🎧 Listening'],['grammar','📘 Grammar'],['writing','✍️ Writing'],['games','🎮 Games'],['test','📝 Unit Test']];
  let H=topBar(true)+`<main class="wrapc"><section class="uhero"><div class="tx"><span class="k"><bdi>UNIT ${n}</bdi> &nbsp;|&nbsp; ${YN(DG)}</span><h1>${u.title} ${u.icon}</h1>
@@ -207,11 +218,13 @@ function vUnit(n,SEC){CUR=n;SEC=SEC||'';loadSprite(0);loadSprite(n);const u=UNIT
   <div class="ggrid"><div class="gcard gc1"><div class="em">🧠</div><h3>Memory Challenge</h3><p class="ar">وصّل كل كلمة بصورتها بأقل محاولات.</p><div class="best" id="best-memory"></div><button class="btn b-lime" onclick="gMemory()">▶ Play</button></div>
   <div class="gcard gc2"><div class="em">🔤</div><h3>Spelling Bee</h3><p class="ar">اسمع الكلمة ورتّب حروفها.</p><div class="best" id="best-spell"></div><button class="btn b-w" onclick="gSpell()">▶ Play</button></div>
   <div class="gcard gc3"><div class="em">⚡</div><h3>Speed Challenge</h3><p class="ar">٤٥ ثانية: الجملة صح ولا غلط؟ (كلمات وقواعد)</p><div class="best" id="best-speed"></div><button class="btn b-w" onclick="gSpeed()">▶ Play</button></div></div></section>`;
+ /* level up */
+ H+=window.lvSection?lvSection(n):'';
  /* test */
  H+=`<section class="sec" id="s-test">${secH('📝','Unit '+n+' Test','امتحان الوحدة بمواصفات الورقة الرسمية — ٣٠ درجة','test')}<div id="testArea"></div></section><div class="foot"><span class="sklogo" aria-label="Skolish">${'Skolish'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span></div></main>`;
  app.innerHTML=H;scrollTo(0,0);
  renderVocab(0);renderWP(0);renderGram(0);renderParas();renderBests();testStart();updateProg(n);
- $$('.sec').forEach(x=>x.classList.toggle('hide',!SEC||x.id!=='s-'+SEC));if(SEC){const h=$('.uhero');if(h)h.classList.add('hide');}mwInit();tileMarks(n);
+ $$('.sec').forEach(x=>x.classList.toggle('hide',!SEC||x.id!=='s-'+SEC));if(SEC){const h=$('.uhero');if(h)h.classList.add('hide');}mwInit();if(window.lvInit)lvInit(n);tileMarks(n);
  const tabs=(sel,attr,fn)=>$$(sel+' button').forEach(b=>b.onclick=()=>{$$(sel+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(+b.dataset[attr]);});
  tabs('#vtabs','vt',renderVocab);tabs('#wtabs','wt',renderWP);tabs('#gtabs','gt',renderGram);
  wireVideos();$$('.essay[data-wc]').forEach(wireEssay);}
@@ -311,4 +324,4 @@ function mwInit(){const K=(PROFILE.known||[]);$$('.mwr').forEach(r=>r.classList.
 function mwKnow(b){const r=b.closest('.mwr'),w=r.dataset.w;PROFILE.known=PROFILE.known||[];const i=PROFILE.known.indexOf(w);if(i<0){PROFILE.known.push(w);burstAt(b,'⭐');}else PROFILE.known.splice(i,1);psave();mwInit();done(CUR,'mw');}
 function mwSet(b){$$('.mwf button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mwFilter();}
 function mwFilter(){const q=($('#mwq').value||'').toLowerCase().trim(),f=($('.mwf .on')||{}).dataset.mf||'all';$$('.mwr').forEach(r=>{const ok=(!q||r.dataset.q.includes(q))&&(f==='all'||r.dataset.k===f||(f==='todo'&&!r.classList.contains('known')));r.classList.toggle('hide',!ok);});}
-function tileMarks(n){const D=prog(n);const map={convo:['cv'],vocab:['voc'],wpractice:['wp'],extra:['xp','xw'],synant:['sa'],vstudy:['vs'],reading:UNITS[n].READING.filter(r=>r.kind==='read').map(r=>r.id),listening:UNITS[n].READING.filter(r=>r.kind==='listen').map(r=>r.id),grammar:UNITS[n].GRAMMAR.map(g=>g.id),writing:['wr'],games:['game'],mywords:['mw'],test:['test']};$$('[data-tile]').forEach(t=>{const ks=map[t.dataset.tile]||[];t.classList.toggle('ok',ks.length&&ks.some(k=>D[k]));});}
+function tileMarks(n){const D=prog(n);const map={convo:['cv'],vocab:['voc'],wpractice:['wp'],extra:['xp','xw'],synant:['sa'],vstudy:['vs'],reading:UNITS[n].READING.filter(r=>r.kind==='read').map(r=>r.id),listening:UNITS[n].READING.filter(r=>r.kind==='listen').map(r=>r.id),grammar:UNITS[n].GRAMMAR.map(g=>g.id),writing:['wr'],games:['game'],mywords:['mw'],levels:['lv'],test:['test']};$$('[data-tile]').forEach(t=>{const ks=map[t.dataset.tile]||[];t.classList.toggle('ok',ks.length&&ks.some(k=>D[k]));});}

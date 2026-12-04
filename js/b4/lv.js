@@ -1,0 +1,192 @@
+/* Skolish · تانية بكالوريا · Level Up bank. Original Skolish content. First option = correct (shuffled in app). */
+window.LV=window.LV||{};
+LV[1]={
+v:{m:[
+["Spending hours on social media can lead to a ____ lifestyle with little exercise.",["sedentary","mindful","resilient","balanced"],"sedentary = قليل الحركة."],
+["A ____ diet includes fruit, vegetables and protein.",["balanced","biased","curated","anonymous"],"balanced = متوازن."],
+["____ means paying full attention to the present moment.",["Mindfulness","Consumption","Isolation","Bias"],"mindfulness = اليقظة الذهنية."],
+["She learned to ____ with stress by talking to a counsellor.",["cope","nudge","empower","sample"],"[cope with] = يتعامل مع."],
+["Constant ____ with others online can hurt your self-image. (compare)",["comparison","compare","comparable","comparative"],"قبل [with] واسم فاعل ← [comparison]."],
+["The diet plan was based ____ scientific evidence.",["on","in","at","of"],"[be based on]."]],
+h:[
+["Online profiles are often ____ to show only the best moments.",["curated","cured","curious","curative"],"كلمات شكلها قريب: [curated] = متنقّي ومترتب بعناية."],
+["Watching videos without commenting or posting is called ____ .",["passive scrolling","active learning","social comparison","self-efficacy"],"passive scrolling = التصفح السلبي."],
+["____ is the belief that you can succeed through your own efforts.",["Self-efficacy","Self-image","Isolation","Bias"],"self-efficacy = الثقة في قدرتك على الإنجاز."],
+["Junk food is tasty but not very ____ .",["nutritious","nutrition","nutritionist","nutritiously"],"بعد [very] صفة ← [nutritious] = مغذّي."],
+["The study was ____ against people from rural areas.",["biased","bias","biasing","biases"],"[be biased against] = متحيّز ضد."],
+["Schools should ____ students to make healthy choices.",["empower","empowerment","powerful","powerless"],"بعد [should] فعل ← [empower]."]]},
+g:{m:[
+["The student ____ won the prize is my cousin.",["who","which","whose","where"],"للعاقل فاعل ← [who]."],
+["This is the gym ____ I train every evening.",["where","which","who","whose"],"مكان وبعده جملة كاملة ← [where]."],
+["The girl ____ phone was stolen called the police.",["whose","who","which","whom"],"ملكية ← [whose]."],
+["If you exercise regularly, you ____ better.",["will feel","would feel","would have felt","felt"],"الشرطية الأولى."],
+["If I had more free time, I ____ a new sport.",["would take up","will take up","would have taken up","take up"],"الشرطية التانية."],
+["If she had slept earlier, she ____ so tired yesterday.",["wouldn't have been","wouldn't be","won't be","isn't"],"الشرطية التالتة."],
+["Teenagers ____ spend too much time online may feel isolated.",["who","which","whose","where"],"[Teenagers] عاقل ← [who]."],
+["If you heat water to 100°C, it ____ .",["boils","would boil","boiled","would have boiled"],"حقيقة علمية ← الشرطية الصفرية."]],
+h:[
+["My brother, ____ is a nutritionist, gave me a diet plan.",["who","that","which","whom"],"جملة غير محددة (بين فواصل) مينفعش فيها [that]."],
+["The app, ____ I downloaded yesterday, tracks my sleep.",["which","that","what","where"],"بين فواصل + غير عاقل ← [which] مش [that]."],
+["This is the town ____ I visited last summer.",["which","where","when","whose"],"فخ: [visited] محتاج مفعول، فالمكان هنا مفعول ← [which] مش [where]."],
+["Students ____ part in the study were asked about their screen time.",["taking","took","who taking","taken"],"اختصار جملة الوصل المبنية للمعلوم ← [V-ing]."],
+["The advice ____ by the counsellor was very useful.",["given","giving","gave","who gave"],"اختصار مبني للمجهول ← [p.p.]."],
+["If I had listened to my coach, I ____ in the team now.",["would be","would have been","will be","am"],"شرطية مختلطة: الماضي أثّر على الحاضر [now]."],
+["____ I known about the workshop, I would have joined it.",["Had","If","Have","Did"],"قلب الشرطية التالتة: [Had I known] = [If I had known]."],
+["The person ____ I spoke was very kind.",["to whom","to who","whom","which"],"بعد حرف الجر ← [whom] مش [who]."]]},
+r:{t:"The 30-Day Offline Challenge",p:"Last spring, a group of secondary students in Cairo agreed to a simple challenge: for thirty days, they would limit social media to thirty minutes a day. The first week was the hardest. Several students admitted that they reached for their phones without thinking, especially at night. By the second week, however, they noticed changes. They were sleeping longer, chatting more with their families and spending less time comparing themselves with others. One student, Youssef, started running in the mornings, something he had always postponed. Not everyone succeeded; three students gave up after ten days. Still, a survey at the end showed that most participants felt calmer and more focused, and many decided to keep some of their new habits.",
+e:[["How long did the challenge last?",["thirty days","thirty minutes","one week","ten days"]],["What was the daily limit for social media?",["thirty minutes","one hour","ten minutes","two hours"]],["What did Youssef start doing?",["running in the mornings","reading at night","cooking","swimming"]],["How many students gave up?",["three","ten","thirty","none"]]],
+m:[["The word 'postponed' means ____ .",["delayed until later","enjoyed","finished quickly","forgotten forever"]],["When was the challenge hardest?",["in the first week","in the last week","in the second week","after the survey"]],["In 'they noticed changes', the word 'they' refers to ____ .",["the students","the families","the phones","the teachers"]],["What did students do at night at first?",["reached for their phones without thinking","went running","studied longer","talked to Youssef"]]],
+h:[["The sentence 'Not everyone succeeded' shows that the writer is ____ .",["balanced and honest","angry","joking","unsure of the facts"],"الكاتب بيعرض الصورة كاملة مش الإيجابي بس."],["Before the challenge, the students probably ____ .",["compared themselves with others online a lot","never used social media","slept for long hours","ran every morning"],"قالوا إنهم بقوا يقارنوا نفسهم أقل ← قبل كده كانوا بيقارنوا كتير."],["What is the main idea of the passage?",["Cutting social media time helped most students.","Phones are dangerous.","Youssef is a great runner.","Surveys are useless."],"الفكرة الرئيسية بتغطي القطعة كلها."],["'Keep some of their new habits' suggests that the challenge ____ .",["had a lasting effect","was a complete failure","was too long","made students angry"],"هيكملوا بعادات جديدة ← تأثير مستمر."]]}
+};
+LV[2]={
+v:{m:[
+["Painting is very ____ ; it makes me feel happy and complete.",["fulfilling","addictive","inactive","competitive"],"fulfilling = مُرضي ومُشبع."],
+["Some video games are ____ ; it's very hard to stop playing.",["addictive","authentic","fulfilling","psychological"],"addictive = بيسبب إدمان."],
+["He was so ____ in his book that he didn't hear the doorbell.",["absorbed","withdrawn","exhausted","inactive"],"[be absorbed in] = مندمج تمامًا في."],
+["The band had a final ____ before the concert.",["rehearsal","boundary","access","flow"],"rehearsal = بروفة."],
+["Sports ____ helps teenagers build friendships. (participate)",["participation","participate","participant","participated"],"فاعل الجملة لازم يكون اسم ← [participation]."],
+["Everyone should have access ____ sports facilities.",["to","for","in","on"],"[have access to]."]],
+h:[
+["Setting ____ on screen time can protect your sleep.",["boundaries","boundless","bound","bounded"],"بعد [Setting] مفعول اسم ← [boundaries] = حدود."],
+["After the marathon, she was completely ____ .",["exhausted","exhausting","exhaust","exhaustion"],"إحساس الشخص ← [-ed]."],
+["He decided to ____ from the competition because of an injury.",["withdraw","withhold","withstand","draw"],"[withdraw from] = ينسحب من."],
+["Being in a state of ____ means being so focused that you lose track of time.",["flow","rehearsal","boundary","dependence"],"flow = حالة الاندماج التام."],
+["Leisure activities have a positive effect ____ our mental health.",["on","in","at","to"],"[have an effect on]."],
+["Children who are ____ for long periods are more likely to gain weight.",["inactive","active","activity","actively"],"المعنى: قليلين الحركة ← [inactive]."]]},
+g:{m:[
+["I'm interested in ____ a new hobby.",["learning","to learn","learn","learnt"],"بعد حرف الجر ← [V-ing]."],
+["She refused ____ the race.",["to leave","leaving","leave","left"],"[refuse to]."],
+["They managed ____ the match in the last minute.",["to win","winning","win","won"],"[manage to]."],
+["Do you fancy ____ to the cinema tonight?",["going","to go","go","went"],"[fancy] + [V-ing]."],
+["When I arrived, the concert ____ .",["had already started","already started","has already started","was already start"],"حدث قبل حدث في الماضي ← [past perfect]."],
+["She ____ her guitar when a string broke.",["was playing","had played","plays","has played"],"حدث مستمر قطعه حدث."],
+["By the time we got to the stadium, the match ____ .",["had finished","has finished","finishes","will finish"],"[By the time] + ماضي ← [past perfect]."],
+["It's important ____ regular breaks from screens.",["to take","taking","take","taken"],"[It's important] + [to]."]],
+h:[
+["I remember ____ my first bike when I was six.",["riding","to ride","ride","rode"],"[remember -ing] = افتكر حاجة حصلت."],
+["Don't forget ____ your trainers to the match tomorrow.",["to bring","bringing","bring","brought"],"[forget to] = تنسى تعمل حاجة (مستقبل)."],
+["He stopped ____ video games because they affected his studies.",["playing","to play","play","played"],"[stop -ing] = بطّل."],
+["I'm not used to ____ so early on Fridays.",["training","train","trained","be training"],"[be used to] + [V-ing]."],
+["She was out of breath because she ____ all afternoon.",["had been running","has been running","was run","runs"],"مدة نشاط قبل وقت في الماضي ← [past perfect continuous]."],
+["They ____ for two hours when the coach finally arrived.",["had been waiting","have been waiting","were waited","waits"],"[past perfect continuous] + مدة."],
+["He suggested ____ a chess club at school.",["starting","to start","start","started"],"[suggest] + [V-ing] — مش [to]."],
+["We heard the crowd ____ when our team scored.",["cheer","to cheer","cheered","to cheering"],"[hear] + مفعول + مصدر بدون [to] (أو [V-ing])."]]},
+r:{t:"From Screen to Saddle",p:"Two years ago, Omar, a sixteen-year-old from Ismailia, spent almost every evening playing games on his phone. He felt tired all the time, although he hardly moved. One day, his uncle lent him an old bike. At first, Omar rode only to the end of his street, but soon he was cycling along the canal every weekend. He invited friends to join him, and before long, eight teenagers were meeting every Friday morning. They set simple rules: phones stay in their bags, and nobody is left behind. 'I had always thought sport meant competition,' Omar says. 'Now I know it can just mean enjoyment and friendship.' The club has since raised money to repair bikes for younger children.",
+e:[["Where is Omar from?",["Ismailia","Suez","Cairo","Tanta"]],["Who lent Omar the bike?",["his uncle","his father","a neighbour","his coach"]],["When does the club meet?",["every Friday morning","every evening","every Monday","once a month"]],["How many teenagers meet?",["eight","sixteen","two","twelve"]]],
+m:[["'He hardly moved' means he ____ .",["moved very little","moved a lot","moved house","moved quickly"]],["Which is one of the club's rules?",["Phones stay in their bags.","Only fast riders can join.","Members must race.","Members ride alone."]],["In 'he was cycling along the canal', 'he' refers to ____ .",["Omar","his uncle","a friend","the coach"]],["Where do they cycle?",["along the canal","in a gym","in the desert","on the beach"]]],
+h:[["Omar's quote shows that he changed his idea about ____ .",["the purpose of sport","bikes","his uncle","phones"],"كان فاكر الرياضة منافسة بس، دلوقتي متعة وصحاب."],["Why did Omar feel tired before?",["He was inactive for long periods.","He cycled too much.","He worked at night.","He was ill."],"تعبان رغم إنه مش بيتحرك ← الخمول."],["The rule 'nobody is left behind' shows that the club values ____ .",["teamwork and support","speed","winning","money"],"محدش يتساب ورا ← روح الفريق."],["The best title for the passage is ____ .",["From Screen to Saddle","The Best Phone Games","Life in Ismailia","How to Repair a Bike"],"saddle = كرسي العجلة ← من الشاشة للعجلة."]]}
+};
+LV[3]={
+v:{m:[
+["The museum ____ chose the objects for the new exhibition.",["curator","journalist","citizen","dynasty"],"curator = أمين المتحف."],
+["The objects are displayed in ____ order, from oldest to newest.",["chronological","multilingual","fragile","trivial"],"chronological = ترتيب زمني."],
+["These ancient papers are very ____ ; please don't touch them.",["fragile","massive","significant","submerged"],"fragile = هش وسهل يتكسر."],
+["Before you share a news story, ____ the facts.",["verify","encode","claim","prioritise"],"verify = يتحقق."],
+["The ____ of old buildings is expensive but necessary. (conserve)",["conservation","conservative","conserve","conserved"],"بعد [The] اسم ← [conservation]."],
+["Luxor is famous ____ its temples.",["for","of","by","with"],"[be famous for]."]],
+h:[
+["The king's ____ lasted for more than sixty years.",["reign","rain","rein","region"],"فخ نُطق: [reign] = فترة حكم."],
+["Many ancient objects have been found ____ under the sea near Alexandria.",["submerged","emerged","merged","submerging"],"[submerged] = غارق تحت المية."],
+["The difference between the two reports is ____ ; it doesn't change the story.",["trivial","significant","massive","devoted"],"[trivial] = تافه ↔ [significant]."],
+["Media ____ helps people judge whether news is true.",["literacy","literate","illiterate","literally"],"بعد [Media] كفاعل محتاجين اسم ← [literacy]."],
+["The report used ____ framing, showing only one side of the story.",["selective","select","selection","selectively"],"قبل الاسم [framing] صفة ← [selective]."],
+["The statue is a ____ of the god Horus.",["representation","represent","represented","representing"],"بعد [a] اسم ← [representation]."]]},
+g:{m:[
+["The museum opens ____ 9 a.m.",["at","on","in","by"],"الساعة ← [at]."],
+["The temple was built ____ the 13th century BC.",["in","on","at","since"],"القرون ← [in]."],
+["We visited the tombs ____ Monday morning.",["on","in","at","by"],"يوم محدد ← [on]."],
+["____ the rain, we continued our tour.",["Despite","Although","However","Because"],"[Despite] + اسم."],
+["____ it was hot, we climbed to the top.",["Although","Despite","In spite of","However"],"[Although] + جملة."],
+["The tour was long. ____ , it was very interesting.",["However","Although","Despite","Because"],"[However] + فاصلة في أول الجملة."],
+["The statue stands ____ the entrance of the museum.",["at","on","in","during"],"[at the entrance]."],
+["We stayed in Aswan ____ a week.",["for","since","during","while"],"[for] + مدة."]],
+h:[
+["In spite ____ tired, the archaeologists kept digging.",["of being","being","of be","to be"],"[In spite of] + [V-ing]."],
+["Despite ____ it was expensive, the restoration went ahead.",["the fact that","that","of","although"],"[Despite the fact that] + جملة."],
+["____ the trip, we learned a lot about the pharaohs.",["During","While","Since","For"],"[During] + اسم، [While] + جملة."],
+["The report must be ready ____ Thursday.",["by","until","since","at"],"[by] = في موعد أقصاه."],
+["We waited ____ the guide came back.",["until","by","during","since"],"[until] = لحد ما."],
+["____ old the papyrus is, it can still be read.",["However","Although","Despite","Even"],"[However] + صفة = مهما."],
+["____ his efforts, the claim was never verified.",["Despite","Although","However","Even though"],"بعدها اسم ← [Despite]."],
+["The tomb was discovered ____ the foot of the cliff ____ 1922.",["at / in","on / at","in / on","at / on"],"[at the foot of] + [in] مع السنين."]]},
+r:{t:"Checking Before Sharing",p:"Last year, a photo spread online claiming that a giant statue had been found in a field near Sohag. Within hours, thousands of people had shared it. A group of journalism students at a secondary school decided to verify the claim before reporting it in their school newsletter. First, they searched for the image online and discovered that it had appeared years earlier in another country. Next, they contacted an archaeologist at a local university, who confirmed that no such discovery had been made. Although the students were disappointed that the story wasn't true, they published an article explaining how they had checked it. Their teacher said the article was more useful than any 'amazing discovery' could have been.",
+e:[["Where was the statue supposedly found?",["in a field near Sohag","in Cairo","under the sea","in a museum"]],["Who decided to check the claim?",["a group of journalism students","the police","a TV channel","a tourist"]],["Who did the students contact?",["an archaeologist at a local university","the mayor","the photographer","a museum guard"]],["What did the students publish?",["an article explaining how they checked the claim","the giant statue photo","a list of tourists","a poem"]]],
+m:[["The word 'confirmed' means ____ .",["said that something is definitely true","refused to answer","forgot","asked a question"]],["What did the image search show?",["The photo had appeared years earlier in another country.","The photo was new.","The statue was in Sohag.","The photo had no likes."]],["In 'before reporting it', the word 'it' refers to ____ .",["the claim","the school","the archaeologist","the field"]],["How did the students feel about the result?",["disappointed","angry","bored","frightened"]]],
+h:[["Why did the teacher think the article was very useful?",["It taught readers how to check information.","It was about a real statue.","It was very short.","It made the school famous."],"المقال علّم الناس إزاي يتحققوا."],["The writer's main purpose is to show ____ .",["the importance of verifying news","how statues are made","life in Sohag","how to become famous online"],"الهدف: أهمية التحقق."],["The word 'Although' in the passage shows a contrast between ____ .",["the students' feelings and their decision to publish","Sohag and Cairo","the photo and the statue","the teacher and the archaeologist"],"رغم إحباطهم نشروا المقال."],["We can infer that most people who shared the photo ____ .",["didn't check where it came from","were archaeologists","lived in Sohag","knew it was fake"],"شاركوها بسرعة من غير تحقق."]]}
+};
+LV[4]={
+v:{m:[
+["Special offers can make us ____ things we don't need.",["purchase","resist","reduce","scroll"],"purchase = يشتري."],
+["Turning off ____ helps you concentrate on studying.",["notifications","recommendations","storage","logos"],"notifications = الإشعارات."],
+["Some people buy the same brand for years because of brand ____ .",["loyalty","urgency","confusion","generosity"],"brand loyalty = الولاء للماركة."],
+["Put the ____ food in the fridge; we'll eat it tomorrow.",["leftover","impulsive","generous","urgent"],"leftover = الأكل الفاضل."],
+["My ____ is to study in the morning. (prefer)",["preference","prefer","preferable","preferred"],"بعد [My] اسم ← [preference]."],
+["Don't fall ____ 'limited time' offers.",["for","in","to","at"],"[fall for] = يقع في الفخ / ينخدع."]],
+h:[
+["It's hard to ____ the temptation to buy something on sale.",["resist","insist","persist","assist"],"كلمات شكلها قريب: [resist] = يقاوم."],
+["Loss ____ means people hate losing more than they enjoy winning.",["aversion","version","conversion","diversion"],"[loss aversion] = النفور من الخسارة."],
+["Buying things without thinking is ____ behaviour.",["impulsive","impressive","compulsory","expensive"],"[impulsive] = اندفاعي."],
+["Advertisers create a sense of ____ so we buy quickly.",["urgency","urgent","urgently","urge"],"بعد [a sense of] اسم ← [urgency]."],
+["The new rules have ____ reduced plastic use.",["significantly","significant","significance","signify"],"بيوصف الفعل [reduced] ← ظرف."],
+["He gave his old clothes away out of ____ .",["generosity","generous","generously","generation"],"بعد [out of] اسم ← [generosity]."]]},
+g:{m:[
+["I ____ three books so far this month.",["have read","have been read","am reading","had read"],"[so far] ← [present perfect]."],
+["She ____ for the exam all morning; she looks tired.",["has been studying","studies","is studied","had study"],"نشاط مستمر وأثره باين ← [present perfect continuous]."],
+["How long ____ this phone?",["have you had","have you been having","do you have","are you having"],"[have] بمعنى يمتلك فعل حالة ← [simple]."],
+["We ____ saving money since January.",["have been","have","are","were"],"[since] + مستمر ← [have been + V-ing]."],
+["I ____ never ____ anything online.",["have / bought","have / buying","had / buy","did / bought"],"[have never + p.p.]."],
+["____ have I seen such a long queue!",["Never","Ever","Always","Often"],"[Never] في أول الجملة ← قلب."],
+["Not only ____ cheap, but it is also useful.",["is it","it is","does it","it does"],"[Not only] + قلب."],
+["Only then ____ I realise my mistake.",["did","I did","do","was"],"[Only then] + قلب."]],
+h:[
+["Rarely ____ people read the terms before clicking 'Accept'.",["do","are","they","have"],"[Rarely] في الأول ← [do] + فاعل + مصدر."],
+["No sooner ____ the sale started than the shop was crowded.",["had","has","did","was"],"[No sooner had ... than]."],
+["Hardly had I paid ____ I saw the same jacket for less.",["when","than","then","that"],"[Hardly had ... when] — و [than] مع [No sooner] بس."],
+["Under no circumstances ____ your password with anyone.",["should you share","you should share","shared you","you share"],"تعبير نفي في الأول ← قلب."],
+["I ____ this game since 8 o'clock; I really should stop!",["have been playing","have played","play","am playing"],"مدة نشاط لحد دلوقتي ← [present perfect continuous]."],
+["I ____ him for ten years.",["have known","have been knowing","know","am knowing"],"[know] فعل حالة مايجيش مستمر."],
+["Not until I got home ____ that I had left my card in the shop.",["did I realise","I realised","I did realise","realised I"],"[Not until ...] + قلب في الجملة التانية."],
+["She ____ her phone three times today.",["has checked","has been checking","checks","is checking"],"عدد مرات ← [simple] مش [continuous]."]]},
+r:{t:"Think Before You Buy",p:"Nour, an 11th-grade student from Tanta, noticed that her monthly pocket money always disappeared before the end of the month. She decided to try an experiment. For four weeks, she wrote a list before every shopping trip and promised herself to buy only what was on it. She also turned off notifications from online shops. The first week was difficult: a '50% off, today only!' sign almost made her buy a jacket she didn't need. But she walked away and checked the same shop online the next day. The 'one-day' offer was still there. By the end of the month, Nour had saved enough money to buy the headphones she had wanted for a long time.",
+e:[["Where is Nour from?",["Tanta","Cairo","Mansoura","Suez"]],["How long did the experiment last?",["four weeks","one week","two months","one day"]],["What almost made her buy a jacket?",["a '50% off, today only!' sign","her friend","a TV advert","her mother"]],["What did Nour buy at the end of the month?",["headphones","a jacket","a phone","shoes"]]],
+m:[["What was Nour's problem?",["Her pocket money ran out before the end of the month.","She couldn't find a jacket.","She had no phone.","Shops were closed."]],["'She walked away' means she ____ .",["left without buying","bought the jacket","walked to school","ran home"]],["What did she turn off?",["notifications from online shops","the lights","her computer","the TV"]],["In 'what was on it', the word 'it' refers to ____ .",["the list","the jacket","the shop","the month"]]],
+h:[["What does the 'one-day' offer that was still there show?",["Some shops create false urgency.","Jackets are cheap.","Online shops are always closed.","Nour made a mistake."],"العرض مااختفاش ← الاستعجال كان مزيّف."],["We can infer that Nour's experiment was ____ .",["successful","a failure","too expensive","boring"],"وفّرت فلوس السماعات ← نجحت."],["The writer's purpose is to show ____ .",["how simple habits can stop impulsive buying","how to sell jackets","life in Tanta","the best headphones"],"الهدف: عادات بسيطة بتمنع الشراء الاندفاعي."],["The best title for the passage is ____ .",["Think Before You Buy","A Jacket for Nour","Online Shops Are Great","The Last Day of the Month"],"العنوان بيلخص الفكرة."]]}
+};
+LV[5]={
+v:{m:[
+["Cars and factories produce harmful ____ .",["emissions","turbines","adaptations","consensus"],"emissions = انبعاثات."],
+["Wind ____ turn the wind's energy into electricity.",["turbines","emissions","initiatives","habitats"],"turbines = توربينات."],
+["There is a scientific ____ that the climate is changing.",["consensus","contest","conflict","confusion"],"consensus = إجماع."],
+["Deserts are ____ areas with very little rain.",["arid","renewable","collective","efficient"],"arid = جاف."],
+["Using LED bulbs improves energy ____ . (efficient)",["efficiency","efficient","efficiently","inefficient"],"[energy efficiency] = كفاءة الطاقة (اسم)."],
+["Plastic waste contributes ____ ocean pollution.",["to","in","with","for"],"[contribute to]."]],
+h:[
+["Scientists are trying to ____ the power of the sun.",["harness","harass","harm","harden"],"[harness] = يستغل / يسخّر."],
+["Ocean ____ is harming coral reefs.",["acidification","acidic","acid","acidify"],"فاعل الجملة اسم ← [acidification]."],
+["Solar power has one weakness: ____ — the sun doesn't shine at night.",["intermittency","efficiency","consensus","emission"],"[intermittency] = التقطّع / عدم الاستمرار."],
+["Protecting ____ means protecting all the different kinds of life on Earth.",["biodiversity","biography","biology","biome"],"[biodiversity] = التنوع البيولوجي."],
+["____ energy comes from heat inside the Earth.",["Geothermal","Hydroelectric","Photovoltaic","Nuclear"],"[geo] = أرض، [thermal] = حرارة."],
+["Animals must adapt ____ the changing climate.",["to","with","for","from"],"[adapt to]."]]},
+g:{m:[
+["The roads were flooded ____ the heavy rain.",["because of","because","so","therefore"],"[because of] + اسم."],
+["It was very hot, ____ we stayed indoors.",["so","because","due to","as a result of"],"[so] = لذلك + جملة."],
+["Temperatures are rising. ____ , ice is melting.",["As a result","Because","Due to","Since"],"[As a result,] في أول جملة جديدة."],
+["Many species are dying out ____ their habitats are being destroyed.",["because","because of","due to","so"],"[because] + جملة."],
+["Solar energy ____ be the answer to our energy problems.",["could well","well could","could good","good could"],"[could well] = غالبًا ممكن."],
+["People ____ ever think about where their electricity comes from.",["hardly","hard","always","often"],"[hardly ever] = نادرًا جدًا."],
+["The summer was ____ hot that many crops failed.",["so","such","too","very"],"[so] + صفة + [that]."],
+["It was ____ a dry year that the river was low.",["such","so","too","very"],"[such a] + صفة + اسم."]],
+h:[
+["____ to the drought, farmers lost their crops.",["Owing","Because","Since","As"],"[Owing to] + اسم."],
+["The flood was caused ____ the melting of glaciers.",["by","from","of","with"],"[be caused by]."],
+["Heavy rain led ____ flooding in the city.",["to","in","for","at"],"[lead to] = أدى إلى."],
+["Because of ____ , the trip was cancelled.",["the storm","it was stormy","the storm came","storm was"],"بعد [Because of] اسم مش جملة."],
+["You ____ switch off the lights when you leave a room.",["should always","always should","should to always","always to should"],"ظرف التكرار بعد الفعل المساعد."],
+["Such ____ the damage that the village had to be rebuilt.",["was","were","is being","did"],"[Such was ... that] = قلب للتوكيد."],
+["The climate is changing so fast ____ some animals can't adapt.",["that","than","which","as"],"[so ... that]."],
+["Renewable energy might ____ replace fossil fuels.",["eventually","eventual","event","eventful"],"قبل الفعل [replace] ظرف ← [eventually]."]]},
+r:{t:"Sun over Benban",p:"In the desert near Aswan lies one of the largest solar parks in the world, known as Benban. Millions of solar panels stretch across the sand, turning sunlight into electricity for homes and businesses. The area was chosen because it receives strong sunshine almost every day of the year. Engineers say the park helps Egypt reduce emissions, because less electricity has to be produced by burning gas and oil. However, the panels must be cleaned regularly, as desert dust can reduce their efficiency. Local young people have been trained to clean and maintain the equipment, which has created new jobs. For many families in nearby villages, the sun has become not only a source of light, but also a source of income.",
+e:[["Where is Benban?",["in the desert near Aswan","near Alexandria","in Sinai","in Cairo"]],["What do the panels turn into electricity?",["sunlight","wind","water","gas"]],["Why was the area chosen?",["It gets strong sunshine almost every day.","It is near the sea.","It has many trees.","It is cold."]],["Who has been trained to clean the panels?",["local young people","tourists","foreign engineers only","students from Cairo"]]],
+m:[["The word 'stretch' in the passage means ____ .",["spread over a large area","break","pull hard","hide"]],["Why must the panels be cleaned regularly?",["Desert dust reduces their efficiency.","They change colour.","Tourists visit them.","Rain damages them."]],["In 'which has created new jobs', 'which' refers to ____ .",["training local people to maintain the equipment","the desert","the sun","burning gas and oil"]],["How does the park reduce emissions?",["Less electricity is produced by burning gas and oil.","It plants trees.","It stops cars.","It cleans the air."]]],
+h:[["'A source of income' means the sun now helps families ____ .",["earn money","stay cool","find water","grow crops"],"[income] = دخل."],["The writer's attitude towards the project is ____ .",["positive","negative","angry","uninterested"],"بيعرض فوايد كتير ← إيجابي."],["What is the main idea of the passage?",["The solar park benefits the environment and local people.","Desert dust is dangerous.","Aswan is very hot.","Engineers don't like gas."],"الفكرة الرئيسية: فايدة للبيئة والناس."],["Without regular cleaning, the park would probably ____ .",["produce less electricity","produce more electricity","close forever","need more sun"],"التراب بيقلل الكفاءة ← كهرباء أقل."]]}
+};
