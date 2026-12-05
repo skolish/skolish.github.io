@@ -25,7 +25,7 @@ const CLOUD={ok:false,user:null,doc:null,pub:null,auth:null,db:null,
   async logout(){await CLOUD.auth.signOut();},
   /* access key per year+term: "1_1" = أولى ثانوي الترم الأول. Old key "1" (before terms) = الترم الأول فقط */
   granted(g,t){t=t||1;if(CLOUD.isOwner()||CLOUD.staff)return true;const d=CLOUD.doc;if(!(d&&d.status==='approved'&&d.grades))return false;return !!(d.grades[g+'_'+t]||(t===1&&d.grades[g]===true));},
-  anyGranted(){return [1,2,4,3].some(g=>CLOUD.granted(g,1)||CLOUD.granted(g,2));},
+  anyGranted(){return [9,1,2,4,3].some(g=>CLOUD.granted(g,1)||CLOUD.granted(g,2));},
   staff:false,
   async checkStaff(){CLOUD.staff=false;if(!CLOUD.user)return;try{const s=await CLOUD.db.collection('config').doc('sk_staff').get();const a=(s.exists&&s.data().admins)||[];CLOUD.staff=a.includes((CLOUD.user.email||'').toLowerCase());}catch(e){}},
   _t:null,saveProg(p){if(!CLOUD.ok||!CLOUD.user||!CLOUD.doc)return;clearTimeout(CLOUD._t);CLOUD._t=setTimeout(()=>{CLOUD.db.collection('sk_students').doc(CLOUD.user.uid).set({xp:p.xp||0,streak:p.streak||0,prog:p.prog||{},tests:p.tests||{},last:Date.now()},{merge:true}).catch(e=>console.warn(e));},2500);}

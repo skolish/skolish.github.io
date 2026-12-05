@@ -1,5 +1,5 @@
 /* ===== Skolish · app (grades → units → sections) ===== */
-const DG=[3,4].includes(window.SKG)?window.SKG:1;const LVL={1:'sec1',3:'sec3',4:'bac2'}[DG];const G=window.SCHOOL[LVL]||{units:{},soon:[],all:[]}, UNITS={};const UK=n=>({1:'u',3:'s3u',4:'b4u'}[DG])+n;const DB={1:'',3:'s3/',4:'b4/'}[DG];const DGOF=g=>g===4?4:(g===3?3:1);
+const DG=[3,4,9].includes(window.SKG)?window.SKG:1;const LVL={1:'sec1',3:'sec3',4:'bac2',9:'prep3'}[DG];const G=window.SCHOOL[LVL]||{units:{},soon:[],all:[]}, UNITS={};const UK=n=>({1:'u',3:'s3u',4:'b4u',9:'p3u'}[DG])+n;const DB={1:'',3:'s3/',4:'b4/',9:'p3/'}[DG];const DGOF=g=>[3,4,9].includes(g)?g:1;
 Object.keys(G.units).forEach(n=>UNITS[n]=G.units[n]);
 let CUR=1;const UNIT_LIST=Object.keys(UNITS).map(Number);const SPR=n=>DG!==1&&n>0&&n<8?DG*10+n:n;
 const PK=()=>({ch:'img/foxy-head.png'}),LV=()=>({chn:'Foxy'});
@@ -66,13 +66,13 @@ function vRegister(){const u=CLOUD.user;
  <h2 class="ar" style="margin:10px 0 4px">خطوة أخيرة 👋</h2><p class="ar" style="color:var(--mut);font-weight:700;margin-bottom:12px">اكتب بياناتك علشان الأدمن يفعّلك</p>
  <label class="fld"><span>الجيميل</span><input value="${esc(u.email)}" disabled dir="ltr"></label>
  <label class="fld"><span>اسمك بالكامل</span><input id="nm" placeholder="اكتب اسمك" maxlength="40" value="${esc(u.displayName||'')}"></label>
- <label class="fld"><span>سنتك</span><select id="gr" class="inp"><option value="1">أولى ثانوي</option><option value="2">تانية ثانوي عام</option><option value="4">تانية بكالوريا</option><option value="3">تالتة ثانوي عام</option></select></label>
+ <label class="fld"><span>سنتك</span><select id="gr" class="inp"><option value="9">تالتة إعدادي</option><option value="1" selected>أولى ثانوي</option><option value="2">تانية ثانوي عام</option><option value="4">تانية بكالوريا</option><option value="3">تالتة ثانوي عام</option></select></label>
  <label class="fld"><span>الترم</span><select id="tm" class="inp"><option value="1">الترم الأول</option><option value="2">الترم التاني</option></select></label>
  <label class="fld"><span>رقم الموبايل / واتساب (اختياري)</span><input id="ph" placeholder="01xxxxxxxxx" maxlength="15" dir="ltr" inputmode="tel"></label>
  <button class="btn b-g" style="width:100%;justify-content:center;font-size:17px" id="go">ابعت طلب التفعيل ✅</button>
  <button class="btn b-soft" style="width:100%;justify-content:center;margin-top:8px" onclick="CLOUD.logout()">↩️ حساب تاني</button></div></div>`;
  $('#go').onclick=async()=>{const n=$('#nm').value.trim();if(n.length<3){toast('✍️ اكتب اسمك بالكامل');return;}$('#go').disabled=true;try{await CLOUD.register(n,$('#gr').value,$('#ph').value.trim(),$('#tm').value);render();}catch(e){toast('⚠️ حصلت مشكلة ('+(e.code||e.message||'')+')، جرّب تاني');$('#go').disabled=false;console.warn(e);}};}
-function vWait(){const d=CLOUD.doc||{},rej=d.status==='rejected';const wa=WAN();const gn=({1:'أولى ثانوي',2:'تانية ثانوي عام',4:'تانية بكالوريا',3:'تالتة ثانوي عام'}[d.grade||1]||'أولى ثانوي')+' – '+(d.term===2?'الترم التاني':'الترم الأول');
+function vWait(){const d=CLOUD.doc||{},rej=d.status==='rejected';const wa=WAN();const gn=({9:'تالتة إعدادي',1:'أولى ثانوي',2:'تانية ثانوي عام',4:'تانية بكالوريا',3:'تالتة ثانوي عام'}[d.grade||1]||'أولى ثانوي')+' – '+(d.term===2?'الترم التاني':'الترم الأول');
  app.innerHTML=`<div class="auth"><div class="box"><div class="duo"><img src="img/${rej?'foxy-think':'foxy-book'}.png" alt="Foxy"></div><span class="sklogo big" aria-label="Skolish">${'Skolish'.split('').map((c,i)=>`<i style="--i:${i}">${c}</i>`).join('')}</span>
  <h2 class="ar" style="margin:12px 0 6px">${rej?'طلبك محتاج مراجعة ⚠️':'طلبك وصل ✅'}</h2>
  <p class="ar" style="font-weight:700;color:var(--mut);line-height:1.8">أهلاً <b>${esc(d.name||'')}</b>! ${rej?'كلّم الأدمنز علشان نراجع طلبك.':`طلب تفعيل <b>${gn}</b> مستني موافقة الأدمن. لو حابب تشترك وتفعّل حسابك، كلّم الأدمنز وابعتلهم الجيميل بتاعك.`}</p>
@@ -83,9 +83,9 @@ function vWait(){const d=CLOUD.doc||{},rej=d.status==='rejected';const wa=WAN();
  $('#rf').onclick=async()=>{await CLOUD.refresh();if(CLOUD.anyGranted())render();else toast('لسه مستني الموافقة ⏳');};}
 /* ---------- years & terms ---------- */
 const ADMIN_WA=['01080402572'];function WAN(){const l=((CLOUD.pub&&CLOUD.pub.whatsapp)||[]).filter(Boolean);return l.length?l:ADMIN_WA;}function waNum(n){n=String(n).replace(/\D/g,'');return n.startsWith('0')?'2'+n:n;}
-const YEARS=[[1,'أولى ثانوي','📘'],[2,'تانية ثانوي عام','📗'],[4,'تانية بكالوريا','📙'],[3,'تالتة ثانوي عام','📕']];
-const READY={'1_1':true,'4_1':!!(window.SCHOOL&&window.SCHOOL.bac2&&window.SCHOOL.bac2.ready),'3_1':!!(window.SCHOOL&&window.SCHOOL.sec3&&window.SCHOOL.sec3.ready)};/* محتوى منشور */
-function RDY(k){return !!(READY[k]||(((k==='4_1'&&window.SCHOOL.bac2)||(k==='3_1'&&window.SCHOOL.sec3))&&CLOUD.ok&&CLOUD.user&&(CLOUD.isOwner()||CLOUD.staff)));}
+const YEARS=[[9,'تالتة إعدادي','📒'],[1,'أولى ثانوي','📘'],[2,'تانية ثانوي عام','📗'],[4,'تانية بكالوريا','📙'],[3,'تالتة ثانوي عام','📕']];
+const READY={'1_1':true,'4_1':!!(window.SCHOOL&&window.SCHOOL.bac2&&window.SCHOOL.bac2.ready),'3_1':!!(window.SCHOOL&&window.SCHOOL.sec3&&window.SCHOOL.sec3.ready),'9_1':!!(window.SCHOOL&&window.SCHOOL.prep3&&window.SCHOOL.prep3.ready)};/* محتوى منشور */
+function RDY(k){return !!(READY[k]||(((k==='4_1'&&window.SCHOOL.bac2)||(k==='3_1'&&window.SCHOOL.sec3)||(k==='9_1'&&window.SCHOOL.prep3))&&CLOUD.ok&&CLOUD.user&&(CLOUD.isOwner()||CLOUD.staff)));}
 const YN=g=>(YEARS.find(y=>y[0]===g)||YEARS[0])[1],TN=t=>t===2?'الترم التاني':'الترم الأول';
 function acc(g,t){return !CLOUD.ok||CLOUD.granted(g,t);}
 function getSel(){let s=null;try{s=JSON.parse(localStorage.getItem('sk_sel')||'null')}catch(e){}
@@ -247,7 +247,7 @@ function writeTask(t,id){return `<div class="card pad" style="margin-top:14px"><
  ${t.plan?`<div class="uses" style="grid-template-columns:repeat(4,1fr)">${t.plan.map(p=>`<div class="use"><div class="e">${p[0]}</div><b>${p[1]}</b>${T(p[2])}<div class="ar">${p[3]}</div></div>`).join('')}</div>`:''}
  <textarea class="essay" data-wc="${id}" id="es-${id}" placeholder="Write your answer here… (الإجابة المقترحة هتظهر بعد ما تكتب ٤٠ كلمة)" spellcheck="false"></textarea><div class="row"><span class="wc" id="wc-${id}">0 words</span><span style="flex:1"></span><button class="btn b-g mdlbtn" disabled title="اكتب إجابتك الأول" onclick="this.closest('.card').querySelector('.mdl').classList.remove('hide');this.remove()">👀 شوف الإجابة المقترحة</button></div>
  <div class="mdl hide fb" style="margin-top:8px"><b>✔ Model</b>${t.model.split('\n').map(p=>`<p style="margin:8px 0">${T(p)}</p>`).join('')}<div class="row"><button class="btn b-g" data-say="${esc(t.model)}">🔊 Listen</button></div></div></div>`;}
-function wireEssay(ta){ta.addEventListener('input',()=>{const c=(ta.value.match(/[A-Za-z']+/g)||[]).length;const mb=ta.closest('.card')&&ta.closest('.card').querySelector('.mdlbtn');if(mb)mb.disabled=c<40;const w=$('#wc-'+ta.dataset.wc);w.textContent=c+' words'+(c>=(DG===4?150:120)?' ✅':(DG===4?' (الهدف ١٥٠–١٨٠)':' (الهدف ١٢٠–١٥٠)'));w.classList.toggle('okk',c>=(DG===4?150:120));if(c>=60)done(CUR,'wr');});}
+function wireEssay(ta){ta.addEventListener('input',()=>{const c=(ta.value.match(/[A-Za-z']+/g)||[]).length;const mb=ta.closest('.card')&&ta.closest('.card').querySelector('.mdlbtn');if(mb)mb.disabled=c<40;const w=$('#wc-'+ta.dataset.wc);w.textContent=c+' words'+(c>=(DG===4?150:DG===9?100:120)?' ✅':(DG===4?' (الهدف ١٥٠–١٨٠)':DG===9?' (الهدف ١٠٠–١٢٠)':' (الهدف ١٢٠–١٥٠)'));w.classList.toggle('okk',c>=(DG===4?150:DG===9?100:120));if(c>=60)done(CUR,'wr');});}
 function renderParas(){const P=UNITS[CUR].WRITING.orderParas;const box=$('#paraBox');if(!box)return;const order=seeded(P.map((_,i)=>i),17);const seq=[];
  const draw=()=>{box.innerHTML=`<div class="ar" style="color:var(--mut);margin:8px 0">اضغط على الفقرات بالترتيب الصح</div>${order.map(i=>`<button class="tline" style="width:100%;text-align:left;border:0;cursor:pointer;${seq.includes(i)?'background:var(--mint)':''}" data-pi="${i}"><span class="who-av">${seq.includes(i)?seq.indexOf(i)+1:'?'}</span><div style="flex:1">${esc(P[i])}</div></button>`).join('')}<div class="ex-foot"><button class="btn b-soft" id="prs">↻</button></div>`;
   $$('[data-pi]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pi;if(seq.includes(i)||seq.length===P.length)return;seq.push(i);draw();if(seq.length===P.length){const ok=seq.every((v,k)=>v===k);toast(ok?'🌟 Perfect order!':'❌ الترتيب الصح: Introduction → To begin with → In addition → To sum up');ok?sfx(true):sfx(false);}});
@@ -259,7 +259,7 @@ async function endGame(game,score,msg){PROFILE.best=PROFILE.best||{};const nb=sc
 /* ---------- exam-style test (30 marks) ---------- */
 let TT=null;
 function testStart(){const T0=UNITS[CUR].TEST,tb=(PROFILE.tests||{})[UK(CUR)];
- $('#testArea').innerHTML=`<div class="test-start"><h2 class="fred" style="margin:0;font-size:28px">Ready for the Unit ${CUR} test? 🎯</h2><div class="ar" style="color:#d6f0c6;font-weight:700;margin-top:4px">نفس مواصفات الورقة الامتحانية: ٧ أسئلة – ٣٠ درجة – ${T0.minutes} دقيقة. النتيجة وتحليل مستواك بيظهروا في الآخر.</div>
+ $('#testArea').innerHTML=`<div class="test-start"><h2 class="fred" style="margin:0;font-size:28px">Ready for the Unit ${CUR} test? 🎯</h2><div class="ar" style="color:#d6f0c6;font-weight:700;margin-top:4px">نفس مواصفات الورقة الامتحانية: ${T0.sections.length} أسئلة – ٣٠ درجة – ${T0.minutes} دقيقة. النتيجة وتحليل مستواك بيظهروا في الآخر.</div>
  <ul>${T0.sections.map(s=>`<li>${s.icon} ${s.title}</li>`).join('')}</ul>${tb?`<div style="font-weight:900;margin-bottom:10px">🏅 Best score: ${tb.best}%</div>`:''}<button class="btn b-lime" style="font-size:17px" onclick="testRender()">▶ Start the test</button><img class="ch" src="img/foxy-cando.png" alt=""></div>`;}
 const mk=q=>q.m||(q.t==='essay'?3:1);
 function testRender(target,T0,key){T0=T0||UNITS[CUR].TEST;target=target||'#testArea';TT={T0,A:{},key:key||UK(CUR),target,t0:Date.now(),left:T0.minutes*60};let q=0;
