@@ -256,3 +256,4 @@ header.top .p-mint{max-width:92px;overflow:hidden;text-overflow:ellipsis}
 .lvbtns{gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 4px}
 .it .qt input.fillin{field-sizing:content;min-width:96px;max-width:100%;width:auto}
 @supports not (field-sizing:content){.it .qt input.fillin{width:170px}}
+.test-start h2{color:#fff!important}
